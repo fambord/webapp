@@ -4,10 +4,18 @@ on:
   push:
     branches: [r2d2]
 
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-r2d2
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: self-hosted
     environment: r2d2
+    timeout-minutes: 15
 
     steps:
       - uses: actions/checkout@v4
@@ -15,18 +23,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+          cache: npm
 
       - run: npm ci
+
+      - name: Set UI version
+        run: echo "VITE_UI_VERSION=$(node -p "require('./package.json').version")-${GITHUB_SHA::7}" >> "$GITHUB_ENV"
 
       - name: Build
         run: npm run build
         env:
-          VITE_API_URL: ${{ secrets.VITE_API_URL }}
-          VITE_API_PORT: ${{ secrets.VITE_API_PORT }}
-          VITE_API_VERSION: ${{ secrets.VITE_API_VERSION }}
-          VITE_UI_VERSION: ${{ secrets.VITE_UI_VERSION }}
+          VITE_API_URL: ${{ vars.VITE_API_URL }}
 
       - name: Deploy to web root
         run: |
-          rm -rf /var/www/fambord/*
-          cp -r dist/* /var/www/fambord/
+          rsync -a --delete dist/ /var/www/fambord/

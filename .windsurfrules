@@ -117,7 +117,6 @@ export const useFeatureMutations = () => {
 ## Environment Variables
 - Prefix with `VITE_` for client-side access
 - Access via `import.meta.env.VITE_*`
-- API config: VITE_API_URL, VITE_API_PORT, VITE_API_VERSION
 
 ## Git Workflow
 - Feature branches merge into development
