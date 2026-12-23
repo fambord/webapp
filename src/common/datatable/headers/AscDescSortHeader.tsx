@@ -1,4 +1,5 @@
-import { Column } from "@tanstack/react-table";
+import { AppTableFeatures } from "@/common/datatable/tableFeatures";
+import { Column, RowData } from "@tanstack/react-table";
 import {
   ArrowDownIcon,
   ArrowUpIcon,
@@ -17,16 +18,18 @@ import {
 } from "@/common/ui/overlay/dropdown-menu";
 import { cn } from "@/common/utils/classNames";
 
-export interface AscDescSortHeaderProps<TData, TValue>
-  extends React.HTMLAttributes<HTMLDivElement> {
-  column: Column<TData, TValue>;
+export interface AscDescSortHeaderProps<
+  TData extends RowData,
+  TValue,
+> extends React.HTMLAttributes<HTMLDivElement> {
+  column: Column<AppTableFeatures, TData, TValue>;
   ascIcon?: LucideIcon;
   ascText?: string;
   descIcon?: LucideIcon;
   descText?: string;
 }
 
-export const AscDescSortHeader = <TData, TValue>({
+export const AscDescSortHeader = <TData extends RowData, TValue>({
   column,
   className,
   ascIcon: AscIcon = ArrowUpIcon,

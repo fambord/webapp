@@ -1,15 +1,18 @@
+import { AppTableFeatures } from "@/common/datatable/tableFeatures";
 import { SupremeColumnHeader } from "@/common/datatable/headers/SupremeColumnHeader";
 import { Label } from "@/common/ui/typography/label";
 import { cn } from "@/common/utils/classNames";
-import { Column } from "@tanstack/react-table";
+import { Column, RowData } from "@tanstack/react-table";
 
-interface ApprovalStatusHeaderProps<TData, TValue>
-  extends React.HTMLAttributes<HTMLDivElement> {
-  column: Column<TData, TValue>;
+interface ApprovalStatusHeaderProps<
+  TData extends RowData,
+  TValue,
+> extends React.HTMLAttributes<HTMLDivElement> {
+  column: Column<AppTableFeatures, TData, TValue>;
   title: string;
   options: { label: string; value: string }[];
 }
-export const ApprovalStatusHeader = <TData, TValue>({
+export const ApprovalStatusHeader = <TData extends RowData, TValue>({
   column,
   title,
   className,

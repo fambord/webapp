@@ -1,3 +1,4 @@
+import { AppTableFeatures } from "@/common/datatable/tableFeatures";
 import { Button } from "@/common/ui/actions/button";
 import { ActionModal } from "@/common/ui/overlay/ActionModal";
 import {
@@ -16,7 +17,7 @@ import { MoreHorizontalIcon, PencilIcon, Trash2Icon } from "lucide-react";
 import { useState } from "react";
 
 interface RewardsRowActionProps {
-  row: Row<Reward>;
+  row: Row<AppTableFeatures, Reward>;
 }
 
 export const RewardsRowActions = ({ row }: RewardsRowActionProps) => {

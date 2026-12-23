@@ -1,3 +1,4 @@
+import { AppTableFeatures } from "@/common/datatable/tableFeatures";
 import { DataTableCore } from "@/common/datatable/DataTableCore";
 import { Checkbox } from "@/common/ui/fields/checkbox";
 import { ActionModal } from "@/common/ui/overlay/ActionModal";
@@ -67,7 +68,7 @@ export const TaskAssignmentModal = ({
     }
   };
 
-  const taskSelectionColumns: ColumnDef<Task>[] = [
+  const taskSelectionColumns: ColumnDef<AppTableFeatures, Task>[] = [
     {
       id: "select",
       header: () => (
@@ -89,7 +90,6 @@ export const TaskAssignmentModal = ({
       ),
       enableSorting: false,
       enableHiding: false,
-      size: 48,
     },
     {
       accessorKey: "title",

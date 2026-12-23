@@ -1,16 +1,19 @@
+import { AppTableFeatures } from "@/common/datatable/tableFeatures";
 import { Input } from "@/common/ui/fields/input";
 import { cn } from "@/common/utils/classNames";
-import { Column } from "@tanstack/react-table";
+import { Column, RowData } from "@tanstack/react-table";
 import { XCircleIcon } from "lucide-react";
 import { useState } from "react";
 
-interface SearchInputHeaderProps<TData, TValue>
-  extends React.HTMLAttributes<HTMLDivElement> {
-  column: Column<TData, TValue>;
+interface SearchInputHeaderProps<
+  TData extends RowData,
+  TValue,
+> extends React.HTMLAttributes<HTMLDivElement> {
+  column: Column<AppTableFeatures, TData, TValue>;
   title: string;
 }
 
-export const SearchInputHeader = <TData, TValue>({
+export const SearchInputHeader = <TData extends RowData, TValue>({
   column,
   title,
   className,

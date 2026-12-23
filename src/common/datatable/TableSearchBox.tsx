@@ -1,12 +1,13 @@
+import { AppTableFeatures } from "@/common/datatable/tableFeatures";
 import { Button } from "@/common/ui/actions/button";
 import { Input } from "@/common/ui/fields/input";
-import { Table as ReactTable } from "@tanstack/react-table";
+import { RowData, Table as ReactTable } from "@tanstack/react-table";
 
-interface TableSearchBoxProps<TData> {
-  table: ReactTable<TData>;
+interface TableSearchBoxProps<TData extends RowData> {
+  table: ReactTable<AppTableFeatures, TData>;
 }
 
-export const TableSearchBox = <TData,>({
+export const TableSearchBox = <TData extends RowData>({
   table,
 }: TableSearchBoxProps<TData>) => {
   return (

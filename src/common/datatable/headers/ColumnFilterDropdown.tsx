@@ -1,3 +1,4 @@
+import { AppTableFeatures } from "@/common/datatable/tableFeatures";
 import { Option } from "@/common/types";
 import { Button } from "@/common/ui/actions/button";
 import { Checkbox } from "@/common/ui/fields/checkbox";
@@ -14,17 +15,19 @@ import {
 } from "@/common/ui/overlay/popover";
 import { Label } from "@/common/ui/typography/label";
 import { cn } from "@/common/utils/classNames";
-import { Column } from "@tanstack/react-table";
+import { Column, RowData } from "@tanstack/react-table";
 import { FilterIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 
-interface ColumnFilterDropdownProps<TData, TValue>
-  extends React.HTMLAttributes<HTMLDivElement> {
-  column: Column<TData, TValue>;
+interface ColumnFilterDropdownProps<
+  TData extends RowData,
+  TValue,
+> extends React.HTMLAttributes<HTMLDivElement> {
+  column: Column<AppTableFeatures, TData, TValue>;
   options: Option[];
 }
 
-export const ColumnFilterDropdown = <TData, TValue>({
+export const ColumnFilterDropdown = <TData extends RowData, TValue>({
   column,
   options,
   className,

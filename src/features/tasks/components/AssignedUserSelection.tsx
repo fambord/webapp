@@ -1,3 +1,4 @@
+import { AppTableFeatures } from "@/common/datatable/tableFeatures";
 import { useKidManager } from "@/features/parents/hooks/useKidManager";
 import { AssignedUserAvatar } from "@/features/tasks/components/AssignedUserAvatar";
 import { AssignedUserName } from "@/features/tasks/components/AssignedUserName";
@@ -7,7 +8,7 @@ import { Row } from "@tanstack/react-table";
 import { useEffect, useState } from "react";
 
 interface AssignedUserSelectionProps {
-  row: Row<Task>;
+  row: Row<AppTableFeatures, Task>;
   assignments: { id: string; user: { id: string } }[];
   onSelectedKidsChange: (selectedKids: string[]) => void;
 }

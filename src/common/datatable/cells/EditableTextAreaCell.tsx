@@ -1,10 +1,11 @@
+import { AppTableFeatures } from "@/common/datatable/tableFeatures";
 import { Textarea } from "@/common/ui/fields/textarea";
 import { ActionModal } from "@/common/ui/overlay/ActionModal";
-import { Row } from "@tanstack/react-table";
+import { Row, RowData } from "@tanstack/react-table";
 import { useEffect, useState } from "react";
 
-interface EditableTextAreaCellProps<T> {
-  row: Row<T>;
+interface EditableTextAreaCellProps<T extends RowData> {
+  row: Row<AppTableFeatures, T>;
   accessor: keyof T;
   onUpdate: (
     rowId: string | number,
