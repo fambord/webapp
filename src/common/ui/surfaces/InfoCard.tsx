@@ -13,7 +13,7 @@ interface InfoCardProps {
   children: React.ReactNode;
   title?: React.ReactNode;
   description?: React.ReactNode;
-  icon?: React.ReactElement;
+  icon?: React.ReactElement<{ className?: string }>;
   footer?: React.ReactNode;
   loading?: boolean;
 }
