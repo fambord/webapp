@@ -42,6 +42,7 @@ src/
 Run these before you finish a task. They match CI:
 ```bash
 npm run lint
+npm run format:check   # fix with: npm run format
 npm run build   # runs tsc, then vite build
 ```
 For a faster type-only check: `npx tsc --noEmit`
