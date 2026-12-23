@@ -32,17 +32,17 @@ export const TaskAssignmentModal = ({
     new Set(),
   );
 
+  const allTasks = tasks?.data;
+
   // Filter out tasks that are already assigned to the user
   const availableTasks = useMemo(() => {
-    if (!tasks?.data || !assignedTasks) return [];
+    if (!allTasks || !assignedTasks) return [];
 
     const assignedTaskIds = assignedTasks.map(
       (task: AssignedTask) => task.taskId,
     );
-    return tasks.data.filter(
-      (task: Task) => !assignedTaskIds.includes(task.id),
-    );
-  }, [tasks?.data, assignedTasks]);
+    return allTasks.filter((task: Task) => !assignedTaskIds.includes(task.id));
+  }, [allTasks, assignedTasks]);
 
   const handleTaskToggle = (taskId: string) => {
     setSelectedTaskIds((prev) => {

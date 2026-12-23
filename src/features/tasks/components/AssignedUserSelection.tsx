@@ -5,7 +5,7 @@ import { AssignedUserName } from "@/features/tasks/components/AssignedUserName";
 import { useTaskAssignments } from "@/features/tasks/hooks/useTaskAssignments";
 import { Task } from "@/features/tasks/types";
 import { Row } from "@tanstack/react-table";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 interface AssignedUserSelectionProps {
   row: Row<AppTableFeatures, Task>;
@@ -19,29 +19,24 @@ export const AssignedUserSelection = ({
   onSelectedKidsChange,
 }: AssignedUserSelectionProps) => {
   const taskId = row.original.id;
-  const initialSelectedKids = assignments
-    ? assignments.map((assignment) => assignment.user.id).filter(Boolean)
-    : [];
   const { taskAssignments } = useTaskAssignments(taskId);
   const { kidIds } = useKidManager();
-  const [selectedKids, setSelectedKids] =
-    useState<string[]>(initialSelectedKids);
-
-  useEffect(() => {
-    if (!assignments && taskAssignments) {
-      const newSelectedKids = taskAssignments
-        .map((assignment) => assignment.id)
-        .filter(Boolean);
-      setSelectedKids(newSelectedKids);
-    }
-  }, [taskAssignments, assignments]);
+  const [userSelectedKids, setUserSelectedKids] = useState<string[] | null>(
+    null,
+  );
+  const selectedKids =
+    userSelectedKids ??
+    (assignments
+      ? assignments.map((assignment) => assignment.user.id)
+      : taskAssignments.map((assignment) => assignment.id)
+    ).filter(Boolean);
 
   const handleKidSelection = (kidId: string, isSelected: boolean) => {
     const newSelectedKids = isSelected
       ? [...selectedKids, kidId]
       : selectedKids.filter((id) => id !== kidId);
 
-    setSelectedKids(newSelectedKids);
+    setUserSelectedKids(newSelectedKids);
     onSelectedKidsChange(newSelectedKids);
   };
 

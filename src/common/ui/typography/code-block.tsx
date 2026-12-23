@@ -457,11 +457,9 @@ export const CodeBlockContent = ({
   ...props
 }: CodeBlockContentProps) => {
   const [highlightedCode, setHighlightedCode] = useState<string>("");
-  const [isLoading, setIsLoading] = useState(syntaxHighlighting);
 
   useEffect(() => {
     if (!syntaxHighlighting) {
-      setIsLoading(false);
       return;
     }
 
@@ -478,20 +476,18 @@ export const CodeBlockContent = ({
         });
 
         setHighlightedCode(html);
-        setIsLoading(false);
       } catch (error) {
         console.error(
           `Failed to highlight code for language "${language}":`,
           error,
         );
-        setIsLoading(false);
       }
     };
 
     loadHighlightedCode();
   }, [children, language, themes, syntaxHighlighting]);
 
-  if (!syntaxHighlighting || isLoading) {
+  if (!syntaxHighlighting || !highlightedCode) {
     return <CodeBlockFallback {...props}>{children}</CodeBlockFallback>;
   }
 

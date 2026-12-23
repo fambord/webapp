@@ -2,7 +2,7 @@ import { AppTableFeatures } from "@/common/datatable/tableFeatures";
 import { Textarea } from "@/common/ui/fields/textarea";
 import { ActionModal } from "@/common/ui/overlay/ActionModal";
 import { Row, RowData } from "@tanstack/react-table";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 interface EditableTextAreaCellProps<T extends RowData> {
   row: Row<AppTableFeatures, T>;
@@ -21,11 +21,14 @@ export const EditableTextAreaCell = <T extends { id: string | number }>({
 }: EditableTextAreaCellProps<T>) => {
   const [isEditing, setIsEditing] = useState(false);
   const [showConfirmation, setShowConfirmation] = useState(false);
-  const [value, setValue] = useState(row.original[accessor] as string);
+  const originalValue = row.original[accessor] as string;
+  const [value, setValue] = useState(originalValue);
+  const [prevOriginalValue, setPrevOriginalValue] = useState(originalValue);
 
-  useEffect(() => {
-    setValue(row.original[accessor] as string);
-  }, [row.original, accessor]);
+  if (originalValue !== prevOriginalValue) {
+    setPrevOriginalValue(originalValue);
+    setValue(originalValue);
+  }
 
   // Set the enter key as the blur trigger
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
