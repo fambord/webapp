@@ -24,9 +24,6 @@ jobs:
         run: npx tsc --noEmit
 
       - name: Build
-        run: npm run build
+        run: VITE_UI_VERSION=$(node -p "require('./package.json').version") npm run build
         env:
-          VITE_API_URL: localhost
-          VITE_API_PORT: '3000'
-          VITE_API_VERSION: v1
-          VITE_UI_VERSION: '0.0.0'
+          VITE_API_URL: 'http://localhost:3000/v1'
