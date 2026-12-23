@@ -1,18 +1,37 @@
+import { Button } from "@/common/ui/actions/button"
+import { Accordion } from "@/common/ui/surfaces/accordion"
 import { InfoCard } from "@/common/ui/surfaces/InfoCard"
-import { UsersIcon } from "lucide-react"
+import { useKidManager } from "@/features/parents/hooks/useKidManager"
+import { KidAccordionRow } from "@/features/settings/components/KidAccordionRow"
+import { PlusIcon, UsersIcon } from "lucide-react"
 
 export const KidManagementCard = () => {
+  const { kidProfiles, isLoadingIds } = useKidManager()
+
   return (
     <InfoCard
       title="Kids"
       description="Manage kid profile information."
       icon={<UsersIcon />}
+      loading={isLoadingIds}
+      footer={
+        <Button variant="outline" size="sm" className="w-full gap-1.5">
+          <PlusIcon className="h-4 w-4" />
+          Add Kid
+        </Button>
+      }
     >
-      <div>This should be a list of the kids.</div>
-      <div>It should show the name of the kid and some basic information.</div>
-      <div>Each kid name should be clickable and lead to the kid settings modal.</div>
-      <div>There should be a button to add a new kid.</div>
-      <div>There should be some quick actions for each kid.</div>
-      </InfoCard>
+      {kidProfiles && kidProfiles.length > 0 ? (
+        <Accordion type="multiple" className="w-full">
+          {kidProfiles.map((kid) => (
+            <KidAccordionRow key={kid.profile.userId} profile={kid.profile} username={kid.username} />
+          ))}
+        </Accordion>
+      ) : (
+        <p className="text-muted-foreground text-sm py-4 text-center">
+          No kids added yet.
+        </p>
+      )}
+    </InfoCard>
   )
 }
