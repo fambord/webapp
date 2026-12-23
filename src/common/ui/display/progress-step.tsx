@@ -3,8 +3,9 @@ import * as React from "react";
 
 import { cn } from "@/common/utils/classNames";
 
-interface ProgressStepProps
-  extends React.ComponentPropsWithoutRef<typeof ProgressPrimitive.Root> {
+interface ProgressStepProps extends React.ComponentPropsWithoutRef<
+  typeof ProgressPrimitive.Root
+> {
   stepSize?: number;
 }
 

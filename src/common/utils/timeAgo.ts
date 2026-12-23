@@ -20,8 +20,16 @@ export function timeAgo(dateInput: Date | string | null | undefined): string {
   const today = new Date();
 
   // Reset time portion for accurate day comparison
-  const todayWithoutTime = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-  const dateWithoutTime = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  const todayWithoutTime = new Date(
+    today.getFullYear(),
+    today.getMonth(),
+    today.getDate(),
+  );
+  const dateWithoutTime = new Date(
+    date.getFullYear(),
+    date.getMonth(),
+    date.getDate(),
+  );
 
   const timeDiff = todayWithoutTime.getTime() - dateWithoutTime.getTime();
   const daysDiff = Math.floor(timeDiff / (1000 * 3600 * 24));
@@ -30,12 +38,14 @@ export function timeAgo(dateInput: Date | string | null | undefined): string {
     return "today";
   } else if (daysDiff === 1) {
     return "yesterday";
-  } else if (daysDiff < 60) { // Less than 2 months
+  } else if (daysDiff < 60) {
+    // Less than 2 months
     return `${daysDiff} days ago`;
   } else {
     // Calculate months difference
-    const monthsDiff = (today.getFullYear() - date.getFullYear()) * 12 +
+    const monthsDiff =
+      (today.getFullYear() - date.getFullYear()) * 12 +
       (today.getMonth() - date.getMonth());
-    return `${monthsDiff} ${monthsDiff === 1 ? 'month' : 'months'} ago`;
+    return `${monthsDiff} ${monthsDiff === 1 ? "month" : "months"} ago`;
   }
 }

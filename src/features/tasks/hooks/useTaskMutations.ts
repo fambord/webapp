@@ -30,7 +30,7 @@ export const useTaskMutations = () => {
   const duplicateTaskMutation = useMutation({
     mutationFn: taskApi.createTask,
     onSuccess: refreshTasks,
-  })
+  });
 
   const assignTaskMutation = useMutation({
     mutationFn: ({ taskId, userIds }: { taskId: string; userIds: string[] }) =>

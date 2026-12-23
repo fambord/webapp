@@ -6,7 +6,8 @@ import { cn } from "@/common/utils/classNames";
 import { Slot } from "@radix-ui/react-slot";
 
 export interface BadgeProps
-  extends React.HTMLAttributes<HTMLDivElement>,
+  extends
+    React.HTMLAttributes<HTMLDivElement>,
     VariantProps<typeof badgeVariants> {}
 
 function Badge({

@@ -11,13 +11,17 @@ interface CompleteTaskParams {
 export const useTaskCompletion = () => {
   const queryClient = useQueryClient();
   const completeTaskMutation = useMutation({
-    mutationFn: ({ taskId, userId, pointsPossible, note }: CompleteTaskParams) =>
+    mutationFn: ({
+      taskId,
+      userId,
+      pointsPossible,
+      note,
+    }: CompleteTaskParams) =>
       taskApi.completeTask(taskId, userId, pointsPossible, note),
 
     // When the mutation succeeds, invalidate relevant queries
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["assigned-tasks-by-user"] });
-
     },
   });
 

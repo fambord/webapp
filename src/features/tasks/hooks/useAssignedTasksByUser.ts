@@ -3,7 +3,12 @@ import { AssignedTaskResponse } from "@/features/tasks/types";
 import { useQuery } from "@tanstack/react-query";
 
 export const useAssignedTasksByUser = (userId: string) => {
-  const { data: tasks, isLoading, isError, refetch } = useQuery<AssignedTaskResponse, Error>({
+  const {
+    data: tasks,
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery<AssignedTaskResponse, Error>({
     queryKey: ["assigned-tasks-by-user", userId],
     queryFn: () => taskApi.getAssignedTasks(userId),
     refetchInterval: 10000, // This will update the assigned tasks every 10 seconds
@@ -20,10 +25,14 @@ export const useAssignedTasksByUser = (userId: string) => {
       return assignedDate <= now;
     }) || [];
 
-  const dailyTasks = tasks?.data.filter((task) => task.frequency === "DAILY") || [];
-  const weeklyTasks = tasks?.data.filter((task) => task.frequency === "WEEKLY") || [];
-  const monthlyTasks = tasks?.data.filter((task) => task.frequency === "MONTHLY") || [];
-  const pendingApprovalTasks = tasks?.data.filter((task) => task.status === "PENDING_APPROVAL") || [];
+  const dailyTasks =
+    tasks?.data.filter((task) => task.frequency === "DAILY") || [];
+  const weeklyTasks =
+    tasks?.data.filter((task) => task.frequency === "WEEKLY") || [];
+  const monthlyTasks =
+    tasks?.data.filter((task) => task.frequency === "MONTHLY") || [];
+  const pendingApprovalTasks =
+    tasks?.data.filter((task) => task.status === "PENDING_APPROVAL") || [];
   const assignedTasks = currentlyAssignedTasks;
 
   return {

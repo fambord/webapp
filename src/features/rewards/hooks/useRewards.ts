@@ -7,9 +7,13 @@ export const useRewards = () => {
 
   const refreshRewards = () => {
     queryClient.invalidateQueries({ queryKey: ["rewards"] });
-  }
+  };
 
-  const { data: rewards, isLoading, error } = useQuery<RewardListResponse>({
+  const {
+    data: rewards,
+    isLoading,
+    error,
+  } = useQuery<RewardListResponse>({
     queryKey: ["rewards"],
     queryFn: rewardsApi.getRewards,
   });
@@ -17,17 +21,23 @@ export const useRewards = () => {
   const addRewardMutation = useMutation({
     mutationFn: rewardsApi.createReward,
     onSuccess: refreshRewards,
-  })
+  });
 
   const updateRewardMutation = useMutation({
-    mutationFn: ({ rewardId, reward }: { rewardId: string, reward: Partial<Reward> }) => rewardsApi.updateReward(rewardId, reward),
+    mutationFn: ({
+      rewardId,
+      reward,
+    }: {
+      rewardId: string;
+      reward: Partial<Reward>;
+    }) => rewardsApi.updateReward(rewardId, reward),
     onSuccess: refreshRewards,
-  })
+  });
 
   const deleteRewardMutation = useMutation({
     mutationFn: rewardsApi.deleteReward,
     onSuccess: refreshRewards,
-  })
+  });
 
   return {
     queryClient,
@@ -38,5 +48,5 @@ export const useRewards = () => {
     deleteRewardMutation,
     isLoading,
     error,
-  }
-}
+  };
+};

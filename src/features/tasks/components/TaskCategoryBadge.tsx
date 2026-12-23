@@ -21,8 +21,9 @@ import {
   UserStarIcon,
 } from "lucide-react";
 
-interface TaskCategoryBadgeProps
-  extends VariantProps<typeof badgeShellVariants> {
+interface TaskCategoryBadgeProps extends VariantProps<
+  typeof badgeShellVariants
+> {
   category: TaskCategory;
   className?: string;
 }
