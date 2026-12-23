@@ -12,51 +12,51 @@ import { createFileRoute } from '@tanstack/react-router'
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as testTestRouteImport } from './routes/(test)/test_'
-import { Route as authLoginRouteImport } from './routes/(auth)/login'
-import { Route as authAuthRouteImport } from './routes/(auth)/_auth'
-import { Route as appParentsRouteImport } from './routes/(app)/_parents'
-import { Route as appKidsRouteImport } from './routes/(app)/_kids'
-import { Route as appExamplesRouteImport } from './routes/(app)/_examples'
 import { Route as appAdminRouteImport } from './routes/(app)/_admin'
-import { Route as testTestARouteImport } from './routes/(test)/test.a_'
-import { Route as authAuthProfileRouteImport } from './routes/(auth)/_auth.profile'
+import { Route as appExamplesRouteImport } from './routes/(app)/_examples'
+import { Route as appKidsRouteImport } from './routes/(app)/_kids'
+import { Route as appParentsRouteImport } from './routes/(app)/_parents'
+import { Route as authAuthRouteImport } from './routes/(auth)/_auth'
+import { Route as authLoginRouteImport } from './routes/(auth)/login'
+import { Route as testTestRouteImport } from './routes/(test)/test_'
 import { Route as appExamplesUiRouteImport } from './routes/(app)/_examples/ui_'
-import { Route as appParentsParentsIndexRouteImport } from './routes/(app)/_parents/parents.index'
-import { Route as appKidsKidsIndexRouteImport } from './routes/(app)/_kids/kids.index'
+import { Route as authAuthProfileRouteImport } from './routes/(auth)/_auth.profile'
+import { Route as testTestARouteImport } from './routes/(test)/test.a_'
 import { Route as appAdminAdminIndexRouteImport } from './routes/(app)/_admin/admin.index'
-import { Route as testTestASomethingRouteImport } from './routes/(test)/test.a.something'
-import { Route as testTestABRouteImport } from './routes/(test)/test.a.b_'
-import { Route as appParentsParentsTasksRouteImport } from './routes/(app)/_parents/parents.tasks_'
-import { Route as appParentsParentsRewardsRouteImport } from './routes/(app)/_parents/parents.rewards_'
-import { Route as appParentsParentsApprovalsRouteImport } from './routes/(app)/_parents/parents.approvals'
-import { Route as appParentsParentsAchievementsRouteImport } from './routes/(app)/_parents/parents.achievements'
-import { Route as appKidsKidsPlayRouteImport } from './routes/(app)/_kids/kids.play'
-import { Route as appKidsKidsHelpRouteImport } from './routes/(app)/_kids/kids.help'
-import { Route as appKidsKidsFitnessRouteImport } from './routes/(app)/_kids/kids.fitness'
-import { Route as appKidsKidsEarnRouteImport } from './routes/(app)/_kids/kids.earn'
-import { Route as appExamplesUiCategoryRouteImport } from './routes/(app)/_examples/ui.$category'
-import { Route as appAdminAdminUsersRouteImport } from './routes/(app)/_admin/admin.users'
 import { Route as appAdminAdminAnalyticsRouteImport } from './routes/(app)/_admin/admin.analytics'
-import { Route as testTestABCRouteImport } from './routes/(test)/test.a.b.c'
-import { Route as appParentsParentsTasksNewRouteImport } from './routes/(app)/_parents/parents.tasks.new'
+import { Route as appAdminAdminUsersRouteImport } from './routes/(app)/_admin/admin.users'
+import { Route as appExamplesUiCategoryRouteImport } from './routes/(app)/_examples/ui.$category'
+import { Route as appKidsKidsIndexRouteImport } from './routes/(app)/_kids/kids.index'
+import { Route as appKidsKidsEarnRouteImport } from './routes/(app)/_kids/kids.earn'
+import { Route as appKidsKidsFitnessRouteImport } from './routes/(app)/_kids/kids.fitness'
+import { Route as appKidsKidsHelpRouteImport } from './routes/(app)/_kids/kids.help'
+import { Route as appKidsKidsPlayRouteImport } from './routes/(app)/_kids/kids.play'
+import { Route as appParentsParentsIndexRouteImport } from './routes/(app)/_parents/parents.index'
+import { Route as appParentsParentsAchievementsRouteImport } from './routes/(app)/_parents/parents.achievements'
+import { Route as appParentsParentsApprovalsRouteImport } from './routes/(app)/_parents/parents.approvals'
+import { Route as appParentsParentsRewardsRouteImport } from './routes/(app)/_parents/parents.rewards_'
+import { Route as appParentsParentsTasksRouteImport } from './routes/(app)/_parents/parents.tasks_'
+import { Route as testTestABRouteImport } from './routes/(test)/test.a.b_'
+import { Route as testTestASomethingRouteImport } from './routes/(test)/test.a.something'
 import { Route as appParentsParentsTasksSequenceNumberRouteImport } from './routes/(app)/_parents/parents.tasks.$sequenceNumber'
+import { Route as appParentsParentsTasksNewRouteImport } from './routes/(app)/_parents/parents.tasks.new'
+import { Route as testTestABCRouteImport } from './routes/(test)/test.a.b.c'
 
-const appUnauthorizedLazyRouteImport = createFileRoute('/(app)/unauthorized')()
-const appTermsLazyRouteImport = createFileRoute('/(app)/terms')()
-const appStatusLazyRouteImport = createFileRoute('/(app)/status')()
 const appPrivacyLazyRouteImport = createFileRoute('/(app)/privacy')()
-const appExamplesQueryLazyRouteImport = createFileRoute(
-  '/(app)/_examples/query',
-)()
+const appStatusLazyRouteImport = createFileRoute('/(app)/status')()
+const appTermsLazyRouteImport = createFileRoute('/(app)/terms')()
+const appUnauthorizedLazyRouteImport = createFileRoute('/(app)/unauthorized')()
 const appExamplesFormLazyRouteImport = createFileRoute(
   '/(app)/_examples/form',
 )()
-const appExamplesDemoTablesLazyRouteImport = createFileRoute(
-  '/(app)/_examples/demo/tables',
+const appExamplesQueryLazyRouteImport = createFileRoute(
+  '/(app)/_examples/query',
 )()
 const appExamplesDemoDatabaseLazyRouteImport = createFileRoute(
   '/(app)/_examples/demo/database',
+)()
+const appExamplesDemoTablesLazyRouteImport = createFileRoute(
+  '/(app)/_examples/demo/tables',
 )()
 
 const IndexRoute = IndexRouteImport.update({
@@ -64,27 +64,22 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const appUnauthorizedLazyRoute = appUnauthorizedLazyRouteImport
-  .update({
-    id: '/(app)/unauthorized',
-    path: '/unauthorized',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-  .lazy(() => import('./routes/(app)/unauthorized.lazy').then((d) => d.Route))
-const appTermsLazyRoute = appTermsLazyRouteImport
-  .update({
-    id: '/(app)/terms',
-    path: '/terms',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-  .lazy(() => import('./routes/(app)/terms.lazy').then((d) => d.Route))
-const appStatusLazyRoute = appStatusLazyRouteImport
-  .update({
-    id: '/(app)/status',
-    path: '/status',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-  .lazy(() => import('./routes/(app)/status.lazy').then((d) => d.Route))
+const appAdminRoute = appAdminRouteImport.update({
+  id: '/(app)/_admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const appExamplesRoute = appExamplesRouteImport.update({
+  id: '/(app)/_examples',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const appKidsRoute = appKidsRouteImport.update({
+  id: '/(app)/_kids',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const appParentsRoute = appParentsRouteImport.update({
+  id: '/(app)/_parents',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const appPrivacyLazyRoute = appPrivacyLazyRouteImport
   .update({
     id: '/(app)/privacy',
@@ -92,9 +87,29 @@ const appPrivacyLazyRoute = appPrivacyLazyRouteImport
     getParentRoute: () => rootRouteImport,
   } as any)
   .lazy(() => import('./routes/(app)/privacy.lazy').then((d) => d.Route))
-const testTestRoute = testTestRouteImport.update({
-  id: '/(test)/test_',
-  path: '/test',
+const appStatusLazyRoute = appStatusLazyRouteImport
+  .update({
+    id: '/(app)/status',
+    path: '/status',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+  .lazy(() => import('./routes/(app)/status.lazy').then((d) => d.Route))
+const appTermsLazyRoute = appTermsLazyRouteImport
+  .update({
+    id: '/(app)/terms',
+    path: '/terms',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+  .lazy(() => import('./routes/(app)/terms.lazy').then((d) => d.Route))
+const appUnauthorizedLazyRoute = appUnauthorizedLazyRouteImport
+  .update({
+    id: '/(app)/unauthorized',
+    path: '/unauthorized',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+  .lazy(() => import('./routes/(app)/unauthorized.lazy').then((d) => d.Route))
+const authAuthRoute = authAuthRouteImport.update({
+  id: '/(auth)/_auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const authLoginRoute = authLoginRouteImport.update({
@@ -102,26 +117,18 @@ const authLoginRoute = authLoginRouteImport.update({
   path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
-const authAuthRoute = authAuthRouteImport.update({
-  id: '/(auth)/_auth',
+const testTestRoute = testTestRouteImport.update({
+  id: '/(test)/test_',
+  path: '/test',
   getParentRoute: () => rootRouteImport,
 } as any)
-const appParentsRoute = appParentsRouteImport.update({
-  id: '/(app)/_parents',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const appKidsRoute = appKidsRouteImport.update({
-  id: '/(app)/_kids',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const appExamplesRoute = appExamplesRouteImport.update({
-  id: '/(app)/_examples',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const appAdminRoute = appAdminRouteImport.update({
-  id: '/(app)/_admin',
-  getParentRoute: () => rootRouteImport,
-} as any)
+const appExamplesFormLazyRoute = appExamplesFormLazyRouteImport
+  .update({
+    id: '/form',
+    path: '/form',
+    getParentRoute: () => appExamplesRoute,
+  } as any)
+  .lazy(() => import('./routes/(app)/_examples/form.lazy').then((d) => d.Route))
 const appExamplesQueryLazyRoute = appExamplesQueryLazyRouteImport
   .update({
     id: '/query',
@@ -131,52 +138,36 @@ const appExamplesQueryLazyRoute = appExamplesQueryLazyRouteImport
   .lazy(() =>
     import('./routes/(app)/_examples/query.lazy').then((d) => d.Route),
   )
-const appExamplesFormLazyRoute = appExamplesFormLazyRouteImport
-  .update({
-    id: '/form',
-    path: '/form',
-    getParentRoute: () => appExamplesRoute,
-  } as any)
-  .lazy(() => import('./routes/(app)/_examples/form.lazy').then((d) => d.Route))
-const testTestARoute = testTestARouteImport.update({
-  id: '/(test)/test/a_',
-  path: '/test/a',
-  getParentRoute: () => rootRouteImport,
+const appExamplesUiRoute = appExamplesUiRouteImport.update({
+  id: '/ui_',
+  path: '/ui',
+  getParentRoute: () => appExamplesRoute,
 } as any)
 const authAuthProfileRoute = authAuthProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
   getParentRoute: () => authAuthRoute,
 } as any)
-const appExamplesUiRoute = appExamplesUiRouteImport.update({
-  id: '/ui_',
-  path: '/ui',
-  getParentRoute: () => appExamplesRoute,
-} as any)
-const appParentsParentsIndexRoute = appParentsParentsIndexRouteImport.update({
-  id: '/parents/',
-  path: '/parents/',
-  getParentRoute: () => appParentsRoute,
-} as any)
-const appKidsKidsIndexRoute = appKidsKidsIndexRouteImport.update({
-  id: '/kids/',
-  path: '/kids/',
-  getParentRoute: () => appKidsRoute,
+const testTestARoute = testTestARouteImport.update({
+  id: '/(test)/test/a_',
+  path: '/test/a',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const appAdminAdminIndexRoute = appAdminAdminIndexRouteImport.update({
   id: '/admin/',
   path: '/admin/',
   getParentRoute: () => appAdminRoute,
 } as any)
-const appExamplesDemoTablesLazyRoute = appExamplesDemoTablesLazyRouteImport
-  .update({
-    id: '/demo/tables',
-    path: '/demo/tables',
-    getParentRoute: () => appExamplesRoute,
-  } as any)
-  .lazy(() =>
-    import('./routes/(app)/_examples/demo.tables.lazy').then((d) => d.Route),
-  )
+const appAdminAdminAnalyticsRoute = appAdminAdminAnalyticsRouteImport.update({
+  id: '/admin/analytics',
+  path: '/admin/analytics',
+  getParentRoute: () => appAdminRoute,
+} as any)
+const appAdminAdminUsersRoute = appAdminAdminUsersRouteImport.update({
+  id: '/admin/users',
+  path: '/admin/users',
+  getParentRoute: () => appAdminRoute,
+} as any)
 const appExamplesDemoDatabaseLazyRoute = appExamplesDemoDatabaseLazyRouteImport
   .update({
     id: '/demo/database',
@@ -186,25 +177,54 @@ const appExamplesDemoDatabaseLazyRoute = appExamplesDemoDatabaseLazyRouteImport
   .lazy(() =>
     import('./routes/(app)/_examples/demo.database.lazy').then((d) => d.Route),
   )
-const testTestASomethingRoute = testTestASomethingRouteImport.update({
-  id: '/(test)/test/a/something',
-  path: '/test/a/something',
-  getParentRoute: () => rootRouteImport,
+const appExamplesDemoTablesLazyRoute = appExamplesDemoTablesLazyRouteImport
+  .update({
+    id: '/demo/tables',
+    path: '/demo/tables',
+    getParentRoute: () => appExamplesRoute,
+  } as any)
+  .lazy(() =>
+    import('./routes/(app)/_examples/demo.tables.lazy').then((d) => d.Route),
+  )
+const appExamplesUiCategoryRoute = appExamplesUiCategoryRouteImport.update({
+  id: '/ui/$category',
+  path: '/ui/$category',
+  getParentRoute: () => appExamplesRoute,
 } as any)
-const testTestABRoute = testTestABRouteImport.update({
-  id: '/(test)/test/a/b_',
-  path: '/test/a/b',
-  getParentRoute: () => rootRouteImport,
+const appKidsKidsIndexRoute = appKidsKidsIndexRouteImport.update({
+  id: '/kids/',
+  path: '/kids/',
+  getParentRoute: () => appKidsRoute,
 } as any)
-const appParentsParentsTasksRoute = appParentsParentsTasksRouteImport.update({
-  id: '/parents/tasks_',
-  path: '/parents/tasks',
+const appKidsKidsEarnRoute = appKidsKidsEarnRouteImport.update({
+  id: '/kids/earn',
+  path: '/kids/earn',
+  getParentRoute: () => appKidsRoute,
+} as any)
+const appKidsKidsFitnessRoute = appKidsKidsFitnessRouteImport.update({
+  id: '/kids/fitness',
+  path: '/kids/fitness',
+  getParentRoute: () => appKidsRoute,
+} as any)
+const appKidsKidsHelpRoute = appKidsKidsHelpRouteImport.update({
+  id: '/kids/help',
+  path: '/kids/help',
+  getParentRoute: () => appKidsRoute,
+} as any)
+const appKidsKidsPlayRoute = appKidsKidsPlayRouteImport.update({
+  id: '/kids/play',
+  path: '/kids/play',
+  getParentRoute: () => appKidsRoute,
+} as any)
+const appParentsParentsIndexRoute = appParentsParentsIndexRouteImport.update({
+  id: '/parents/',
+  path: '/parents/',
   getParentRoute: () => appParentsRoute,
 } as any)
-const appParentsParentsRewardsRoute =
-  appParentsParentsRewardsRouteImport.update({
-    id: '/parents/rewards_',
-    path: '/parents/rewards',
+const appParentsParentsAchievementsRoute =
+  appParentsParentsAchievementsRouteImport.update({
+    id: '/parents/achievements',
+    path: '/parents/achievements',
     getParentRoute: () => appParentsRoute,
   } as any)
 const appParentsParentsApprovalsRoute =
@@ -213,64 +233,44 @@ const appParentsParentsApprovalsRoute =
     path: '/parents/approvals',
     getParentRoute: () => appParentsRoute,
   } as any)
-const appParentsParentsAchievementsRoute =
-  appParentsParentsAchievementsRouteImport.update({
-    id: '/parents/achievements',
-    path: '/parents/achievements',
+const appParentsParentsRewardsRoute =
+  appParentsParentsRewardsRouteImport.update({
+    id: '/parents/rewards_',
+    path: '/parents/rewards',
     getParentRoute: () => appParentsRoute,
   } as any)
-const appKidsKidsPlayRoute = appKidsKidsPlayRouteImport.update({
-  id: '/kids/play',
-  path: '/kids/play',
-  getParentRoute: () => appKidsRoute,
+const appParentsParentsTasksRoute = appParentsParentsTasksRouteImport.update({
+  id: '/parents/tasks_',
+  path: '/parents/tasks',
+  getParentRoute: () => appParentsRoute,
 } as any)
-const appKidsKidsHelpRoute = appKidsKidsHelpRouteImport.update({
-  id: '/kids/help',
-  path: '/kids/help',
-  getParentRoute: () => appKidsRoute,
-} as any)
-const appKidsKidsFitnessRoute = appKidsKidsFitnessRouteImport.update({
-  id: '/kids/fitness',
-  path: '/kids/fitness',
-  getParentRoute: () => appKidsRoute,
-} as any)
-const appKidsKidsEarnRoute = appKidsKidsEarnRouteImport.update({
-  id: '/kids/earn',
-  path: '/kids/earn',
-  getParentRoute: () => appKidsRoute,
-} as any)
-const appExamplesUiCategoryRoute = appExamplesUiCategoryRouteImport.update({
-  id: '/ui/$category',
-  path: '/ui/$category',
-  getParentRoute: () => appExamplesRoute,
-} as any)
-const appAdminAdminUsersRoute = appAdminAdminUsersRouteImport.update({
-  id: '/admin/users',
-  path: '/admin/users',
-  getParentRoute: () => appAdminRoute,
-} as any)
-const appAdminAdminAnalyticsRoute = appAdminAdminAnalyticsRouteImport.update({
-  id: '/admin/analytics',
-  path: '/admin/analytics',
-  getParentRoute: () => appAdminRoute,
-} as any)
-const testTestABCRoute = testTestABCRouteImport.update({
-  id: '/(test)/test/a/b/c',
-  path: '/test/a/b/c',
+const testTestABRoute = testTestABRouteImport.update({
+  id: '/(test)/test/a/b_',
+  path: '/test/a/b',
   getParentRoute: () => rootRouteImport,
 } as any)
-const appParentsParentsTasksNewRoute =
-  appParentsParentsTasksNewRouteImport.update({
-    id: '/parents/tasks/new',
-    path: '/parents/tasks/new',
-    getParentRoute: () => appParentsRoute,
-  } as any)
+const testTestASomethingRoute = testTestASomethingRouteImport.update({
+  id: '/(test)/test/a/something',
+  path: '/test/a/something',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const appParentsParentsTasksSequenceNumberRoute =
   appParentsParentsTasksSequenceNumberRouteImport.update({
     id: '/parents/tasks/$sequenceNumber',
     path: '/parents/tasks/$sequenceNumber',
     getParentRoute: () => appParentsRoute,
   } as any)
+const appParentsParentsTasksNewRoute =
+  appParentsParentsTasksNewRouteImport.update({
+    id: '/parents/tasks/new',
+    path: '/parents/tasks/new',
+    getParentRoute: () => appParentsRoute,
+  } as any)
+const testTestABCRoute = testTestABCRouteImport.update({
+  id: '/(test)/test/a/b/c',
+  path: '/test/a/b/c',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -524,25 +524,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/(app)/unauthorized': {
-      id: '/(app)/unauthorized'
-      path: '/unauthorized'
-      fullPath: '/unauthorized'
-      preLoaderRoute: typeof appUnauthorizedLazyRouteImport
+    '/(app)/_admin': {
+      id: '/(app)/_admin'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof appAdminRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/(app)/terms': {
-      id: '/(app)/terms'
-      path: '/terms'
-      fullPath: '/terms'
-      preLoaderRoute: typeof appTermsLazyRouteImport
+    '/(app)/_examples': {
+      id: '/(app)/_examples'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof appExamplesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/(app)/status': {
-      id: '/(app)/status'
-      path: '/status'
-      fullPath: '/status'
-      preLoaderRoute: typeof appStatusLazyRouteImport
+    '/(app)/_kids': {
+      id: '/(app)/_kids'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof appKidsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(app)/_parents': {
+      id: '/(app)/_parents'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof appParentsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/(app)/privacy': {
@@ -552,11 +559,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof appPrivacyLazyRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/(test)/test_': {
-      id: '/(test)/test_'
-      path: '/test'
-      fullPath: '/test'
-      preLoaderRoute: typeof testTestRouteImport
+    '/(app)/status': {
+      id: '/(app)/status'
+      path: '/status'
+      fullPath: '/status'
+      preLoaderRoute: typeof appStatusLazyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(app)/terms': {
+      id: '/(app)/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof appTermsLazyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(app)/unauthorized': {
+      id: '/(app)/unauthorized'
+      path: '/unauthorized'
+      fullPath: '/unauthorized'
+      preLoaderRoute: typeof appUnauthorizedLazyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(auth)/_auth': {
+      id: '/(auth)/_auth'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof authAuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/(auth)/login': {
@@ -566,47 +594,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof authLoginRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/(auth)/_auth': {
-      id: '/(auth)/_auth'
-      path: ''
-      fullPath: ''
-      preLoaderRoute: typeof authAuthRouteImport
+    '/(test)/test_': {
+      id: '/(test)/test_'
+      path: '/test'
+      fullPath: '/test'
+      preLoaderRoute: typeof testTestRouteImport
       parentRoute: typeof rootRouteImport
-    }
-    '/(app)/_parents': {
-      id: '/(app)/_parents'
-      path: ''
-      fullPath: ''
-      preLoaderRoute: typeof appParentsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/(app)/_kids': {
-      id: '/(app)/_kids'
-      path: ''
-      fullPath: ''
-      preLoaderRoute: typeof appKidsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/(app)/_examples': {
-      id: '/(app)/_examples'
-      path: ''
-      fullPath: ''
-      preLoaderRoute: typeof appExamplesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/(app)/_admin': {
-      id: '/(app)/_admin'
-      path: ''
-      fullPath: ''
-      preLoaderRoute: typeof appAdminRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/(app)/_examples/query': {
-      id: '/(app)/_examples/query'
-      path: '/query'
-      fullPath: '/query'
-      preLoaderRoute: typeof appExamplesQueryLazyRouteImport
-      parentRoute: typeof appExamplesRoute
     }
     '/(app)/_examples/form': {
       id: '/(app)/_examples/form'
@@ -615,19 +608,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof appExamplesFormLazyRouteImport
       parentRoute: typeof appExamplesRoute
     }
-    '/(test)/test/a_': {
-      id: '/(test)/test/a_'
-      path: '/test/a'
-      fullPath: '/test/a'
-      preLoaderRoute: typeof testTestARouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/(auth)/_auth/profile': {
-      id: '/(auth)/_auth/profile'
-      path: '/profile'
-      fullPath: '/profile'
-      preLoaderRoute: typeof authAuthProfileRouteImport
-      parentRoute: typeof authAuthRoute
+    '/(app)/_examples/query': {
+      id: '/(app)/_examples/query'
+      path: '/query'
+      fullPath: '/query'
+      preLoaderRoute: typeof appExamplesQueryLazyRouteImport
+      parentRoute: typeof appExamplesRoute
     }
     '/(app)/_examples/ui_': {
       id: '/(app)/_examples/ui_'
@@ -636,123 +622,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof appExamplesUiRouteImport
       parentRoute: typeof appExamplesRoute
     }
-    '/(app)/_parents/parents/': {
-      id: '/(app)/_parents/parents/'
-      path: '/parents'
-      fullPath: '/parents/'
-      preLoaderRoute: typeof appParentsParentsIndexRouteImport
-      parentRoute: typeof appParentsRoute
+    '/(auth)/_auth/profile': {
+      id: '/(auth)/_auth/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof authAuthProfileRouteImport
+      parentRoute: typeof authAuthRoute
     }
-    '/(app)/_kids/kids/': {
-      id: '/(app)/_kids/kids/'
-      path: '/kids'
-      fullPath: '/kids/'
-      preLoaderRoute: typeof appKidsKidsIndexRouteImport
-      parentRoute: typeof appKidsRoute
+    '/(test)/test/a_': {
+      id: '/(test)/test/a_'
+      path: '/test/a'
+      fullPath: '/test/a'
+      preLoaderRoute: typeof testTestARouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/(app)/_admin/admin/': {
       id: '/(app)/_admin/admin/'
       path: '/admin'
       fullPath: '/admin/'
       preLoaderRoute: typeof appAdminAdminIndexRouteImport
-      parentRoute: typeof appAdminRoute
-    }
-    '/(app)/_examples/demo/tables': {
-      id: '/(app)/_examples/demo/tables'
-      path: '/demo/tables'
-      fullPath: '/demo/tables'
-      preLoaderRoute: typeof appExamplesDemoTablesLazyRouteImport
-      parentRoute: typeof appExamplesRoute
-    }
-    '/(app)/_examples/demo/database': {
-      id: '/(app)/_examples/demo/database'
-      path: '/demo/database'
-      fullPath: '/demo/database'
-      preLoaderRoute: typeof appExamplesDemoDatabaseLazyRouteImport
-      parentRoute: typeof appExamplesRoute
-    }
-    '/(test)/test/a/something': {
-      id: '/(test)/test/a/something'
-      path: '/test/a/something'
-      fullPath: '/test/a/something'
-      preLoaderRoute: typeof testTestASomethingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/(test)/test/a/b_': {
-      id: '/(test)/test/a/b_'
-      path: '/test/a/b'
-      fullPath: '/test/a/b'
-      preLoaderRoute: typeof testTestABRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/(app)/_parents/parents/tasks_': {
-      id: '/(app)/_parents/parents/tasks_'
-      path: '/parents/tasks'
-      fullPath: '/parents/tasks'
-      preLoaderRoute: typeof appParentsParentsTasksRouteImport
-      parentRoute: typeof appParentsRoute
-    }
-    '/(app)/_parents/parents/rewards_': {
-      id: '/(app)/_parents/parents/rewards_'
-      path: '/parents/rewards'
-      fullPath: '/parents/rewards'
-      preLoaderRoute: typeof appParentsParentsRewardsRouteImport
-      parentRoute: typeof appParentsRoute
-    }
-    '/(app)/_parents/parents/approvals': {
-      id: '/(app)/_parents/parents/approvals'
-      path: '/parents/approvals'
-      fullPath: '/parents/approvals'
-      preLoaderRoute: typeof appParentsParentsApprovalsRouteImport
-      parentRoute: typeof appParentsRoute
-    }
-    '/(app)/_parents/parents/achievements': {
-      id: '/(app)/_parents/parents/achievements'
-      path: '/parents/achievements'
-      fullPath: '/parents/achievements'
-      preLoaderRoute: typeof appParentsParentsAchievementsRouteImport
-      parentRoute: typeof appParentsRoute
-    }
-    '/(app)/_kids/kids/play': {
-      id: '/(app)/_kids/kids/play'
-      path: '/kids/play'
-      fullPath: '/kids/play'
-      preLoaderRoute: typeof appKidsKidsPlayRouteImport
-      parentRoute: typeof appKidsRoute
-    }
-    '/(app)/_kids/kids/help': {
-      id: '/(app)/_kids/kids/help'
-      path: '/kids/help'
-      fullPath: '/kids/help'
-      preLoaderRoute: typeof appKidsKidsHelpRouteImport
-      parentRoute: typeof appKidsRoute
-    }
-    '/(app)/_kids/kids/fitness': {
-      id: '/(app)/_kids/kids/fitness'
-      path: '/kids/fitness'
-      fullPath: '/kids/fitness'
-      preLoaderRoute: typeof appKidsKidsFitnessRouteImport
-      parentRoute: typeof appKidsRoute
-    }
-    '/(app)/_kids/kids/earn': {
-      id: '/(app)/_kids/kids/earn'
-      path: '/kids/earn'
-      fullPath: '/kids/earn'
-      preLoaderRoute: typeof appKidsKidsEarnRouteImport
-      parentRoute: typeof appKidsRoute
-    }
-    '/(app)/_examples/ui/$category': {
-      id: '/(app)/_examples/ui/$category'
-      path: '/ui/$category'
-      fullPath: '/ui/$category'
-      preLoaderRoute: typeof appExamplesUiCategoryRouteImport
-      parentRoute: typeof appExamplesRoute
-    }
-    '/(app)/_admin/admin/users': {
-      id: '/(app)/_admin/admin/users'
-      path: '/admin/users'
-      fullPath: '/admin/users'
-      preLoaderRoute: typeof appAdminAdminUsersRouteImport
       parentRoute: typeof appAdminRoute
     }
     '/(app)/_admin/admin/analytics': {
@@ -762,12 +650,124 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof appAdminAdminAnalyticsRouteImport
       parentRoute: typeof appAdminRoute
     }
-    '/(test)/test/a/b/c': {
-      id: '/(test)/test/a/b/c'
-      path: '/test/a/b/c'
-      fullPath: '/test/a/b/c'
-      preLoaderRoute: typeof testTestABCRouteImport
+    '/(app)/_admin/admin/users': {
+      id: '/(app)/_admin/admin/users'
+      path: '/admin/users'
+      fullPath: '/admin/users'
+      preLoaderRoute: typeof appAdminAdminUsersRouteImport
+      parentRoute: typeof appAdminRoute
+    }
+    '/(app)/_examples/demo/database': {
+      id: '/(app)/_examples/demo/database'
+      path: '/demo/database'
+      fullPath: '/demo/database'
+      preLoaderRoute: typeof appExamplesDemoDatabaseLazyRouteImport
+      parentRoute: typeof appExamplesRoute
+    }
+    '/(app)/_examples/demo/tables': {
+      id: '/(app)/_examples/demo/tables'
+      path: '/demo/tables'
+      fullPath: '/demo/tables'
+      preLoaderRoute: typeof appExamplesDemoTablesLazyRouteImport
+      parentRoute: typeof appExamplesRoute
+    }
+    '/(app)/_examples/ui/$category': {
+      id: '/(app)/_examples/ui/$category'
+      path: '/ui/$category'
+      fullPath: '/ui/$category'
+      preLoaderRoute: typeof appExamplesUiCategoryRouteImport
+      parentRoute: typeof appExamplesRoute
+    }
+    '/(app)/_kids/kids/': {
+      id: '/(app)/_kids/kids/'
+      path: '/kids'
+      fullPath: '/kids/'
+      preLoaderRoute: typeof appKidsKidsIndexRouteImport
+      parentRoute: typeof appKidsRoute
+    }
+    '/(app)/_kids/kids/earn': {
+      id: '/(app)/_kids/kids/earn'
+      path: '/kids/earn'
+      fullPath: '/kids/earn'
+      preLoaderRoute: typeof appKidsKidsEarnRouteImport
+      parentRoute: typeof appKidsRoute
+    }
+    '/(app)/_kids/kids/fitness': {
+      id: '/(app)/_kids/kids/fitness'
+      path: '/kids/fitness'
+      fullPath: '/kids/fitness'
+      preLoaderRoute: typeof appKidsKidsFitnessRouteImport
+      parentRoute: typeof appKidsRoute
+    }
+    '/(app)/_kids/kids/help': {
+      id: '/(app)/_kids/kids/help'
+      path: '/kids/help'
+      fullPath: '/kids/help'
+      preLoaderRoute: typeof appKidsKidsHelpRouteImport
+      parentRoute: typeof appKidsRoute
+    }
+    '/(app)/_kids/kids/play': {
+      id: '/(app)/_kids/kids/play'
+      path: '/kids/play'
+      fullPath: '/kids/play'
+      preLoaderRoute: typeof appKidsKidsPlayRouteImport
+      parentRoute: typeof appKidsRoute
+    }
+    '/(app)/_parents/parents/': {
+      id: '/(app)/_parents/parents/'
+      path: '/parents'
+      fullPath: '/parents/'
+      preLoaderRoute: typeof appParentsParentsIndexRouteImport
+      parentRoute: typeof appParentsRoute
+    }
+    '/(app)/_parents/parents/achievements': {
+      id: '/(app)/_parents/parents/achievements'
+      path: '/parents/achievements'
+      fullPath: '/parents/achievements'
+      preLoaderRoute: typeof appParentsParentsAchievementsRouteImport
+      parentRoute: typeof appParentsRoute
+    }
+    '/(app)/_parents/parents/approvals': {
+      id: '/(app)/_parents/parents/approvals'
+      path: '/parents/approvals'
+      fullPath: '/parents/approvals'
+      preLoaderRoute: typeof appParentsParentsApprovalsRouteImport
+      parentRoute: typeof appParentsRoute
+    }
+    '/(app)/_parents/parents/rewards_': {
+      id: '/(app)/_parents/parents/rewards_'
+      path: '/parents/rewards'
+      fullPath: '/parents/rewards'
+      preLoaderRoute: typeof appParentsParentsRewardsRouteImport
+      parentRoute: typeof appParentsRoute
+    }
+    '/(app)/_parents/parents/tasks_': {
+      id: '/(app)/_parents/parents/tasks_'
+      path: '/parents/tasks'
+      fullPath: '/parents/tasks'
+      preLoaderRoute: typeof appParentsParentsTasksRouteImport
+      parentRoute: typeof appParentsRoute
+    }
+    '/(test)/test/a/b_': {
+      id: '/(test)/test/a/b_'
+      path: '/test/a/b'
+      fullPath: '/test/a/b'
+      preLoaderRoute: typeof testTestABRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/(test)/test/a/something': {
+      id: '/(test)/test/a/something'
+      path: '/test/a/something'
+      fullPath: '/test/a/something'
+      preLoaderRoute: typeof testTestASomethingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(app)/_parents/parents/tasks/$sequenceNumber': {
+      id: '/(app)/_parents/parents/tasks/$sequenceNumber'
+      path: '/parents/tasks/$sequenceNumber'
+      fullPath: '/parents/tasks/$sequenceNumber'
+      preLoaderRoute: typeof appParentsParentsTasksSequenceNumberRouteImport
+      parentRoute: typeof appParentsRoute
     }
     '/(app)/_parents/parents/tasks/new': {
       id: '/(app)/_parents/parents/tasks/new'
@@ -776,12 +776,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof appParentsParentsTasksNewRouteImport
       parentRoute: typeof appParentsRoute
     }
-    '/(app)/_parents/parents/tasks/$sequenceNumber': {
-      id: '/(app)/_parents/parents/tasks/$sequenceNumber'
-      path: '/parents/tasks/$sequenceNumber'
-      fullPath: '/parents/tasks/$sequenceNumber'
-      preLoaderRoute: typeof appParentsParentsTasksSequenceNumberRouteImport
-      parentRoute: typeof appParentsRoute
+    '/(test)/test/a/b/c': {
+      id: '/(test)/test/a/b/c'
+      path: '/test/a/b/c'
+      fullPath: '/test/a/b/c'
+      preLoaderRoute: typeof testTestABCRouteImport
+      parentRoute: typeof rootRouteImport
     }
   }
 }
