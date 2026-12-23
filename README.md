@@ -5,7 +5,7 @@ A client-side React application for Fambord, backed by the [Fambord API](../back
 ## Stack
 
 - [React 19](https://react.dev) - Client framework
-- [Vite 7](https://vite.dev) - Dev server and build
+- [Vite 8](https://vite.dev) - Dev server and build
 - [TypeScript](https://www.typescriptlang.org) - Strict mode
 - [TanStack Router](https://tanstack.com/router/latest/docs/framework/react/overview) - File-based, type-safe routing
 - [TanStack Query](https://tanstack.com/query/latest/docs/framework/react/overview) - Server state

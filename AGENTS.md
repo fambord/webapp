@@ -1,7 +1,7 @@
 # Fambord Frontend
 
 ## Stack
-- React 19 SPA, Vite 7, TypeScript strict
+- React 19 SPA, Vite 8, TypeScript strict
 - TanStack Router (file-based), TanStack Query, TanStack Table
 - Shadcn/UI (Radix) components, TailwindCSS 4, Lucide icons, Sonner toasts
 - Axios through the `apiClient` wrapper (`src/api/apiClient.ts`)
