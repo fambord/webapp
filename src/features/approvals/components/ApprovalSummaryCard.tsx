@@ -5,7 +5,7 @@ import {
 } from "@/common/ui/surfaces/card";
 import { ApprovalSummaryCardActions } from "@/features/approvals/components/ApprovalSummaryCardActions";
 import { BaseApprovalResponse } from "@/features/approvals/types";
-import TaskCategoryBadge from "@/features/tasks/components/TaskCategoryBadge";
+import { TaskCategoryBadge } from "@/features/tasks/components/TaskCategoryBadge";
 
 //TODO: Instead of using BaseApprovalResponse, create a new type that only Picks the needed properties.
 export interface TaskApprovalCardProps {

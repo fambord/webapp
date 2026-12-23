@@ -24,7 +24,7 @@ interface TaskFrequencyBadgeProps
   className?: string;
 }
 
-function TaskFrequencyBadge({
+export function TaskFrequencyBadge({
   frequency,
   className,
   size,
@@ -61,5 +61,3 @@ function TaskFrequencyBadge({
     </Tooltip>
   );
 }
-
-export default TaskFrequencyBadge;

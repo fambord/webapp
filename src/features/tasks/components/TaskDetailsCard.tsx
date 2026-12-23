@@ -9,8 +9,8 @@ import {
   CardTitle,
 } from "@/common/ui/surfaces/card";
 import { AssignedAvatarGroup } from "@/features/tasks/components/AssignedAvatarGroup";
-import TaskCategoryBadge from "@/features/tasks/components/TaskCategoryBadge";
-import TaskFrequencyBadge from "@/features/tasks/components/TaskFrequencyBadge";
+import { TaskCategoryBadge } from "@/features/tasks/components/TaskCategoryBadge";
+import { TaskFrequencyBadge } from "@/features/tasks/components/TaskFrequencyBadge";
 import { TaskModal } from "@/features/tasks/components/TaskModal";
 import { useTaskQuery } from "@/features/tasks/hooks/useTaskQuery";
 import { Task } from "@/features/tasks/types";

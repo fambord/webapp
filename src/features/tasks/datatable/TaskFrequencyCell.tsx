@@ -10,7 +10,7 @@ import {
   PopoverTrigger,
 } from "@/common/ui/overlay/popover";
 import { enumToArray } from "@/common/utils/enumToArray";
-import TaskFrequencyBadge from "@/features/tasks/components/TaskFrequencyBadge";
+import { TaskFrequencyBadge } from "@/features/tasks/components/TaskFrequencyBadge";
 import { useTaskMutations } from "@/features/tasks/hooks/useTaskMutations";
 import { Task, TaskFrequency } from "@/features/tasks/types";
 import { Row } from "@tanstack/react-table";

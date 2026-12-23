@@ -1,0 +1,63 @@
+# Fambord Frontend
+
+## Stack
+- React 19 SPA, Vite 7, TypeScript strict
+- TanStack Router (file-based), TanStack Query, TanStack Table
+- Shadcn/UI (Radix) components, TailwindCSS 4, Lucide icons, Sonner toasts
+- Axios through the `apiClient` wrapper (`src/api/apiClient.ts`)
+- Zod + React Hook Form for forms
+
+## Code Style
+- `@/` alias for all imports (maps to `src/`)
+- Double quotes (including JSX attributes), semicolons, 2-space indent, trailing commas, max line width 80
+- Functional components only; arrow functions in features
+- Named exports; default export only for `app.tsx` and lazy route pages
+- `cn()` from `@/common/utils/classNames` for conditional classNames
+
+## Structure
+```
+src/
+├── api/        # apiClient, apiEndpoints (all endpoint URLs)
+├── common/
+│   ├── ui/         # Shadcn/UI components by category
+│   ├── datatable/  # shared TanStack Table pieces (DataTableCore, headers, cells)
+│   ├── examples/   # usage demos for every UI category, check here before building UI
+│   └── hooks/, layout/, theme/, error/, utils/
+├── features/[feature]/  # api/, components/, hooks/, datatable/, types.ts
+└── routes/
+    ├── (app)/   # authenticated; role layouts _admin, _parents, _kids
+    ├── (auth)/  # login and profile
+    └── __root.tsx
+```
+
+## State
+- Server state: TanStack Query. Auth and theme: React Context. No Redux/Zustand.
+
+## Local Development
+- `npm run dev` starts Vite; it needs the backend running at `VITE_API_URL` (default `http://localhost:3000/v1`, see `.env.example` and `../backend`)
+- Client env vars need the `VITE_` prefix and are read via `import.meta.env.VITE_*`
+- Env vars are bundled into the client: never put secrets in them
+
+## Verification
+Run these before you finish a task. They match CI:
+```bash
+npm run lint
+npm run build   # runs tsc, then vite build
+```
+For a faster type-only check: `npx tsc --noEmit`
+
+## Git Workflow
+- Feature branches → `development` → `r2d2` (test server deploy)
+- CI runs on PRs to `development` and `r2d2`; deploy runs when a PR merges into `r2d2`
+
+## Skills
+- `/new-feature` — scaffold a feature module (types, API, query/mutation hooks, components, route)
+- `/optimize-frontend` — audit type safety, components, data fetching, performance, a11y
+
+## Do NOT
+- Add comments or documentation unless asked
+- Edit `src/routeTree.gen.ts` (auto-generated)
+- Import `@radix-ui/*` outside `src/common/ui/`; import components from `@/common/ui/...`
+- Install new UI libraries without discussing first
+- Use inline styles; use Tailwind classes
+- Build a new table from scratch; reuse `src/common/datatable/`

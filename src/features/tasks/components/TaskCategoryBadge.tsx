@@ -27,7 +27,7 @@ interface TaskCategoryBadgeProps
   className?: string;
 }
 
-function TaskCategoryBadge({
+export function TaskCategoryBadge({
   category,
   className,
   size,
@@ -73,5 +73,3 @@ function TaskCategoryBadge({
     </Tooltip>
   );
 }
-
-export default TaskCategoryBadge;

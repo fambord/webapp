@@ -5,6 +5,9 @@ import reactRefresh from 'eslint-plugin-react-refresh';
 
 export default [
   {
+    ignores: ['dist', 'eslint.config.js'],
+  },
+  {
     languageOptions: {
       ecmaVersion: 2021,
       sourceType: 'module',
@@ -13,7 +16,6 @@ export default [
         browser: true,
       },
     },
-    ignores: ['dist', 'eslint.config.js'],
     plugins: {
       '@typescript-eslint': typescriptPlugin,
       'react-hooks': reactHooks,

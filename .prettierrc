@@ -1,7 +1,7 @@
 {
   "tabWidth": 2,
-  "singleQuote": true,
+  "singleQuote": false,
   "trailingComma": "all",
-  "jsxSingleQuote": true,
-  "maxWidth": 120
+  "jsxSingleQuote": false,
+  "printWidth": 80
 }

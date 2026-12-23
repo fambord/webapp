@@ -31,3 +31,6 @@ npm-debug.log*
 
 # lock file
 package.lock.json
+# Devin personal overrides
+AGENTS.local.md
+.devin/config.local.json
