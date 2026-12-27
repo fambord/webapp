@@ -3,8 +3,9 @@ import * as React from "react";
 
 import { cn } from "@/common/utils/classNames";
 
-interface SliderProps
-  extends React.ComponentProps<typeof SliderPrimitive.Root> {
+interface SliderProps extends React.ComponentProps<
+  typeof SliderPrimitive.Root
+> {
   indicator?: React.ReactNode | ((value: number) => React.ReactNode);
 }
 

@@ -9,7 +9,7 @@ import {
   PersonStandingIcon,
   ShieldCheckIcon,
   TrophyIcon,
-  Users2Icon
+  Users2Icon,
 } from "lucide-react";
 
 export interface NavItem {

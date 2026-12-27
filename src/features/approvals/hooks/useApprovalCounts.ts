@@ -34,7 +34,7 @@ export const useApprovalCounts = (userId: string): ApprovalCountsResponse => {
     daily: queries[0].data ?? 0,
     weekly: queries[1].data ?? 0,
     monthly: queries[2].data ?? 0,
-    isLoading: queries.some(query => query.isLoading),
-    isError: queries.some(query => query.isError),
+    isLoading: queries.some((query) => query.isLoading),
+    isError: queries.some((query) => query.isError),
   };
 };

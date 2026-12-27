@@ -28,9 +28,9 @@ export const ApprovalSummaryCard = ({ approval }: TaskApprovalCardProps) => {
                 <div className="flex items-center gap-2 mb-3">
                   <span className="text-xs text-muted-foreground">
                     Completed:{" "}
-                    {new Date(
-                      approval.completedAt || Date.now(),
-                    ).toLocaleDateString()}
+                    {approval.completedAt
+                      ? new Date(approval.completedAt).toLocaleDateString()
+                      : "N/A"}
                   </span>
                 </div>
               </CardDescription>

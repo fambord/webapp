@@ -1,3 +1,4 @@
+import { AppTableFeatures } from "@/common/datatable/tableFeatures";
 import { Button } from "@/common/ui/actions/button";
 import { ActionModal } from "@/common/ui/overlay/ActionModal";
 import {
@@ -22,7 +23,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 
 interface TaskRowActionProps {
-  row: Row<Task>;
+  row: Row<AppTableFeatures, Task>;
 }
 
 export const TaskRowActions = ({ row }: TaskRowActionProps) => {
@@ -36,7 +37,7 @@ export const TaskRowActions = ({ row }: TaskRowActionProps) => {
 
   const handleDuplicateTask = () => {
     // Create a copy of the original task, omitting the id
-    const {...originalTask } = row.original;
+    const { ...originalTask } = row.original;
 
     // Modify title to indicate it's a duplicate
     const newTask = {

@@ -7,12 +7,9 @@
  * firstInitial("John Smith Doe") // returns 'JSD'
  */
 export function firstInitial(name: string) {
-  return (
-    name
-      ?.split(" ")
-      .map((name) => name[0])
-      .join("")
-      .toUpperCase()
-  );
-  }
-  
+  return name
+    ?.split(" ")
+    .map((name) => name[0])
+    .join("")
+    .toUpperCase();
+}

@@ -1,24 +1,28 @@
+import { AppTableFeatures } from "@/common/datatable/tableFeatures";
 import { Textarea } from "@/common/ui/fields/textarea";
 import { ActionModal } from "@/common/ui/overlay/ActionModal";
 import { useTaskMutations } from "@/features/tasks/hooks/useTaskMutations";
 import { Task } from "@/features/tasks/types";
 import { Row } from "@tanstack/react-table";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 interface EditableTextCellProps {
-  row: Row<Task>;
+  row: Row<AppTableFeatures, Task>;
   accessor: keyof Task;
 }
 
 export const EditableTextCell = ({ row, accessor }: EditableTextCellProps) => {
   const [isEditing, setIsEditing] = useState(false);
   const [showConfirmation, setShowConfirmation] = useState(false);
-  const [value, setValue] = useState(row.original[accessor] as string);
-  const { updateTaskMutation } = useTaskMutations();
+  const originalValue = row.original[accessor] as string;
+  const [value, setValue] = useState(originalValue);
+  const [prevOriginalValue, setPrevOriginalValue] = useState(originalValue);
 
-  useEffect(() => {
-    setValue(row.original[accessor] as string);
-  }, [row.original, accessor]);
+  if (originalValue !== prevOriginalValue) {
+    setPrevOriginalValue(originalValue);
+    setValue(originalValue);
+  }
+  const { updateTaskMutation } = useTaskMutations();
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key === "Enter" && !e.shiftKey) {

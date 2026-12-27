@@ -1,7 +1,7 @@
 # Fambord Frontend
 
 ## Stack
-- React 19 SPA, Vite 7, TypeScript strict
+- React 19 SPA, Vite 8, TypeScript strict
 - TanStack Router (file-based), TanStack Query, TanStack Table
 - Shadcn/UI (Radix) components, TailwindCSS 4, Lucide icons, Sonner toasts
 - Axios through the `apiClient` wrapper (`src/api/apiClient.ts`)
@@ -42,6 +42,7 @@ src/
 Run these before you finish a task. They match CI:
 ```bash
 npm run lint
+npm run format:check   # fix with: npm run format
 npm run build   # runs tsc, then vite build
 ```
 For a faster type-only check: `npx tsc --noEmit`

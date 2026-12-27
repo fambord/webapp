@@ -1,33 +1,32 @@
-import typescriptPlugin from '@typescript-eslint/eslint-plugin';
-import typescriptParser from '@typescript-eslint/parser';
-import reactHooks from 'eslint-plugin-react-hooks';
-import reactRefresh from 'eslint-plugin-react-refresh';
+import typescriptPlugin from "@typescript-eslint/eslint-plugin";
+import typescriptParser from "@typescript-eslint/parser";
+import reactHooks from "eslint-plugin-react-hooks";
+import { reactRefresh } from "eslint-plugin-react-refresh";
+import { defineConfig } from "eslint/config";
 
-export default [
+export default defineConfig(
   {
-    ignores: ['dist', 'eslint.config.js'],
+    ignores: ["dist", "src/routeTree.gen.ts"],
   },
   {
+    files: ["**/*.{ts,tsx}"],
     languageOptions: {
-      ecmaVersion: 2021,
-      sourceType: 'module',
+      ecmaVersion: 2022,
+      sourceType: "module",
       parser: typescriptParser,
-      globals: {
-        browser: true,
-      },
     },
     plugins: {
-      '@typescript-eslint': typescriptPlugin,
-      'react-hooks': reactHooks,
-      'react-refresh': reactRefresh,
+      "@typescript-eslint": typescriptPlugin,
     },
+    extends: [reactHooks.configs.flat.recommended, reactRefresh.configs.vite()],
     rules: {
-      'react-refresh/only-export-components': [
-        'warn',
-        { allowConstantExport: true },
-      ],
       ...typescriptPlugin.configs.recommended.rules,
-      ...reactHooks.configs.recommended.rules,
     },
   },
-];
+  {
+    files: ["src/routes/**/*.{ts,tsx}"],
+    rules: {
+      "react-refresh/only-export-components": "off",
+    },
+  },
+);

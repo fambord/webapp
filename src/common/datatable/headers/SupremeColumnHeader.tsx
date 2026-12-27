@@ -1,19 +1,22 @@
+import { AppTableFeatures } from "@/common/datatable/tableFeatures";
 import { AscDescSortHeader } from "@/common/datatable/headers/AscDescSortHeader";
 import { ColumnFilterDropdown } from "@/common/datatable/headers/ColumnFilterDropdown";
 import { Option } from "@/common/types";
 import { Button } from "@/common/ui/actions/button";
 import { cn } from "@/common/utils/classNames";
-import { Column } from "@tanstack/react-table";
+import { Column, RowData } from "@tanstack/react-table";
 import { useState } from "react";
 
-export interface SupremeColumnHeaderProps<TData, TValue>
-  extends React.HTMLAttributes<HTMLDivElement> {
-  column: Column<TData, TValue>;
+export interface SupremeColumnHeaderProps<
+  TData extends RowData,
+  TValue,
+> extends React.HTMLAttributes<HTMLDivElement> {
+  column: Column<AppTableFeatures, TData, TValue>;
   title: string;
   options?: Option[];
 }
 
-export const SupremeColumnHeader = <TData, TValue>({
+export const SupremeColumnHeader = <TData extends RowData, TValue>({
   column,
   title,
   options,

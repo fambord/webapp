@@ -13,16 +13,18 @@ import React from "react";
 
 export const UserAvatarCard = () => {
   const { profile, updateProfileMutation } = useProfile();
-  const [avatar, setAvatar] = React.useState<string | null>(
-    profile?.avatarUrl ?? null,
-  );
+  const profileAvatar = profile?.avatarUrl ?? null;
+  const [avatar, setAvatar] = React.useState<string | null>(profileAvatar);
+  const [prevProfileAvatar, setPrevProfileAvatar] =
+    React.useState(profileAvatar);
   const [isDirty, setIsDirty] = React.useState(false);
 
-  React.useEffect(() => {
-    if (profile?.avatarUrl) {
-      setAvatar(profile.avatarUrl);
+  if (profileAvatar !== prevProfileAvatar) {
+    setPrevProfileAvatar(profileAvatar);
+    if (profileAvatar) {
+      setAvatar(profileAvatar);
     }
-  }, [profile]);
+  }
 
   const handleUpdateProfile = (updatedData: Partial<UserProfile>) => {
     updateProfileMutation.mutate(updatedData);

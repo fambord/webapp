@@ -1,6 +1,6 @@
-import { usersApi } from "@/features/admin/api/usersApi"
-import { User } from "@/features/user/types"
-import { useQuery } from "@tanstack/react-query"
+import { usersApi } from "@/features/admin/api/usersApi";
+import { User } from "@/features/user/types";
+import { useQuery } from "@tanstack/react-query";
 
 export const useUserStatistics = () => {
   const { data, isLoading, isError } = useQuery({
@@ -9,11 +9,13 @@ export const useUserStatistics = () => {
       const res = await usersApi.getUsers();
       return res;
     },
-  })
+  });
 
   const totalUserCount = data?.length ?? 0;
-  const totalParentsCount = data?.filter((user) => user.group === "parent").length ?? 0;
-  const totalKidsCount = data?.filter((user) => user.group === "kid").length ?? 0;
+  const totalParentsCount =
+    data?.filter((user) => user.group === "parent").length ?? 0;
+  const totalKidsCount =
+    data?.filter((user) => user.group === "kid").length ?? 0;
 
   return {
     data,
@@ -22,6 +24,5 @@ export const useUserStatistics = () => {
     totalUserCount,
     totalParentsCount,
     totalKidsCount,
-  }
-}
-
+  };
+};

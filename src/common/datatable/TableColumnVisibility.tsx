@@ -1,3 +1,4 @@
+import { AppTableFeatures } from "@/common/datatable/tableFeatures";
 import { Button } from "@/common/ui/actions/button";
 import {
   DropdownMenu,
@@ -7,14 +8,14 @@ import {
   DropdownMenuSeparator,
 } from "@/common/ui/overlay/dropdown-menu";
 import { DropdownMenuTrigger } from "@radix-ui/react-dropdown-menu";
-import { Table } from "@tanstack/react-table";
+import { RowData, Table } from "@tanstack/react-table";
 import { Settings2 } from "lucide-react";
 
-interface TableColumnVisibilityProps<TData> {
-  table: Table<TData>;
+interface TableColumnVisibilityProps<TData extends RowData> {
+  table: Table<AppTableFeatures, TData>;
 }
 
-export const TableColumnVisibility = <TData,>({
+export const TableColumnVisibility = <TData extends RowData>({
   table,
 }: TableColumnVisibilityProps<TData>) => {
   return (

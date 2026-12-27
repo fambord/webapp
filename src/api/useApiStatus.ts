@@ -14,7 +14,7 @@ export const useApiStatus = () => {
       },
       {
         queryKey: ["ApiHealth"],
-        queryFn: rootApi.getHealth
+        queryFn: rootApi.getHealth,
       },
     ],
   });

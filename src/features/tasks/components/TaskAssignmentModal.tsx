@@ -1,3 +1,4 @@
+import { AppTableFeatures } from "@/common/datatable/tableFeatures";
 import { DataTableCore } from "@/common/datatable/DataTableCore";
 import { Checkbox } from "@/common/ui/fields/checkbox";
 import { ActionModal } from "@/common/ui/overlay/ActionModal";
@@ -31,17 +32,17 @@ export const TaskAssignmentModal = ({
     new Set(),
   );
 
+  const allTasks = tasks?.data;
+
   // Filter out tasks that are already assigned to the user
   const availableTasks = useMemo(() => {
-    if (!tasks?.data || !assignedTasks) return [];
+    if (!allTasks || !assignedTasks) return [];
 
     const assignedTaskIds = assignedTasks.map(
       (task: AssignedTask) => task.taskId,
     );
-    return tasks.data.filter(
-      (task: Task) => !assignedTaskIds.includes(task.id),
-    );
-  }, [tasks?.data, assignedTasks]);
+    return allTasks.filter((task: Task) => !assignedTaskIds.includes(task.id));
+  }, [allTasks, assignedTasks]);
 
   const handleTaskToggle = (taskId: string) => {
     setSelectedTaskIds((prev) => {
@@ -67,7 +68,7 @@ export const TaskAssignmentModal = ({
     }
   };
 
-  const taskSelectionColumns: ColumnDef<Task>[] = [
+  const taskSelectionColumns: ColumnDef<AppTableFeatures, Task>[] = [
     {
       id: "select",
       header: () => (
@@ -89,7 +90,6 @@ export const TaskAssignmentModal = ({
       ),
       enableSorting: false,
       enableHiding: false,
-      size: 48,
     },
     {
       accessorKey: "title",

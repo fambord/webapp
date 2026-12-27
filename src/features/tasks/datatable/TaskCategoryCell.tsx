@@ -1,3 +1,4 @@
+import { AppTableFeatures } from "@/common/datatable/tableFeatures";
 import {
   Command,
   CommandGroup,
@@ -17,7 +18,7 @@ import { Row } from "@tanstack/react-table";
 import { useState } from "react";
 
 interface TaskCategoryCellProps {
-  row: Row<Task>;
+  row: Row<AppTableFeatures, Task>;
 }
 
 export const TaskCategoryCell = ({ row }: TaskCategoryCellProps) => {
