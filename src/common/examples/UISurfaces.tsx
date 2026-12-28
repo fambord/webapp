@@ -164,7 +164,7 @@ function ScrollAreaTile() {
     {
       language: "tsx",
       filename: "scrollarea-usage",
-      code: `<ScrollArea className="h-[200px] w-[350px] rounded-md border p-4">
+      code: `<ScrollArea className="h-50 w-87.5 rounded-md border p-4">
   Put some long text here and the scroll area will appear.
 </ScrollArea>`,
     },
@@ -175,7 +175,7 @@ function ScrollAreaTile() {
       description="Augments native scroll functions for custom styling."
     >
       <div>
-        <ScrollArea className="h-[200px] w-[350px] rounded-md border p-4">
+        <ScrollArea className="h-50 w-87.5 rounded-md border p-4">
           Jokester began sneaking into the castle in the middle of the night and
           leaving jokes all over the place: under the king's pillow, in his
           soup, even in the royal toilet. The king was furious, but he couldn't
@@ -209,10 +209,10 @@ function ResizeableTile() {
     >
       <ResizablePanelGroup
         orientation="horizontal"
-        className="rounded-lg border md:min-w-[450px]"
+        className="rounded-lg border md:min-w-112.5"
       >
         <ResizablePanel defaultSize="50%">
-          <div className="flex h-[200px] items-center justify-center p-6">
+          <div className="flex h-50 items-center justify-center p-6">
             <span className="font-semibold">One</span>
           </div>
         </ResizablePanel>

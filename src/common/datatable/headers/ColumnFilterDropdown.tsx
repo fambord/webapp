@@ -68,7 +68,7 @@ export const ColumnFilterDropdown = <TData extends RowData, TValue>({
           </Button>
         </PopoverTrigger>
         <PopoverContent
-          className="p-0 w-auto max-w-[300px]"
+          className="p-0 w-auto max-w-75"
           side="bottom"
           align="end"
         >

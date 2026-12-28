@@ -42,7 +42,7 @@ export const SelectOptionCell = ({
             {selectedOption ? <>{selectedOption.value}</> : <>{initialValue}</>}
           </Button>
         </PopoverTrigger>
-        <PopoverContent className="p-0 w-[150px]" side="bottom" align="center">
+        <PopoverContent className="p-0 w-37.5" side="bottom" align="center">
           <Command>
             <CommandList>
               <CommandGroup>

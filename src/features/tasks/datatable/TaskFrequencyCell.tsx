@@ -56,7 +56,7 @@ export const TaskFrequencyCell = ({ row }: TaskFrequencyCellProps) => {
             <TaskFrequencyBadge size="sm" frequency={selectedFrequency} />
           </div>
         </PopoverTrigger>
-        <PopoverContent className="p-0 w-[200px]" side="bottom" align="start">
+        <PopoverContent className="p-0 w-50" side="bottom" align="start">
           <Command>
             <CommandList>
               <CommandGroup>

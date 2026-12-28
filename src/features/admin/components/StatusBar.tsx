@@ -29,8 +29,8 @@ const ApiRoot = () => {
         description="You just hit the root endpoint of the API."
       >
         <Header4>Response:</Header4>
-        <ScrollArea className="max-h-[300px] w-full">
-          <pre className="whitespace-pre-wrap break-words">
+        <ScrollArea className="max-h-75 w-full">
+          <pre className="whitespace-pre-wrap wrap-break-word">
             {JSON.stringify(apiRoot.data, null, 2)}
           </pre>
         </ScrollArea>
@@ -63,7 +63,7 @@ const ApiHealth = () => {
         description="Detailed information about the API health."
       >
         {apiHealth.data?.status === "ok" && (
-          <ScrollArea className="max-h-[300px] w-full">
+          <ScrollArea className="max-h-75 w-full">
             <div>Be cool, the API status is ok!</div>
           </ScrollArea>
         )}
@@ -75,8 +75,8 @@ const ApiHealth = () => {
         title="Database Health Details"
         description="Detailed information about the Database health."
       >
-        <ScrollArea className="max-h-[300px] w-full">
-          <pre className="whitespace-pre-wrap break-words">
+        <ScrollArea className="max-h-75 w-full">
+          <pre className="whitespace-pre-wrap wrap-break-word">
             {JSON.stringify(apiHealth.data?.details.database, null, 2)}
           </pre>
         </ScrollArea>
