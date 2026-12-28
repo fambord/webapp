@@ -36,7 +36,7 @@ export const TablePagination = <TData extends RowData>({
               table.setPageSize(Number(value));
             }}
           >
-            <SelectTrigger className="h-8 w-[70px]">
+            <SelectTrigger className="h-8 w-17.5">
               <SelectValue
                 placeholder={table.store.state.pagination.pageSize}
               />
@@ -50,7 +50,7 @@ export const TablePagination = <TData extends RowData>({
             </SelectContent>
           </Select>
         </div>
-        <div className="flex w-[100px] items-center justify-center text-sm font-medium">
+        <div className="flex w-25 items-center justify-center text-sm font-medium">
           Page {table.store.state.pagination.pageIndex + 1} of{" "}
           {table.getPageCount()}
         </div>

@@ -52,7 +52,7 @@ export function EnhancedSelector<T extends string>({
       <Popover open={open} onOpenChange={setOpen}>
         {label && <Label>{label}</Label>}
         <PopoverTrigger asChild>
-          <Button variant="outline" className="w-[150px] justify-start">
+          <Button variant="outline" className="w-37.5 justify-start">
             {value ? <>{value}</> : <p>Select {triggerText}</p>}
             <ChevronsUpDown className="ml-auto h-4 w-4" />
           </Button>
