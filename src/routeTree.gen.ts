@@ -35,6 +35,7 @@ import { Route as appParentsParentsIndexRouteImport } from './routes/(app)/_pare
 import { Route as appParentsParentsAchievementsRouteImport } from './routes/(app)/_parents/parents.achievements'
 import { Route as appParentsParentsApprovalsRouteImport } from './routes/(app)/_parents/parents.approvals'
 import { Route as appParentsParentsRewardsRouteImport } from './routes/(app)/_parents/parents.rewards_'
+import { Route as appParentsParentsSettingsRouteImport } from './routes/(app)/_parents/parents.settings'
 import { Route as appParentsParentsTasksRouteImport } from './routes/(app)/_parents/parents.tasks_'
 import { Route as testTestABRouteImport } from './routes/(test)/test.a.b_'
 import { Route as testTestASomethingRouteImport } from './routes/(test)/test.a.something'
@@ -239,6 +240,12 @@ const appParentsParentsRewardsRoute =
     path: '/parents/rewards',
     getParentRoute: () => appParentsRoute,
   } as any)
+const appParentsParentsSettingsRoute =
+  appParentsParentsSettingsRouteImport.update({
+    id: '/parents/settings',
+    path: '/parents/settings',
+    getParentRoute: () => appParentsRoute,
+  } as any)
 const appParentsParentsTasksRoute = appParentsParentsTasksRouteImport.update({
   id: '/parents/tasks_',
   path: '/parents/tasks',
@@ -295,6 +302,7 @@ export interface FileRoutesByFullPath {
   '/parents/achievements': typeof appParentsParentsAchievementsRoute
   '/parents/approvals': typeof appParentsParentsApprovalsRoute
   '/parents/rewards': typeof appParentsParentsRewardsRoute
+  '/parents/settings': typeof appParentsParentsSettingsRoute
   '/parents/tasks': typeof appParentsParentsTasksRoute
   '/test/a/b': typeof testTestABRoute
   '/test/a/something': typeof testTestASomethingRoute
@@ -330,6 +338,7 @@ export interface FileRoutesByTo {
   '/parents/achievements': typeof appParentsParentsAchievementsRoute
   '/parents/approvals': typeof appParentsParentsApprovalsRoute
   '/parents/rewards': typeof appParentsParentsRewardsRoute
+  '/parents/settings': typeof appParentsParentsSettingsRoute
   '/parents/tasks': typeof appParentsParentsTasksRoute
   '/test/a/b': typeof testTestABRoute
   '/test/a/something': typeof testTestASomethingRoute
@@ -371,6 +380,7 @@ export interface FileRoutesById {
   '/(app)/_parents/parents/achievements': typeof appParentsParentsAchievementsRoute
   '/(app)/_parents/parents/approvals': typeof appParentsParentsApprovalsRoute
   '/(app)/_parents/parents/rewards_': typeof appParentsParentsRewardsRoute
+  '/(app)/_parents/parents/settings': typeof appParentsParentsSettingsRoute
   '/(app)/_parents/parents/tasks_': typeof appParentsParentsTasksRoute
   '/(test)/test/a/b_': typeof testTestABRoute
   '/(test)/test/a/something': typeof testTestASomethingRoute
@@ -408,6 +418,7 @@ export interface FileRouteTypes {
     | '/parents/achievements'
     | '/parents/approvals'
     | '/parents/rewards'
+    | '/parents/settings'
     | '/parents/tasks'
     | '/test/a/b'
     | '/test/a/something'
@@ -443,6 +454,7 @@ export interface FileRouteTypes {
     | '/parents/achievements'
     | '/parents/approvals'
     | '/parents/rewards'
+    | '/parents/settings'
     | '/parents/tasks'
     | '/test/a/b'
     | '/test/a/something'
@@ -483,6 +495,7 @@ export interface FileRouteTypes {
     | '/(app)/_parents/parents/achievements'
     | '/(app)/_parents/parents/approvals'
     | '/(app)/_parents/parents/rewards_'
+    | '/(app)/_parents/parents/settings'
     | '/(app)/_parents/parents/tasks_'
     | '/(test)/test/a/b_'
     | '/(test)/test/a/something'
@@ -741,6 +754,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof appParentsParentsRewardsRouteImport
       parentRoute: typeof appParentsRoute
     }
+    '/(app)/_parents/parents/settings': {
+      id: '/(app)/_parents/parents/settings'
+      path: '/parents/settings'
+      fullPath: '/parents/settings'
+      preLoaderRoute: typeof appParentsParentsSettingsRouteImport
+      parentRoute: typeof appParentsRoute
+    }
     '/(app)/_parents/parents/tasks_': {
       id: '/(app)/_parents/parents/tasks_'
       path: '/parents/tasks'
@@ -847,6 +867,7 @@ interface appParentsRouteChildren {
   appParentsParentsAchievementsRoute: typeof appParentsParentsAchievementsRoute
   appParentsParentsApprovalsRoute: typeof appParentsParentsApprovalsRoute
   appParentsParentsRewardsRoute: typeof appParentsParentsRewardsRoute
+  appParentsParentsSettingsRoute: typeof appParentsParentsSettingsRoute
   appParentsParentsTasksRoute: typeof appParentsParentsTasksRoute
   appParentsParentsIndexRoute: typeof appParentsParentsIndexRoute
   appParentsParentsTasksSequenceNumberRoute: typeof appParentsParentsTasksSequenceNumberRoute
@@ -857,6 +878,7 @@ const appParentsRouteChildren: appParentsRouteChildren = {
   appParentsParentsAchievementsRoute: appParentsParentsAchievementsRoute,
   appParentsParentsApprovalsRoute: appParentsParentsApprovalsRoute,
   appParentsParentsRewardsRoute: appParentsParentsRewardsRoute,
+  appParentsParentsSettingsRoute: appParentsParentsSettingsRoute,
   appParentsParentsTasksRoute: appParentsParentsTasksRoute,
   appParentsParentsIndexRoute: appParentsParentsIndexRoute,
   appParentsParentsTasksSequenceNumberRoute:
