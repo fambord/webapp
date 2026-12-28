@@ -1,5 +1,5 @@
-import { InfoCard } from "@/common/ui/surfaces/InfoCard"
-import { AppWindowIcon } from "lucide-react"
+import { InfoCard } from "@/common/ui/surfaces/InfoCard";
+import { AppWindowIcon } from "lucide-react";
 
 export const AppSettingsCard = () => {
   return (
@@ -12,5 +12,5 @@ export const AppSettingsCard = () => {
       <div>Points per dollar</div>
       <div>Payout thresholds</div>
     </InfoCard>
-  )
-}
+  );
+};

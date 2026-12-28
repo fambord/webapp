@@ -17,7 +17,7 @@ function Query() {
     <div className="p-2">
       <p>Watch out for Dogs...</p>
       {status === "success" ? (
-        <div className="overflow-hidden w-[640px] h-[480px]">
+        <div className="overflow-hidden w-160 h-120">
           <img src={data.message} alt="dog" className="w-full" />
         </div>
       ) : (

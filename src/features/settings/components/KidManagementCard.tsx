@@ -1,12 +1,12 @@
-import { Button } from "@/common/ui/actions/button"
-import { Accordion } from "@/common/ui/surfaces/accordion"
-import { InfoCard } from "@/common/ui/surfaces/InfoCard"
-import { useKidManager } from "@/features/parents/hooks/useKidManager"
-import { PlusIcon, UsersIcon } from "lucide-react"
-import { KidAccordionRow } from "./KidAccordianRow"
+import { Button } from "@/common/ui/actions/button";
+import { Accordion } from "@/common/ui/surfaces/accordion";
+import { InfoCard } from "@/common/ui/surfaces/InfoCard";
+import { useKidManager } from "@/features/parents/hooks/useKidManager";
+import { PlusIcon, UsersIcon } from "lucide-react";
+import { KidAccordionRow } from "./KidAccordianRow";
 
 export const KidManagementCard = () => {
-  const { kidProfiles, isLoadingIds } = useKidManager()
+  const { kidProfiles, isLoadingIds } = useKidManager();
 
   return (
     <InfoCard
@@ -24,7 +24,11 @@ export const KidManagementCard = () => {
       {kidProfiles && kidProfiles.length > 0 ? (
         <Accordion type="multiple" className="w-full">
           {kidProfiles.map((kid) => (
-            <KidAccordionRow key={kid.profile.userId} profile={kid.profile} username={kid.username} />
+            <KidAccordionRow
+              key={kid.profile.userId}
+              profile={kid.profile}
+              username={kid.username}
+            />
           ))}
         </Accordion>
       ) : (
@@ -33,5 +37,5 @@ export const KidManagementCard = () => {
         </p>
       )}
     </InfoCard>
-  )
-}
+  );
+};
