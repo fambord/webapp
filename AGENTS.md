@@ -45,7 +45,13 @@ npm run lint
 npm run format:check   # fix with: npm run format
 npm run build   # runs tsc, then vite build
 ```
-For a faster type-only check: `npx tsc --noEmit`
+For a faster type-only check: `npm run typecheck`
+
+## Formatting and Pre-commit Hook
+- Prettier rules live in `.prettierrc` (double quotes); `.prettierignore` lists excluded paths. Do not override them per file
+- `.vscode/settings.json` formats on save with Prettier and fixes ESLint issues
+- Husky runs `.husky/pre-commit` on every commit: lint-staged (ESLint fix + Prettier on staged files, see `.lintstagedrc.json`), then `npm run typecheck`
+- Never bypass the hook with `--no-verify`; fix the failure instead
 
 ## Git Workflow
 - Feature branches → `development` → `r2d2` (test server deploy)
