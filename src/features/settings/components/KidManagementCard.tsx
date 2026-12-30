@@ -19,7 +19,7 @@ export const KidManagementCard = () => {
       loading={isLoadingIds}
       footer={
         <Button
-          variant="outline"
+          variant="primary"
           size="sm"
           className="w-full gap-1.5"
           onClick={() => setAddKidOpen(true)}
