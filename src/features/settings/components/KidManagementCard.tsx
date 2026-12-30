@@ -3,10 +3,13 @@ import { Accordion } from "@/common/ui/surfaces/accordion";
 import { InfoCard } from "@/common/ui/surfaces/InfoCard";
 import { useKidManager } from "@/features/parents/hooks/useKidManager";
 import { PlusIcon, UsersIcon } from "lucide-react";
+import { useState } from "react";
+import { AddKidModal } from "./AddKidModal";
 import { KidAccordionRow } from "./KidAccordianRow";
 
 export const KidManagementCard = () => {
   const { kidProfiles, isLoadingIds } = useKidManager();
+  const [addKidOpen, setAddKidOpen] = useState(false);
 
   return (
     <InfoCard
@@ -15,7 +18,12 @@ export const KidManagementCard = () => {
       icon={<UsersIcon />}
       loading={isLoadingIds}
       footer={
-        <Button variant="outline" size="sm" className="w-full gap-1.5">
+        <Button
+          variant="outline"
+          size="sm"
+          className="w-full gap-1.5"
+          onClick={() => setAddKidOpen(true)}
+        >
           <PlusIcon className="h-4 w-4" />
           Add Kid
         </Button>
@@ -36,6 +44,7 @@ export const KidManagementCard = () => {
           No kids added yet.
         </p>
       )}
+      <AddKidModal modalOpen={addKidOpen} onModalOpenChange={setAddKidOpen} />
     </InfoCard>
   );
 };
