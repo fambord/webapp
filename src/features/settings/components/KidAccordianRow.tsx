@@ -10,6 +10,7 @@ import {
   AccordionTrigger,
 } from "@/common/ui/surfaces/accordion";
 import { firstInitial } from "@/common/utils/firstInitial";
+import { formatDateOnly } from "@/common/utils/formatDateOnly";
 import { UserProfile } from "@/features/user/types";
 import { CoinsIcon, PiggyBankIcon } from "lucide-react";
 
@@ -59,7 +60,7 @@ export const KidAccordionRow = ({
           </div>
           {profile.birthDate && (
             <p className="text-muted-foreground text-xs">
-              Birthday: {new Date(profile.birthDate).toLocaleDateString()}
+              Birthday: {formatDateOnly(profile.birthDate)}
             </p>
           )}
         </div>

@@ -8,6 +8,7 @@ import {
   FormLabel,
   FormMessage,
 } from "@/common/ui/surfaces/form";
+import { cn } from "@/common/utils/classNames";
 import { useAddKid } from "@/features/parents/hooks/useAddKid";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect, useRef } from "react";
@@ -62,7 +63,7 @@ export const AddKidModal = ({
       { ...data, birthDate: birthDate || undefined },
       {
         onSuccess: () => {
-          toast.success("Kid added!");
+          toast.success(`${data.firstName} has been added`);
           onModalOpenChange(false);
         },
       },
@@ -119,7 +120,14 @@ export const AddKidModal = ({
                 <FormItem>
                   <FormLabel>Birthdate</FormLabel>
                   <FormControl>
-                    <Input type="date" {...field} />
+                    <Input
+                      type="date"
+                      className={cn(
+                        "dark:scheme-dark",
+                        !field.value && "text-muted-foreground",
+                      )}
+                      {...field}
+                    />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
