@@ -2,6 +2,10 @@ const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:3000/v1";
 
 export const API_ENDPOINTS = {
   BASE: BASE_URL,
+  AUTH: {
+    LOGIN: "/auth/login",
+    REGISTER: "/auth/register",
+  },
   USERS: {
     GET_ALL: "/users",
     GET_BY_GROUP: (group: string) => `/users/group/${group}`,
@@ -48,5 +52,13 @@ export const API_ENDPOINTS = {
     CREATE: "/rewards",
     UPDATE: (id: string) => `/rewards/${id}`,
     DELETE: (id: string) => `/rewards/${id}`,
+  },
+  ALLOWANCE: {
+    CASHOUT_ALL: "/allowance/cashout",
+    CASHOUT_USER: (userId: string) => `/allowance/cashout/${userId}`,
+  },
+  SETTINGS: {
+    GET: "/settings",
+    UPDATE: "/settings",
   },
 };
