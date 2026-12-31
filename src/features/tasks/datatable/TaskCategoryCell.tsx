@@ -1,3 +1,4 @@
+import { AppTableFeatures } from "@/common/datatable/tableFeatures";
 import {
   Command,
   CommandGroup,
@@ -10,14 +11,14 @@ import {
   PopoverTrigger,
 } from "@/common/ui/overlay/popover";
 import { enumToArray } from "@/common/utils/enumToArray";
-import TaskCategoryBadge from "@/features/tasks/components/TaskCategoryBadge";
+import { TaskCategoryBadge } from "@/features/tasks/components/TaskCategoryBadge";
 import { useTaskMutations } from "@/features/tasks/hooks/useTaskMutations";
 import { Task, TaskCategory } from "@/features/tasks/types";
 import { Row } from "@tanstack/react-table";
 import { useState } from "react";
 
 interface TaskCategoryCellProps {
-  row: Row<Task>;
+  row: Row<AppTableFeatures, Task>;
 }
 
 export const TaskCategoryCell = ({ row }: TaskCategoryCellProps) => {
@@ -55,7 +56,7 @@ export const TaskCategoryCell = ({ row }: TaskCategoryCellProps) => {
             <TaskCategoryBadge size="sm" category={selectedCategory} />
           </div>
         </PopoverTrigger>
-        <PopoverContent className="p-0 w-[200px]" side="bottom" align="start">
+        <PopoverContent className="p-0 w-50" side="bottom" align="start">
           <Command>
             <CommandList>
               <CommandGroup>

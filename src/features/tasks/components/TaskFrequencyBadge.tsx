@@ -18,13 +18,14 @@ import {
   Repeat2Icon,
 } from "lucide-react";
 
-interface TaskFrequencyBadgeProps
-  extends VariantProps<typeof badgeShellVariants> {
+interface TaskFrequencyBadgeProps extends VariantProps<
+  typeof badgeShellVariants
+> {
   frequency: TaskFrequency;
   className?: string;
 }
 
-function TaskFrequencyBadge({
+export function TaskFrequencyBadge({
   frequency,
   className,
   size,
@@ -61,5 +62,3 @@ function TaskFrequencyBadge({
     </Tooltip>
   );
 }
-
-export default TaskFrequencyBadge;

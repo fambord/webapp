@@ -1,12 +1,16 @@
+import { AppTableFeatures } from "@/common/datatable/tableFeatures";
 import { DataTableCore } from "@/common/datatable/DataTableCore";
 import { ColumnTitle } from "@/common/datatable/headers/ColumnTitle";
 import { Spinner } from "@/common/ui/feedback/spinner";
 import { useAssignedTasksByUser } from "@/features/tasks/hooks/useAssignedTasksByUser";
 import { ColumnDef } from "@tanstack/react-table";
 
-const activeTasksColumns: ColumnDef<{
-  title: string;
-}>[] = [
+const activeTasksColumns: ColumnDef<
+  AppTableFeatures,
+  {
+    title: string;
+  }
+>[] = [
   {
     accessorKey: "title",
     header: () => <ColumnTitle title="Title" />,

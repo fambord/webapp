@@ -1,11 +1,15 @@
+import { AppTableFeatures } from "@/common/datatable/tableFeatures";
 import { TableCell, TableHead, TableRow } from "@/common/ui/data/table";
 import {
   ColumnDef,
   flexRender,
+  RowData,
   Table as ReactTable,
 } from "@tanstack/react-table";
 
-export const renderTableHeader = <TData,>(table: ReactTable<TData>) => {
+export const renderTableHeader = <TData extends RowData>(
+  table: ReactTable<AppTableFeatures, TData>,
+) => {
   return table.getHeaderGroups().map((headerGroup) => (
     <TableRow key={headerGroup.id}>
       {headerGroup.headers.map((header) => (
@@ -19,12 +23,12 @@ export const renderTableHeader = <TData,>(table: ReactTable<TData>) => {
   ));
 };
 
-export const renderTableBody = <TData, TValue>({
+export const renderTableBody = <TData extends RowData>({
   table,
   columns,
 }: {
-  table: ReactTable<TData>;
-  columns: ColumnDef<TData, TValue>[];
+  table: ReactTable<AppTableFeatures, TData>;
+  columns: ColumnDef<AppTableFeatures, TData>[];
 }) => {
   return table.getRowModel().rows?.length ? (
     table.getRowModel().rows.map((row) => (

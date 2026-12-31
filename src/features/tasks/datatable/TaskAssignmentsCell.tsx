@@ -1,3 +1,4 @@
+import { AppTableFeatures } from "@/common/datatable/tableFeatures";
 import { ActionModal } from "@/common/ui/overlay/ActionModal";
 import { AssignedUserAvatar } from "@/features/tasks/components/AssignedUserAvatar";
 import { AssignedUserSelection } from "@/features/tasks/components/AssignedUserSelection";
@@ -8,7 +9,7 @@ import { Edit2Icon, PlusIcon } from "lucide-react";
 import { useState } from "react";
 
 interface TaskAssignmentsCellProps {
-  row: Row<Task>;
+  row: Row<AppTableFeatures, Task>;
 }
 
 export const TaskAssignmentsCell = ({ row }: TaskAssignmentsCellProps) => {

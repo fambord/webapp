@@ -7,23 +7,28 @@ export const useTasksQuery = () => {
 
   const refreshTasks = () => {
     queryClient.resetQueries({ queryKey: ["tasks"] });
+  };
 
-  }
-
-  const { data: tasks, isLoading, error } = useQuery<TaskListResponse>({
+  const {
+    data: tasks,
+    isLoading,
+    error,
+  } = useQuery<TaskListResponse>({
     queryKey: ["tasks"],
     queryFn: taskApi.getTasks,
   });
 
-  const assignedTasks = tasks?.data ? tasks.data.filter(task =>
-    task.assignments.some(assignment => assignment.status === "ASSIGNED")
-  ) : [];
+  const assignedTasks = tasks?.data
+    ? tasks.data.filter((task) =>
+        task.assignments.some((assignment) => assignment.status === "ASSIGNED"),
+      )
+    : [];
 
   return {
     tasks,
     assignedTasks,
     isLoading,
     error,
-    refreshTasks
-  }
+    refreshTasks,
+  };
 };

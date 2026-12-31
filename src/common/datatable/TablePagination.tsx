@@ -1,3 +1,4 @@
+import { AppTableFeatures } from "@/common/datatable/tableFeatures";
 import { Button } from "@/common/ui/actions/button";
 import {
   Select,
@@ -6,7 +7,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/common/ui/overlay/select";
-import { Table as ReactTable } from "@tanstack/react-table";
+import { RowData, Table as ReactTable } from "@tanstack/react-table";
 import {
   ChevronLeft,
   ChevronRight,
@@ -14,11 +15,11 @@ import {
   ChevronsRight,
 } from "lucide-react";
 
-interface TablePaginationProps<TData> {
-  table: ReactTable<TData>;
+interface TablePaginationProps<TData extends RowData> {
+  table: ReactTable<AppTableFeatures, TData>;
 }
 
-export const TablePagination = <TData,>({
+export const TablePagination = <TData extends RowData>({
   table,
 }: TablePaginationProps<TData>) => {
   return (
@@ -30,13 +31,15 @@ export const TablePagination = <TData,>({
         <div className="flex items-center space-x-2">
           <p className="text-sm font-medium">Rows per page</p>
           <Select
-            value={`${table.getState().pagination.pageSize}`}
+            value={`${table.store.state.pagination.pageSize}`}
             onValueChange={(value) => {
               table.setPageSize(Number(value));
             }}
           >
-            <SelectTrigger className="h-8 w-[70px]">
-              <SelectValue placeholder={table.getState().pagination.pageSize} />
+            <SelectTrigger className="h-8 w-17.5">
+              <SelectValue
+                placeholder={table.store.state.pagination.pageSize}
+              />
             </SelectTrigger>
             <SelectContent side="top">
               {[5, 10, 20, 30, 40, 50].map((pageSize) => (
@@ -47,8 +50,8 @@ export const TablePagination = <TData,>({
             </SelectContent>
           </Select>
         </div>
-        <div className="flex w-[100px] items-center justify-center text-sm font-medium">
-          Page {table.getState().pagination.pageIndex + 1} of{" "}
+        <div className="flex w-25 items-center justify-center text-sm font-medium">
+          Page {table.store.state.pagination.pageIndex + 1} of{" "}
           {table.getPageCount()}
         </div>
         <div className="flex items-center space-x-2">

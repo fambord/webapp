@@ -20,9 +20,12 @@ function DetailedItem({
   return (
     <Item variant="outline">
       <ItemMedia variant="image">
-        {React.cloneElement(media as React.ReactElement, {
-          className: "text-highlight",
-        })}
+        {React.cloneElement(
+          media as React.ReactElement<{ className?: string }>,
+          {
+            className: "text-highlight",
+          },
+        )}
       </ItemMedia>
       <ItemContent>
         <ItemTitle>{title}</ItemTitle>

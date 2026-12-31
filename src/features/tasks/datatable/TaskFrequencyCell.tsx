@@ -1,3 +1,4 @@
+import { AppTableFeatures } from "@/common/datatable/tableFeatures";
 import {
   Command,
   CommandGroup,
@@ -10,14 +11,14 @@ import {
   PopoverTrigger,
 } from "@/common/ui/overlay/popover";
 import { enumToArray } from "@/common/utils/enumToArray";
-import TaskFrequencyBadge from "@/features/tasks/components/TaskFrequencyBadge";
+import { TaskFrequencyBadge } from "@/features/tasks/components/TaskFrequencyBadge";
 import { useTaskMutations } from "@/features/tasks/hooks/useTaskMutations";
 import { Task, TaskFrequency } from "@/features/tasks/types";
 import { Row } from "@tanstack/react-table";
 import { useState } from "react";
 
 interface TaskFrequencyCellProps {
-  row: Row<Task>;
+  row: Row<AppTableFeatures, Task>;
 }
 
 export const TaskFrequencyCell = ({ row }: TaskFrequencyCellProps) => {
@@ -55,7 +56,7 @@ export const TaskFrequencyCell = ({ row }: TaskFrequencyCellProps) => {
             <TaskFrequencyBadge size="sm" frequency={selectedFrequency} />
           </div>
         </PopoverTrigger>
-        <PopoverContent className="p-0 w-[200px]" side="bottom" align="start">
+        <PopoverContent className="p-0 w-50" side="bottom" align="start">
           <Command>
             <CommandList>
               <CommandGroup>

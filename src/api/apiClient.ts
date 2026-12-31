@@ -1,6 +1,6 @@
-import axios, { AxiosError, AxiosInstance, AxiosRequestConfig } from 'axios';
-import { toast } from 'sonner';
-import { API_ENDPOINTS } from './apiEndpoints';
+import axios, { AxiosError, AxiosInstance, AxiosRequestConfig } from "axios";
+import { toast } from "sonner";
+import { API_ENDPOINTS } from "./apiEndpoints";
 
 export class ApiError extends Error {
   status: number;
@@ -8,7 +8,7 @@ export class ApiError extends Error {
 
   constructor(message: string, status: number, data?: unknown) {
     super(message);
-    this.name = 'ApiError';
+    this.name = "ApiError";
     this.status = status;
     this.data = data;
   }
@@ -17,7 +17,7 @@ export class ApiError extends Error {
 const axiosInstance: AxiosInstance = axios.create({
   baseURL: API_ENDPOINTS.BASE,
   headers: {
-    'Content-Type': 'application/json',
+    "Content-Type": "application/json",
   },
 });
 
@@ -33,18 +33,19 @@ const defaultErrorHandlerOptions: ApiErrorHandlerOptions = {
 
 export const handleApiError = (
   error: unknown,
-  options: ApiErrorHandlerOptions = defaultErrorHandlerOptions
+  options: ApiErrorHandlerOptions = defaultErrorHandlerOptions,
 ): never => {
   // Convert to ApiError if it's not already
-  const apiError = error instanceof ApiError
-    ? error
-    : error instanceof AxiosError && error.response
-      ? new ApiError(
-        error.response.data?.message || error.message || 'Unknown error',
-        error.response.status,
-        error.response.data
-      )
-      : new ApiError('Unknown error occurred', 500);
+  const apiError =
+    error instanceof ApiError
+      ? error
+      : error instanceof AxiosError && error.response
+        ? new ApiError(
+            error.response.data?.message || error.message || "Unknown error",
+            error.response.status,
+            error.response.data,
+          )
+        : new ApiError("Unknown error occurred", 500);
 
   // This is where we pop the toast.
   if (options.showErrorToast !== false) {
@@ -83,9 +84,13 @@ export const handleApiError = (
 ); */
 
 export const apiClient = {
-  get: async <T>(url: string, config?: AxiosRequestConfig, options?: ApiErrorHandlerOptions): Promise<T> => {
-    if (url.includes('undefined')) {
-      throw new ApiError('Invalid URL: contains undefined', 400);
+  get: async <T>(
+    url: string,
+    config?: AxiosRequestConfig,
+    options?: ApiErrorHandlerOptions,
+  ): Promise<T> => {
+    if (url.includes("undefined")) {
+      throw new ApiError("Invalid URL: contains undefined", 400);
     }
     try {
       const response = await axiosInstance.get<T>(url, config);
@@ -95,7 +100,12 @@ export const apiClient = {
     }
   },
 
-  post: async <T>(url: string, data?: unknown, config?: AxiosRequestConfig, options?: ApiErrorHandlerOptions): Promise<T> => {
+  post: async <T>(
+    url: string,
+    data?: unknown,
+    config?: AxiosRequestConfig,
+    options?: ApiErrorHandlerOptions,
+  ): Promise<T> => {
     try {
       const response = await axiosInstance.post<T>(url, data, config);
       return response.data;
@@ -104,7 +114,12 @@ export const apiClient = {
     }
   },
 
-  put: async <T>(url: string, data?: unknown, config?: AxiosRequestConfig, options?: ApiErrorHandlerOptions): Promise<T> => {
+  put: async <T>(
+    url: string,
+    data?: unknown,
+    config?: AxiosRequestConfig,
+    options?: ApiErrorHandlerOptions,
+  ): Promise<T> => {
     try {
       const response = await axiosInstance.put<T>(url, data, config);
       return response.data;
@@ -113,7 +128,12 @@ export const apiClient = {
     }
   },
 
-  patch: async <T>(url: string, data?: unknown, config?: AxiosRequestConfig, options?: ApiErrorHandlerOptions): Promise<T> => {
+  patch: async <T>(
+    url: string,
+    data?: unknown,
+    config?: AxiosRequestConfig,
+    options?: ApiErrorHandlerOptions,
+  ): Promise<T> => {
     try {
       const response = await axiosInstance.patch<T>(url, data, config);
       return response.data;
@@ -122,7 +142,11 @@ export const apiClient = {
     }
   },
 
-  delete: async <T>(url: string, config?: AxiosRequestConfig, options?: ApiErrorHandlerOptions): Promise<T> => {
+  delete: async <T>(
+    url: string,
+    config?: AxiosRequestConfig,
+    options?: ApiErrorHandlerOptions,
+  ): Promise<T> => {
     try {
       const response = await axiosInstance.delete<T>(url, config);
       return response.data;
@@ -132,11 +156,11 @@ export const apiClient = {
   },
 
   request: async <T>(
-    method: 'get' | 'post' | 'put' | 'patch' | 'delete',
+    method: "get" | "post" | "put" | "patch" | "delete",
     url: string,
     data?: unknown,
     config?: AxiosRequestConfig,
-    options?: ApiErrorHandlerOptions
+    options?: ApiErrorHandlerOptions,
   ): Promise<T> => {
     try {
       const response = await axiosInstance.request<T>({
@@ -149,7 +173,7 @@ export const apiClient = {
     } catch (error) {
       return handleApiError(error, {
         ...options,
-        errorContext: `${method.toUpperCase()} request`
+        errorContext: `${method.toUpperCase()} request`,
       });
     }
   },

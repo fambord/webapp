@@ -23,7 +23,7 @@ function TableTile() {
   <TableCaption>Table Caption</TableCaption>
   <TableHeader>
     <TableRow>
-      <TableHead className="w-[100px]">W-100 Column</TableHead>
+      <TableHead className="w-25">W-100 Column</TableHead>
       <TableHead>Middle Column</TableHead>
       <TableHead>Middle Column</TableHead>
       <TableHead className="text-right">Right Align Column</TableHead>
@@ -49,7 +49,7 @@ function TableTile() {
         <TableCaption>Table Caption</TableCaption>
         <TableHeader>
           <TableRow>
-            <TableHead className="w-[100px]">W-100 Column</TableHead>
+            <TableHead className="w-25">W-100 Column</TableHead>
             <TableHead>Middle Column</TableHead>
             <TableHead>Middle Column</TableHead>
             <TableHead className="text-right">Right Align Column</TableHead>

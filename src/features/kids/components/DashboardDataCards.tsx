@@ -2,7 +2,7 @@ import { Button } from "@/common/ui/actions/button";
 import { StyledPiggyBankIcon } from "@/common/ui/display/styled-icons";
 import { DataCard } from "@/common/ui/surfaces/DataCard";
 import { Header2 } from "@/common/ui/typography/typography";
-import TaskCategoryBadge from "@/features/tasks/components/TaskCategoryBadge";
+import { TaskCategoryBadge } from "@/features/tasks/components/TaskCategoryBadge";
 import { TaskCategory } from "@/features/tasks/types";
 import { useProfile } from "@/features/user/hooks/useProfile";
 import { CheckCircle2Icon } from "lucide-react";

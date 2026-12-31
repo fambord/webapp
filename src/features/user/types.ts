@@ -17,7 +17,7 @@ export interface UserProfile {
   username: string;
   email: string;
   firstName: string;
-  birthDate: Date;
+  birthDate: string;
   bio: string;
   statusEmoji: string;
   status: string;

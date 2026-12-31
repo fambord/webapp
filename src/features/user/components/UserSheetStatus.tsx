@@ -5,16 +5,19 @@ import { Paragraph } from "@/common/ui/typography/typography";
 import { useProfile } from "@/features/user/hooks/useProfile";
 import { UserProfile } from "@/features/user/types";
 import { CheckIcon, XIcon } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 export const UserSheetStatus = () => {
   const { profile, updateProfileMutation } = useProfile();
-  const [status, setStatus] = useState(profile?.status ?? "");
+  const profileStatus = profile?.status ?? "";
+  const [status, setStatus] = useState(profileStatus);
+  const [prevProfileStatus, setPrevProfileStatus] = useState(profileStatus);
   const [changed, setChanged] = useState(false);
 
-  useEffect(() => {
-    setStatus(profile?.status ?? "");
-  }, [profile?.status]);
+  if (profileStatus !== prevProfileStatus) {
+    setPrevProfileStatus(profileStatus);
+    setStatus(profileStatus);
+  }
 
   const handleStatusChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const newStatus = e.target.value;

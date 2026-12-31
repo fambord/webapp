@@ -1,21 +1,21 @@
 import { User } from "@/features/user/types";
 export enum TaskCategory {
-  Personal = 'PERSONAL',
-  Academic = 'ACADEMIC',
-  Household = 'HOUSEHOLD',
-  Friendly = 'FRIENDLY',
-  Helpful = 'HELPFUL',
-  Improvement = 'IMPROVEMENT',
-  Fitness = 'FITNESS',
-  Other = 'OTHER'
+  Personal = "PERSONAL",
+  Academic = "ACADEMIC",
+  Household = "HOUSEHOLD",
+  Friendly = "FRIENDLY",
+  Helpful = "HELPFUL",
+  Improvement = "IMPROVEMENT",
+  Fitness = "FITNESS",
+  Other = "OTHER",
 }
 
 export enum TaskFrequency {
-  Once = 'ONCE',
-  Daily = 'DAILY',
-  Weekly = 'WEEKLY',
-  Monthly = 'MONTHLY',
-  Repeat = 'REPEAT'
+  Once = "ONCE",
+  Daily = "DAILY",
+  Weekly = "WEEKLY",
+  Monthly = "MONTHLY",
+  Repeat = "REPEAT",
 }
 
 export interface Comment {
@@ -40,7 +40,7 @@ export interface Task {
     status: string;
     user: {
       id: string;
-    }
+    };
   }[];
 }
 

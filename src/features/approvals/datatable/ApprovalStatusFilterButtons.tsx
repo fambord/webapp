@@ -1,3 +1,4 @@
+import { AppTableFeatures } from "@/common/datatable/tableFeatures";
 import { Button } from "@/common/ui/actions/button";
 import {
   Tooltip,
@@ -5,7 +6,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/common/ui/feedback/tooltip";
-import { Column } from "@tanstack/react-table";
+import { Column, RowData } from "@tanstack/react-table";
 import {
   CheckCircleIcon,
   ClockIcon,
@@ -14,8 +15,8 @@ import {
   XCircleIcon,
 } from "lucide-react";
 
-interface ApprovalStatusFilterButtonsProps<TData> {
-  column: Column<TData, unknown>;
+interface ApprovalStatusFilterButtonsProps<TData extends RowData> {
+  column: Column<AppTableFeatures, TData, unknown>;
 }
 
 interface FilterButtonConfig {
@@ -24,7 +25,7 @@ interface FilterButtonConfig {
   className: string;
 }
 
-export function ApprovalStatusFilterButtons<TData>({
+export function ApprovalStatusFilterButtons<TData extends RowData>({
   column,
 }: ApprovalStatusFilterButtonsProps<TData>) {
   const setFilter = (status: string) => {

@@ -1,3 +1,4 @@
+import { AppTableFeatures } from "@/common/datatable/tableFeatures";
 import { AscDescSortHeader } from "@/common/datatable/headers/AscDescSortHeader";
 import { ColumnTitle } from "@/common/datatable/headers/ColumnTitle";
 import { SearchInputHeader } from "@/common/datatable/headers/SearchInputHeader";
@@ -9,7 +10,10 @@ import { UserAvatar } from "@/features/user/components/UserAvatar";
 import { ColumnDef } from "@tanstack/react-table";
 import { CalendarArrowDownIcon, CalendarArrowUpIcon } from "lucide-react";
 
-export const approvalListColumns: ColumnDef<BaseApprovalResponse>[] = [
+export const approvalListColumns: ColumnDef<
+  AppTableFeatures,
+  BaseApprovalResponse
+>[] = [
   {
     accessorKey: "approvedAt",
     header: ({ column }) => (

@@ -1,0 +1,8 @@
+dist
+node_modules
+src/routeTree.gen.ts
+.tanstack
+*.md
+.devin
+.github
+package-lock.json

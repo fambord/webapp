@@ -164,7 +164,7 @@ function ScrollAreaTile() {
     {
       language: "tsx",
       filename: "scrollarea-usage",
-      code: `<ScrollArea className="h-[200px] w-[350px] rounded-md border p-4">
+      code: `<ScrollArea className="h-50 w-87.5 rounded-md border p-4">
   Put some long text here and the scroll area will appear.
 </ScrollArea>`,
     },
@@ -175,7 +175,7 @@ function ScrollAreaTile() {
       description="Augments native scroll functions for custom styling."
     >
       <div>
-        <ScrollArea className="h-[200px] w-[350px] rounded-md border p-4">
+        <ScrollArea className="h-50 w-87.5 rounded-md border p-4">
           Jokester began sneaking into the castle in the middle of the night and
           leaving jokes all over the place: under the king's pillow, in his
           soup, even in the royal toilet. The king was furious, but he couldn't
@@ -195,7 +195,7 @@ function ResizeableTile() {
     {
       language: "tsx",
       filename: "resizable-usage",
-      code: `<ResizablePanelGroup direction="horizontal">
+      code: `<ResizablePanelGroup orientation="horizontal">
   <ResizablePanel>One</ResizablePanel>
   <ResizableHandle />
   <ResizablePanel>Two</ResizablePanel>
@@ -208,24 +208,24 @@ function ResizeableTile() {
       description="Accessible, resizable panel groups with optional drag handles."
     >
       <ResizablePanelGroup
-        direction="horizontal"
-        className="rounded-lg border md:min-w-[450px]"
+        orientation="horizontal"
+        className="rounded-lg border md:min-w-112.5"
       >
-        <ResizablePanel defaultSize={50}>
-          <div className="flex h-[200px] items-center justify-center p-6">
+        <ResizablePanel defaultSize="50%">
+          <div className="flex h-50 items-center justify-center p-6">
             <span className="font-semibold">One</span>
           </div>
         </ResizablePanel>
         <ResizableHandle />
-        <ResizablePanel defaultSize={50}>
-          <ResizablePanelGroup direction="vertical">
-            <ResizablePanel defaultSize={25}>
+        <ResizablePanel defaultSize="50%">
+          <ResizablePanelGroup orientation="vertical">
+            <ResizablePanel defaultSize="25%">
               <div className="flex h-full items-center justify-center p-6">
                 <span className="font-semibold">Two</span>
               </div>
             </ResizablePanel>
             <ResizableHandle />
-            <ResizablePanel defaultSize={75}>
+            <ResizablePanel defaultSize="75%">
               <div className="flex h-full items-center justify-center p-6">
                 <span className="font-semibold">Three</span>
               </div>

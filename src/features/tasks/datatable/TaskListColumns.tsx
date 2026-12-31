@@ -1,3 +1,4 @@
+import { AppTableFeatures } from "@/common/datatable/tableFeatures";
 import { SearchInputHeader } from "@/common/datatable/headers/SearchInputHeader";
 import { SupremeColumnHeader } from "@/common/datatable/headers/SupremeColumnHeader";
 import { Coin } from "@/common/ui/display/coin";
@@ -13,7 +14,7 @@ import { enumToArray } from "@/common/utils/enumToArray";
 import { Task, TaskCategory, TaskFrequency } from "@/features/tasks/types";
 import { ColumnDef } from "@tanstack/react-table";
 
-export const taskListColumns: ColumnDef<Task>[] = [
+export const taskListColumns: ColumnDef<AppTableFeatures, Task>[] = [
   {
     id: "actions",
     cell: ({ row }) => <TaskRowActions row={row} />,
@@ -21,7 +22,7 @@ export const taskListColumns: ColumnDef<Task>[] = [
 
   {
     accessorKey: "frequency",
-    filterFn: "arrIncludesSome",
+    filterFn: "arrHas",
     header: ({ column }) => (
       <SupremeColumnHeader
         column={column}
@@ -33,7 +34,7 @@ export const taskListColumns: ColumnDef<Task>[] = [
   },
   {
     accessorKey: "category",
-    filterFn: "arrIncludesSome",
+    filterFn: "arrHas",
     header: ({ column }) => (
       <SupremeColumnHeader
         column={column}

@@ -1,3 +1,7 @@
+import {
+  AppTableFeatures,
+  appTableFeatures,
+} from "@/common/datatable/tableFeatures";
 import { TableColumnVisibility } from "@/common/datatable/TableColumnVisibility";
 import { TablePagination } from "@/common/datatable/TablePagination";
 import {
@@ -14,30 +18,33 @@ import { Header4 } from "@/common/ui/typography/typography";
 import { cn } from "@/common/utils/classNames";
 import {
   ColumnDef,
-  getCoreRowModel,
-  getFilteredRowModel,
-  getPaginationRowModel,
-  getSortedRowModel,
-  TableState,
-  useReactTable,
+  RowData,
   type Table as ReactTable,
+  TableState,
+  useTable,
 } from "@tanstack/react-table";
 import React from "react";
 
-interface DataTableCoreProps<TData, TValue> {
-  columns: ColumnDef<TData, TValue>[];
+interface DataTableCoreProps<TData extends RowData> {
+  columns: ColumnDef<AppTableFeatures, TData>[];
   data: TData[];
   title?: React.ReactNode;
-  actions?: React.ReactNode | ((table: ReactTable<TData>) => React.ReactNode);
-  options?: React.ReactNode | ((table: ReactTable<TData>) => React.ReactNode);
-  caption?: React.ReactNode | ((table: ReactTable<TData>) => React.ReactNode);
+  actions?:
+    | React.ReactNode
+    | ((table: ReactTable<AppTableFeatures, TData>) => React.ReactNode);
+  options?:
+    | React.ReactNode
+    | ((table: ReactTable<AppTableFeatures, TData>) => React.ReactNode);
+  caption?:
+    | React.ReactNode
+    | ((table: ReactTable<AppTableFeatures, TData>) => React.ReactNode);
   headerClassName?: string;
   showPagination?: boolean;
   showColumnVisibility?: boolean;
-  initialState?: Partial<TableState>;
+  initialState?: Partial<TableState<AppTableFeatures>>;
 }
 
-export const DataTableCore = <TData, TValue>({
+export const DataTableCore = <TData extends RowData>({
   columns,
   data,
   title,
@@ -48,15 +55,12 @@ export const DataTableCore = <TData, TValue>({
   showPagination = true,
   showColumnVisibility = true,
   initialState,
-}: DataTableCoreProps<TData, TValue>) => {
-  const table = useReactTable({
+}: DataTableCoreProps<TData>) => {
+  const table = useTable({
+    features: appTableFeatures,
     data,
     columns,
     initialState,
-    getCoreRowModel: getCoreRowModel(),
-    getPaginationRowModel: getPaginationRowModel(),
-    getFilteredRowModel: getFilteredRowModel(),
-    getSortedRowModel: getSortedRowModel(),
   });
 
   const actionsToolbar =

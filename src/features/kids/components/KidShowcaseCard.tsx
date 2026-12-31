@@ -10,7 +10,7 @@ import {
   StatValue,
 } from "@/common/ui/typography/typography";
 import { useApprovalCounts } from "@/features/approvals/hooks/useApprovalCounts";
-import TaskFrequencyBadge from "@/features/tasks/components/TaskFrequencyBadge";
+import { TaskFrequencyBadge } from "@/features/tasks/components/TaskFrequencyBadge";
 import { TaskFrequency } from "@/features/tasks/types";
 
 export const KidShowcaseCard = ({ userId }: { userId: string }) => {
