@@ -7,7 +7,11 @@ import { useState } from "react";
 import { AddKidModal } from "./AddKidModal";
 import { KidAccordionRow } from "./KidAccordianRow";
 
-export const KidManagementCard = () => {
+export const KidManagementCard = ({
+  expandedKidId,
+}: {
+  expandedKidId?: string;
+}) => {
   const { kidProfiles, isLoadingIds } = useKidManager();
   const [addKidOpen, setAddKidOpen] = useState(false);
 
@@ -30,7 +34,11 @@ export const KidManagementCard = () => {
       }
     >
       {kidProfiles && kidProfiles.length > 0 ? (
-        <Accordion type="multiple" className="w-full">
+        <Accordion
+          type="multiple"
+          className="w-full"
+          defaultValue={expandedKidId ? [expandedKidId] : undefined}
+        >
           {kidProfiles.map((kid) => (
             <KidAccordionRow
               key={kid.profile.userId}

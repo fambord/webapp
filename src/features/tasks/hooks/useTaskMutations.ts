@@ -43,9 +43,33 @@ export const useTaskMutations = () => {
       taskApi.assignTasksToUser(userId, taskIds),
     onSuccess: () => {
       refreshTasks();
-      queryClient.invalidateQueries({ queryKey: ["assignedTasks"] });
-      queryClient.invalidateQueries({ queryKey: ["approvalsByUser"] });
-      queryClient.invalidateQueries({ queryKey: ["assignedTasksByUser"] });
+      queryClient.invalidateQueries({ queryKey: ["task-assignments"] });
+      queryClient.invalidateQueries({ queryKey: ["approvals-by-user"] });
+      queryClient.invalidateQueries({ queryKey: ["assigned-tasks-by-user"] });
+    },
+  });
+
+  const unassignUserFromTaskMutation = useMutation({
+    mutationFn: async ({
+      taskId,
+      userId,
+    }: {
+      taskId: string;
+      userId: string;
+    }) => {
+      const assignedUsers = await taskApi.getAssignedUsers(taskId);
+      return taskApi.assignUsersToTask(
+        taskId,
+        assignedUsers.map((user) => user.id).filter((id) => id !== userId),
+      );
+    },
+    onSuccess: () => {
+      refreshTasks();
+      queryClient.invalidateQueries({ queryKey: ["assigned-tasks-by-user"] });
+      queryClient.invalidateQueries({ queryKey: ["task-assignments"] });
+      queryClient.invalidateQueries({ queryKey: ["approvals"] });
+      queryClient.invalidateQueries({ queryKey: ["approvals-by-user"] });
+      queryClient.invalidateQueries({ queryKey: ["pending-approvals"] });
     },
   });
 
@@ -56,5 +80,6 @@ export const useTaskMutations = () => {
     duplicateTaskMutation,
     assignTaskMutation,
     assignTasksToUserMutation,
+    unassignUserFromTaskMutation,
   };
 };

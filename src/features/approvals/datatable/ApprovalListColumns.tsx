@@ -69,7 +69,8 @@ export const approvalListColumns: ColumnDef<
     ),
   },
   {
-    accessorKey: "userAvatarUrl",
+    accessorKey: "userId",
+    filterFn: "equals",
     header: () => <div className="text-center">User</div>,
     cell: ({ row }) => (
       <div className="flex justify-center">

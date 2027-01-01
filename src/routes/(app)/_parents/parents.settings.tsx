@@ -4,16 +4,21 @@ import { GeneralSettingsCard } from "@/features/settings/components/GeneralSetti
 import { KidManagementCard } from "@/features/settings/components/KidManagementCard";
 import { NotificationSettingsCard } from "@/features/settings/components/NotificationSettingsCard";
 import { createFileRoute } from "@tanstack/react-router";
+import { z } from "zod";
 
 export const Route = createFileRoute("/(app)/_parents/parents/settings")({
+  validateSearch: z.object({
+    kid: z.string().optional().catch(undefined),
+  }),
   component: FamilySettingsPage,
 });
 
 function FamilySettingsPage() {
+  const { kid } = Route.useSearch();
   return (
     <PageContainer title="Settings" description="Manage your family settings.">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <KidManagementCard />
+        <KidManagementCard expandedKidId={kid} />
         <AppSettingsCard />
         <NotificationSettingsCard />
         <GeneralSettingsCard />
