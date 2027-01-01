@@ -39,6 +39,7 @@ import { UserProfile } from "@/features/user/types";
 import {
   AlertCircleIcon,
   ListChecksIcon,
+  PlusIcon,
   SparklesIcon,
   StickyNoteIcon,
 } from "lucide-react";
@@ -177,9 +178,10 @@ export const KidAssignedTasksCard = ({
         </CardDescription>
         <CardAction>
           <Button
-            variant="secondary"
+            variant="primary"
             onClick={() => setAssignmentModalOpen(true)}
           >
+            <PlusIcon />
             Assign a task
           </Button>
         </CardAction>

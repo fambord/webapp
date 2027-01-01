@@ -20,7 +20,11 @@ import { ApprovalActionModal } from "@/features/approvals/components/ApprovalAct
 import { ApprovalSummaryCard } from "@/features/approvals/components/ApprovalSummaryCard";
 import { useApprovalsByUser } from "@/features/approvals/hooks/useApprovalsByUser";
 import { UserProfile } from "@/features/user/types";
-import { ClipboardCheckIcon, PartyPopperIcon } from "lucide-react";
+import {
+  CheckCheckIcon,
+  ClipboardCheckIcon,
+  PartyPopperIcon,
+} from "lucide-react";
 import { useState } from "react";
 
 export const KidApprovalsCard = ({
@@ -53,10 +57,11 @@ export const KidApprovalsCard = ({
         </CardDescription>
         <CardAction>
           <Button
-            variant="secondary"
+            variant="primary"
             disabled={approvals.length === 0}
             onClick={() => setConfirmModalOpen(true)}
           >
+            <CheckCheckIcon />
             Approve All
           </Button>
         </CardAction>
