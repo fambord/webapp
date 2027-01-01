@@ -2,7 +2,7 @@ import { ErrorCard } from "@/common/error/ErrorCard";
 import { Spinner } from "@/common/ui/feedback/spinner";
 import { Tile } from "@/common/ui/surfaces/Tile";
 import { KidApprovalsCard } from "@/features/parents/components/KidApprovalsCard";
-import { AssignedTasksDatatable } from "@/features/parents/components/KidAssignedTasksCard";
+import { KidAssignedTasksCard } from "@/features/parents/components/KidAssignedTasksCard";
 import { KidProfileCard } from "@/features/parents/components/KidProfileCard";
 import { useUserProfile } from "@/features/user/hooks/useUserProfile";
 
@@ -37,7 +37,7 @@ export const KidSummaryTile = ({ id }: KidSummaryTileProps) => {
         </div>
         <div className="min-w-3/4 flex flex-col gap-2">
           <KidApprovalsCard userProfile={userProfile} />
-          <AssignedTasksDatatable userId={userProfile.userId} />
+          <KidAssignedTasksCard userProfile={userProfile} />
         </div>
       </div>
     </Tile>
