@@ -40,7 +40,7 @@ export const KidApprovalsCard = ({
   if (error) return <ErrorCard message="Error getting user approval list." />;
 
   const approvals = approvalsByUser?.data ?? [];
-  const totalCoins = approvals.reduce(
+  const totalPoints = approvals.reduce(
     (total, approval) => total + approval.pointsPossible,
     0,
   );
@@ -53,7 +53,7 @@ export const KidApprovalsCard = ({
           Awaiting Approval
         </CardTitle>
         <CardDescription>
-          {approvals.length} waiting for {totalCoins} coins
+          {approvals.length} waiting for {totalPoints} points
         </CardDescription>
         <CardAction>
           <Button

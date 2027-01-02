@@ -54,6 +54,8 @@ npm run preview   # serve the production build from dist/
 
 The TanStack Router plugin regenerates `src/routeTree.gen.ts` automatically. Don't edit it by hand.
 
+If the dev server is running while you commit, stage whole files (`git add -A`). With a partially staged route file, the plugin rewrites files while the pre-commit hook runs, and the hook fails with `Failed to restore unstaged changes`.
+
 ## Checks
 
 There are no unit tests yet. Run these before opening a PR (CI runs the same checks):

@@ -94,7 +94,7 @@ function CoinTile() {
     { language: "tsx", filename: "coin-usage", code: `code here` },
   ];
   return (
-    <Tile title="Coin" description="Displays a coin amount with an icon.">
+    <Tile title="Coin" description="Displays a point value as a coin.">
       <div className="grid grid-cols-1 gap-y-6 mb-4">
         <div className="flex gap-6">
           <Coin value={10} />

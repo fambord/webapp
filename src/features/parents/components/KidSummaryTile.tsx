@@ -65,10 +65,7 @@ export const KidSummaryTile = ({ id }: KidSummaryTileProps) => {
               </Link>
             </DropdownMenuItem>
             <DropdownMenuItem asChild>
-              <Link
-                to="/parents/approvals"
-                search={{ kid: userProfile.userId }}
-              >
+              <Link to="/parents/ledger" search={{ kid: userProfile.userId }}>
                 <HistoryIcon className="mr-2 h-4 w-4" />
                 View history
               </Link>

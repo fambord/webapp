@@ -1,23 +1,11 @@
-import { PageContainer } from "@/common/layout/PageContainer";
-import { ApprovalListDatatable } from "@/features/approvals/datatable/ApprovalListDatatable";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 import { z } from "zod";
 
 export const Route = createFileRoute("/(app)/_parents/parents/approvals")({
   validateSearch: z.object({
     kid: z.string().optional().catch(undefined),
   }),
-  component: ParentsApprovalsPage,
+  beforeLoad: ({ search }) => {
+    throw redirect({ to: "/parents/ledger", search });
+  },
 });
-
-function ParentsApprovalsPage() {
-  const { kid } = Route.useSearch();
-  return (
-    <PageContainer
-      title="Parents | Approvals"
-      description="Manage the overall task list and assginments."
-    >
-      <ApprovalListDatatable userId={kid} />
-    </PageContainer>
-  );
-}

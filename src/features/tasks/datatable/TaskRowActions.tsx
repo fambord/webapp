@@ -37,12 +37,17 @@ export const TaskRowActions = ({ row }: TaskRowActionProps) => {
 
   const handleDuplicateTask = () => {
     // Create a copy of the original task, omitting the id
-    const { ...originalTask } = row.original;
+    const { title, description, pointValue, category, frequency, note } =
+      row.original;
 
     // Modify title to indicate it's a duplicate
     const newTask = {
-      ...originalTask,
-      title: `${originalTask.title} (Copy)`,
+      title: `${title} (Copy)`,
+      description,
+      pointValue,
+      category,
+      frequency,
+      note,
     };
 
     duplicateTaskMutation.mutate(newTask, {
@@ -63,7 +68,7 @@ export const TaskRowActions = ({ row }: TaskRowActionProps) => {
     deleteTaskMutation.mutateAsync(row.original.id);
 
   return (
-    <div className="flex items-center">
+    <div className="flex items-center justify-center">
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button variant="ghost" className="h-8 w-8 p-0">

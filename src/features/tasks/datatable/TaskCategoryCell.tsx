@@ -49,7 +49,7 @@ export const TaskCategoryCell = ({ row }: TaskCategoryCellProps) => {
   };
 
   return (
-    <div className="flex items-end justify-end">
+    <div className="flex items-center justify-center">
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
           <div className="cursor-pointer flex items-center">

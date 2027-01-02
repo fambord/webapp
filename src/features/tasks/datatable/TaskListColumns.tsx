@@ -14,14 +14,19 @@ import { enumToArray } from "@/common/utils/enumToArray";
 import { Task, TaskCategory, TaskFrequency } from "@/features/tasks/types";
 import { ColumnDef } from "@tanstack/react-table";
 
+// Widths: actions/repeat/type/points share a compact width, assigned is
+// slightly wider, title takes a third of the table, and description/notes
+// fill whatever is left.
 export const taskListColumns: ColumnDef<AppTableFeatures, Task>[] = [
   {
     id: "actions",
+    meta: { className: "w-20" },
     cell: ({ row }) => <TaskRowActions row={row} />,
   },
 
   {
     accessorKey: "frequency",
+    meta: { className: "w-20" },
     filterFn: "arrHas",
     header: ({ column }) => (
       <SupremeColumnHeader
@@ -34,6 +39,7 @@ export const taskListColumns: ColumnDef<AppTableFeatures, Task>[] = [
   },
   {
     accessorKey: "category",
+    meta: { className: "w-20" },
     filterFn: "arrHas",
     header: ({ column }) => (
       <SupremeColumnHeader
@@ -46,8 +52,9 @@ export const taskListColumns: ColumnDef<AppTableFeatures, Task>[] = [
   },
   {
     accessorKey: "pointValue",
+    meta: { className: "w-20" },
     header: ({ column }) => (
-      <SupremeColumnHeader column={column} title="Coins" />
+      <SupremeColumnHeader column={column} title="Points" />
     ),
     cell: ({ row }) => (
       <div className="flex justify-center items-center text-center">
@@ -57,6 +64,7 @@ export const taskListColumns: ColumnDef<AppTableFeatures, Task>[] = [
   },
   {
     id: "assigned",
+    meta: { className: "w-28" },
     accessorFn: (row) => row.assignments.map((a) => a.user.id),
     filterFn: "arrIncludesSome",
     header: ({ column }) => (
@@ -66,6 +74,7 @@ export const taskListColumns: ColumnDef<AppTableFeatures, Task>[] = [
   },
   {
     accessorKey: "title",
+    meta: { className: "w-1/3" },
     header: ({ column }) => <SearchInputHeader column={column} title="Title" />,
     cell: ({ row }) => (
       <CustomLink

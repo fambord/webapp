@@ -85,7 +85,7 @@ const getAssignedTasksColumns = (
   },
   {
     accessorKey: "pointValue",
-    header: () => <ColumnTitle title="Coins" className="text-center" />,
+    header: () => <ColumnTitle title="Points" className="text-center" />,
     cell: ({ row }) => (
       <div className="flex justify-center">
         <Coin value={row.original.pointValue} className="h-8 w-8 text-sm" />

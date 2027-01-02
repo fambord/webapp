@@ -1,4 +1,4 @@
-import { TaskCategory } from "@/features/tasks/types";
+import { TaskCategory, TaskFrequency } from "@/features/tasks/types";
 
 export interface BaseApprovalResponse {
   approvalId: string;
@@ -8,11 +8,15 @@ export interface BaseApprovalResponse {
   approvedAt: Date;
   completedAt: Date;
   userId: string;
+  userFirstName: string;
   userAvatarUrl: string;
   taskId: string;
+  taskSequenceNumber: number;
   taskTitle: string;
   taskDescription: string;
   taskCategory: TaskCategory;
+  taskFrequency: TaskFrequency;
+  taskPointValue: number;
   pointsPossible: number;
   pointsAwarded: number;
   note: string;

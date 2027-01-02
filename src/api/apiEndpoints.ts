@@ -54,6 +54,7 @@ export const API_ENDPOINTS = {
     DELETE: (id: string) => `/rewards/${id}`,
   },
   ALLOWANCE: {
+    GET_LEDGER: "/allowance/ledger",
     CASHOUT_ALL: "/allowance/cashout",
     CASHOUT_USER: (userId: string) => `/allowance/cashout/${userId}`,
   },

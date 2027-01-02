@@ -18,7 +18,7 @@ export const rewardsListColumns: ColumnDef<AppTableFeatures, Reward>[] = [
   },
   {
     accessorKey: "rewardValue",
-    header: "Value",
+    header: "Points",
   },
   {
     accessorKey: "note",

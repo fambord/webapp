@@ -18,6 +18,7 @@ import { Header4 } from "@/common/ui/typography/typography";
 import { cn } from "@/common/utils/classNames";
 import {
   ColumnDef,
+  Row,
   RowData,
   type Table as ReactTable,
   TableState,
@@ -39,9 +40,13 @@ interface DataTableCoreProps<TData extends RowData> {
     | React.ReactNode
     | ((table: ReactTable<AppTableFeatures, TData>) => React.ReactNode);
   headerClassName?: string;
+  scrollClassName?: string;
   showPagination?: boolean;
   showColumnVisibility?: boolean;
   initialState?: Partial<TableState<AppTableFeatures>>;
+  enableRowSelection?:
+    boolean | ((row: Row<AppTableFeatures, TData>) => boolean);
+  getRowId?: (originalRow: TData, index: number) => string;
 }
 
 export const DataTableCore = <TData extends RowData>({
@@ -52,15 +57,20 @@ export const DataTableCore = <TData extends RowData>({
   caption,
   options,
   headerClassName,
+  scrollClassName,
   showPagination = true,
   showColumnVisibility = true,
   initialState,
+  enableRowSelection,
+  getRowId,
 }: DataTableCoreProps<TData>) => {
   const table = useTable({
     features: appTableFeatures,
     data,
     columns,
     initialState,
+    enableRowSelection,
+    getRowId,
   });
 
   const actionsToolbar =
@@ -76,14 +86,25 @@ export const DataTableCore = <TData extends RowData>({
     <div className="space-y-2">
       <Header4 className="mb-0 text-center">{title}</Header4>
       <div className="flex items-center justify-between">
-        <div className="flex items-center">
+        <div className="flex items-center gap-2">
           {showColumnVisibility && <TableColumnVisibility table={table} />}
           {optionsToolbar}
         </div>
         <div>{actionsToolbar}</div>
       </div>
-      <Table>
-        <TableHeader className={cn("bg-muted px-2", headerClassName)}>
+      <Table
+        containerClassName={cn(
+          scrollClassName && "overflow-y-auto",
+          scrollClassName,
+        )}
+      >
+        <TableHeader
+          className={cn(
+            "bg-muted px-2",
+            scrollClassName && "sticky top-0 z-10",
+            headerClassName,
+          )}
+        >
           {renderTableHeader(table)}
         </TableHeader>
         <TableBody>{renderTableBody({ table, columns })}</TableBody>
