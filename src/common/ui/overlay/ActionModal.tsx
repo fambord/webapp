@@ -21,8 +21,12 @@ interface ActionModalProps {
   onOpenChange?: (open: boolean) => void;
   onCancel: () => void;
   onConfirm: () => void;
+  className?: string;
+  secondaryAction?: React.ReactNode;
 }
 export const ActionModal = ({
+  className,
+  secondaryAction,
   trigger,
   title,
   description,
@@ -35,16 +39,19 @@ export const ActionModal = ({
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
       {trigger && <AlertDialogTrigger asChild>{trigger}</AlertDialogTrigger>}
-      <AlertDialogContent>
+      <AlertDialogContent className={className}>
         <ScrollArea className="max-h-[80vh]">
-          <AlertDialogHeader>
-            <AlertDialogTitle>{title}</AlertDialogTitle>
-            <AlertDialogDescription>{description}</AlertDialogDescription>
-          </AlertDialogHeader>
-          <div className="pt-4">{children}</div>
+          <div className="pr-4">
+            <AlertDialogHeader>
+              <AlertDialogTitle>{title}</AlertDialogTitle>
+              <AlertDialogDescription>{description}</AlertDialogDescription>
+            </AlertDialogHeader>
+            <div className="pt-4">{children}</div>
+          </div>
         </ScrollArea>
         <AlertDialogFooter>
           <AlertDialogCancel onClick={onCancel}>Cancel</AlertDialogCancel>
+          {secondaryAction}
           <AlertDialogAction onClick={onConfirm}>Confirm</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

@@ -3,9 +3,7 @@ export enum TaskCategory {
   Personal = "PERSONAL",
   Academic = "ACADEMIC",
   Household = "HOUSEHOLD",
-  Friendly = "FRIENDLY",
   Helpful = "HELPFUL",
-  Improvement = "IMPROVEMENT",
   Fitness = "FITNESS",
   Other = "OTHER",
 }

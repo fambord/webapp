@@ -15,5 +15,6 @@
   "prettier.requireConfig": true,
   "prettier.configPath": "",
   "files.eol": "\n",
+  "css.lint.unknownAtRules": "ignore",
   "typescript.tsdk": "node_modules/typescript/lib"
 }
