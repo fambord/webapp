@@ -1,13 +1,15 @@
 import { LabeledValue } from "@/common/ui/data/labeled-value";
 import { Coin } from "@/common/ui/display/coin";
-import { Input } from "@/common/ui/fields/input";
 import { Textarea } from "@/common/ui/fields/textarea";
+import { ToggleGroup, ToggleGroupItem } from "@/common/ui/fields/toggle-group";
 import { ActionModal } from "@/common/ui/overlay/ActionModal";
 import { useApprovalMutations } from "@/features/approvals/hooks/useApprovalMutations";
 import { BaseApprovalResponse } from "@/features/approvals/types";
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import { useState } from "react";
 import { toast } from "sonner";
+
+const BONUS_PRESETS = [10, 25, 50, 100];
 
 interface ApprovalActionModalProps {
   isOpen: boolean;
@@ -42,16 +44,15 @@ export const ApprovalActionModal = ({
     const verb = actionType === "approve" ? "approved" : "rejected";
 
     if (isBulkAction) {
-      // Calculate bonus per task for bulk approvals
-      const bonusPerTask = bonusPoints
-        ? Math.round((bonusPoints / approvalsCount) * 100) / 100
-        : undefined;
+      const bonusBase = Math.floor((bonusPoints ?? 0) / approvalsCount);
+      const bonusRemainder = (bonusPoints ?? 0) % approvalsCount;
       const results = await Promise.allSettled(
-        approvals.map((approval) =>
+        approvals.map((approval, index) =>
           mutateAsync({
             approvalId: approval.approvalId,
             parentId: user.id,
-            bonusPoints: bonusPerTask,
+            bonusPoints:
+              bonusBase + (index < bonusRemainder ? 1 : 0) || undefined,
             note,
           }),
         ),
@@ -124,23 +125,35 @@ export const ApprovalActionModal = ({
             value={<Coin value={totalBasePoints} />}
           />
           <LabeledValue
-            title="Add Bonus Points"
+            title="Bonus Points"
             value={
-              <Input
-                type="number"
-                step={1}
-                min={0}
-                max={100}
-                defaultValue={0}
-                onChange={(e) =>
-                  setBonusPoints(
-                    e.target.value ? parseInt(e.target.value) : undefined,
-                  )
+              <ToggleGroup
+                type="single"
+                variant="outline"
+                aria-label="Bonus points"
+                value={bonusPoints ? String(bonusPoints) : ""}
+                onValueChange={(value) =>
+                  setBonusPoints(value ? Number(value) : undefined)
                 }
-                className="w-24 text-center rounded border p-1"
-              />
+              >
+                {BONUS_PRESETS.map((preset) => (
+                  <ToggleGroupItem
+                    key={preset}
+                    value={String(preset)}
+                    aria-label={`${preset} bonus points`}
+                    className="px-3"
+                  >
+                    {`+${preset}`}
+                  </ToggleGroupItem>
+                ))}
+              </ToggleGroup>
             }
           />
+          {isBulkAction && (bonusPoints ?? 0) > 0 && (
+            <p className="-mt-2 text-right text-xs text-muted-foreground">
+              {`Split across ${approvalsCount} tasks`}
+            </p>
+          )}
           <LabeledValue
             title="Points Awarded"
             value={<Coin value={totalBasePoints + (bonusPoints || 0)} />}
