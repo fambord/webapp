@@ -24,8 +24,8 @@ export const AssignedTaskItem = ({ task }: AssignedTaskItemProps) => {
   const [note, setNote] = useState("");
 
   const handleTaskCompletion = () => {
-    if (!user?.id) return;
-    completeTaskMutation.mutate(
+    if (!user?.id) return false;
+    return completeTaskMutation.mutateAsync(
       {
         taskId: task.taskId,
         userId: user.id,
@@ -37,9 +37,8 @@ export const AssignedTaskItem = ({ task }: AssignedTaskItemProps) => {
           toast.success("Task marked as complete!");
           setNote("");
         },
-        onError: (error) => {
+        onError: () => {
           toast.error("Failed to complete task.");
-          console.error(error);
         },
       },
     );
@@ -63,8 +62,7 @@ export const AssignedTaskItem = ({ task }: AssignedTaskItemProps) => {
           }
           title={`Did you complete "${task.title}"?`}
           description={`This will earn you ${task.pointValue} points!`}
-          onConfirm={() => handleTaskCompletion()}
-          onCancel={() => console.log("Cancel")}
+          onConfirm={handleTaskCompletion}
         >
           <Textarea
             autoFocus

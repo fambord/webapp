@@ -17,6 +17,7 @@ Audit the Fambord webapp against the project's standards. **Report findings firs
 - Inline styles that should be Tailwind classes
 - Conditional classNames not using `cn()`
 - Repeated UI that should move into `src/common/ui/`
+- `ActionModal` usages that call `mutate()` or close the modal themselves instead of returning the promise from `onConfirm`, form modals not using `submitForm`, and deletes without `confirmVariant="destructive"`
 
 ## 3. Data Fetching
 - Missing or inconsistent queryKeys

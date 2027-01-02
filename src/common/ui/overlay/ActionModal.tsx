@@ -1,6 +1,8 @@
+import { Button } from "@/common/ui/actions/button";
+import { buttonVariants } from "@/common/ui/actions/button-variants";
+import { Spinner } from "@/common/ui/feedback/spinner";
 import {
   AlertDialog,
-  AlertDialogAction,
   AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
@@ -10,7 +12,8 @@ import {
   AlertDialogTrigger,
 } from "@/common/ui/overlay/alert-dialog";
 import { ScrollArea } from "@/common/ui/surfaces/scroll-area";
-import React from "react";
+import { type VariantProps } from "class-variance-authority";
+import React, { useState } from "react";
 
 interface ActionModalProps {
   title: React.ReactNode;
@@ -19,8 +22,13 @@ interface ActionModalProps {
   children?: React.ReactNode;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
-  onCancel: () => void;
-  onConfirm: () => void;
+  onCancel?: () => void;
+  onConfirm: () => unknown;
+  confirmLabel?: React.ReactNode;
+  cancelLabel?: React.ReactNode;
+  confirmVariant?: VariantProps<typeof buttonVariants>["variant"];
+  confirmDisabled?: boolean;
+  isPending?: boolean;
   className?: string;
   secondaryAction?: React.ReactNode;
 }
@@ -35,11 +43,44 @@ export const ActionModal = ({
   onOpenChange,
   onCancel,
   onConfirm,
+  confirmLabel = "Confirm",
+  cancelLabel = "Cancel",
+  confirmVariant = "primary",
+  confirmDisabled = false,
+  isPending = false,
 }: ActionModalProps) => {
+  const [uncontrolledOpen, setUncontrolledOpen] = useState(false);
+  const [isConfirming, setIsConfirming] = useState(false);
+  const isOpen = open ?? uncontrolledOpen;
+  const isBusy = isPending || isConfirming;
+
+  const setOpen = (nextOpen: boolean) => {
+    if (open === undefined) setUncontrolledOpen(nextOpen);
+    onOpenChange?.(nextOpen);
+  };
+
+  const handleOpenChange = (nextOpen: boolean) => {
+    if (nextOpen) return setOpen(true);
+    if (isBusy) return;
+    onCancel?.();
+    setOpen(false);
+  };
+
+  const handleConfirm = async () => {
+    setIsConfirming(true);
+    try {
+      if ((await onConfirm()) !== false) setOpen(false);
+    } catch (error) {
+      console.error(error);
+    } finally {
+      setIsConfirming(false);
+    }
+  };
+
   return (
-    <AlertDialog open={open} onOpenChange={onOpenChange}>
+    <AlertDialog open={isOpen} onOpenChange={handleOpenChange}>
       {trigger && <AlertDialogTrigger asChild>{trigger}</AlertDialogTrigger>}
-      <AlertDialogContent className={className}>
+      <AlertDialogContent className={className} aria-busy={isBusy}>
         <ScrollArea className="max-h-[80vh]">
           <div className="pr-4">
             <AlertDialogHeader>
@@ -50,9 +91,17 @@ export const ActionModal = ({
           </div>
         </ScrollArea>
         <AlertDialogFooter>
-          <AlertDialogCancel onClick={onCancel}>Cancel</AlertDialogCancel>
+          <AlertDialogCancel disabled={isBusy}>{cancelLabel}</AlertDialogCancel>
           {secondaryAction}
-          <AlertDialogAction onClick={onConfirm}>Confirm</AlertDialogAction>
+          <Button
+            type="button"
+            variant={confirmVariant}
+            disabled={isBusy || confirmDisabled}
+            onClick={handleConfirm}
+          >
+            {isBusy && <Spinner size="sm" className="text-current" />}
+            {confirmLabel}
+          </Button>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>

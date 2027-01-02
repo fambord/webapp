@@ -9,6 +9,7 @@ import { Input } from "@/common/ui/fields/input";
 import { Slider } from "@/common/ui/fields/slider";
 import { Textarea } from "@/common/ui/fields/textarea";
 import { ActionModal } from "@/common/ui/overlay/ActionModal";
+import { submitForm } from "@/common/utils/submitForm";
 import { rewardsListSchema } from "@/features/rewards/datatable/RewardsListSchema";
 import { useRewards } from "@/features/rewards/hooks/useRewards";
 import { Reward } from "@/features/rewards/types";
@@ -42,34 +43,13 @@ export const RewardModal = ({
     [existingReward],
   );
 
-  const onSubmit = (data: z.infer<typeof rewardsListSchema>) => {
-    if (isEditing) {
-      updateRewardMutation.mutate(
-        { rewardId: existingReward.id, reward: data },
-        {
-          onSuccess: () => {
-            onModalOpenChange(false);
-          },
-          onError: (error) => {
-            console.error(`Error updating reward:`, error);
-          },
-        },
-      );
-    } else {
-      addRewardMutation.mutate(data, {
-        onSuccess: () => {
-          onModalOpenChange(false);
-        },
-        onError: (error) => {
-          console.error(`Error adding reward:`, error);
-        },
-      });
-    }
-  };
-
-  const handleCancel = () => {
-    onModalOpenChange(false);
-  };
+  const onSubmit = (data: z.infer<typeof rewardsListSchema>) =>
+    isEditing
+      ? updateRewardMutation.mutateAsync({
+          rewardId: existingReward.id,
+          reward: data,
+        })
+      : addRewardMutation.mutateAsync(data);
 
   const form = useForm<z.infer<typeof rewardsListSchema>>({
     resolver: zodResolver(rewardsListSchema),
@@ -92,12 +72,11 @@ export const RewardModal = ({
     <ActionModal
       open={modalOpen}
       onOpenChange={onModalOpenChange}
-      onCancel={handleCancel}
-      onConfirm={form.handleSubmit(onSubmit)}
+      onConfirm={() => submitForm(form, onSubmit)}
       title={modalTitle}
       description={modalDescription}
     >
-      <form onSubmit={form.handleSubmit(onSubmit)}>
+      <form onSubmit={(e) => e.preventDefault()}>
         <FieldGroup>
           <Controller
             name="title"

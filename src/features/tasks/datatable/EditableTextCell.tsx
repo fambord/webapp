@@ -39,30 +39,12 @@ export const EditableTextCell = ({ row, accessor }: EditableTextCellProps) => {
     }
   };
 
-  const handleConfirmSave = (confirmed: boolean) => {
-    if (confirmed) {
-      handleSave();
-    } else {
-      handleCancel();
-    }
-    setShowConfirmation(false);
-  };
-
-  const handleSave = () => {
-    updateTaskMutation.mutate(
-      {
-        taskId: row.original.id,
-        task: { [accessor]: value },
-      },
-      {
-        onSuccess: () => {
-          setIsEditing(false);
-        },
-        onError: (error) => {
-          console.error(`Error updating task ${accessor}:`, error);
-        },
-      },
-    );
+  const handleSave = async () => {
+    await updateTaskMutation.mutateAsync({
+      taskId: row.original.id,
+      task: { [accessor]: value },
+    });
+    setIsEditing(false);
   };
 
   const handleCancel = () => {
@@ -98,8 +80,9 @@ export const EditableTextCell = ({ row, accessor }: EditableTextCellProps) => {
         title="Confirm Save!"
         description={`Changed ${accessor.charAt(0).toUpperCase() + accessor.slice(1)} from "${row.original[accessor]}" to "${value}"`}
         open={showConfirmation}
-        onConfirm={() => handleConfirmSave(true)}
-        onCancel={() => handleConfirmSave(false)}
+        onOpenChange={setShowConfirmation}
+        onConfirm={handleSave}
+        onCancel={handleCancel}
       />
     </>
   );

@@ -11,6 +11,7 @@ import {
   FormLabel,
   FormMessage,
 } from "@/common/ui/surfaces/form";
+import { submitForm } from "@/common/utils/submitForm";
 import { useAppSettings } from "@/features/settings/hooks/useAppSettings";
 import { KidAssignmentPicker } from "@/features/tasks/components/KidAssignmentPicker";
 import { TaskOptionPicker } from "@/features/tasks/components/TaskOptionPicker";
@@ -74,47 +75,43 @@ export const TaskModal = ({
       assignedUserIds.length !== initialUserIds.length ||
       assignedUserIds.some((id) => !initialUserIds.includes(id));
 
-    try {
-      const savedTask = isEditing
-        ? await updateTaskMutation.mutateAsync({
-            taskId: existingTask.id,
-            task,
-          })
-        : await addTaskMutation.mutateAsync(task);
+    const savedTask = isEditing
+      ? await updateTaskMutation.mutateAsync({
+          taskId: existingTask.id,
+          task,
+        })
+      : await addTaskMutation.mutateAsync(task);
 
-      if (assignmentsChanged) {
-        await assignTaskMutation.mutateAsync({
-          taskId: savedTask.id,
-          userIds: assignedUserIds,
-        });
-      }
+    if (assignmentsChanged) {
+      await assignTaskMutation.mutateAsync({
+        taskId: savedTask.id,
+        userIds: assignedUserIds,
+      });
+    }
 
-      toast.success(
-        isEditing
-          ? `Updated "${savedTask.title}"`
-          : `Created "${savedTask.title}"`,
-      );
-      onTaskUpdated?.();
+    toast.success(
+      isEditing
+        ? `Updated "${savedTask.title}"`
+        : `Created "${savedTask.title}"`,
+    );
+    onTaskUpdated?.();
 
-      if (addAnother) {
-        form.reset({
-          ...defaultValues,
-          category: task.category,
-          frequency: task.frequency,
-          pointValue: task.pointValue,
-          assignedUserIds,
-        });
-        form.setFocus("title");
-      } else {
-        onModalOpenChange(false);
-      }
-    } catch (error) {
-      console.error(`Error saving task:`, error);
+    if (addAnother) {
+      form.reset({
+        ...defaultValues,
+        category: task.category,
+        frequency: task.frequency,
+        pointValue: task.pointValue,
+        assignedUserIds,
+      });
+      form.setFocus("title");
     }
   };
-  const handleCancel = () => {
-    onModalOpenChange(false);
-  };
+
+  const handleSaveAndAddAnother = () =>
+    submitForm(form, (data) => handleSubmit(data, true)).catch((error) =>
+      console.error(error),
+    );
 
   const form = useForm<TaskFormValues>({
     resolver: zodResolver(taskListSchema),
@@ -142,8 +139,8 @@ export const TaskModal = ({
       <ActionModal
         open={modalOpen}
         onOpenChange={onModalOpenChange}
-        onCancel={handleCancel}
-        onConfirm={form.handleSubmit((data) => handleSubmit(data))}
+        onConfirm={() => submitForm(form, (data) => handleSubmit(data))}
+        isPending={isSaving}
         title={modalTitle}
         description={modalDescription}
         className="sm:max-w-2xl"
@@ -153,7 +150,7 @@ export const TaskModal = ({
               type="button"
               variant="outline"
               disabled={isSaving}
-              onClick={form.handleSubmit((data) => handleSubmit(data, true))}
+              onClick={handleSaveAndAddAnother}
             >
               Save & add another
             </Button>

@@ -108,10 +108,10 @@ export const TaskAssignmentModal = ({
   const handleAssignTasks = () => {
     if (selectedTaskIds.size === 0) {
       toast.error("Please select at least one task to assign");
-      return;
+      return false;
     }
 
-    assignTasksToUserMutation.mutate(
+    return assignTasksToUserMutation.mutateAsync(
       { userId, taskIds: Array.from(selectedTaskIds) },
       {
         onSuccess: () => {
@@ -119,12 +119,10 @@ export const TaskAssignmentModal = ({
             `Assigned ${selectedTaskIds.size} task(s) to ${username || "user"}`,
           );
           setSelectedTaskIds(new Set());
-          onOpenChange(false);
           refreshTasks();
           if (onComplete) onComplete();
         },
-        onError: (error) => {
-          console.error("Error assigning tasks:", error);
+        onError: () => {
           toast.error("Failed to assign tasks");
         },
       },

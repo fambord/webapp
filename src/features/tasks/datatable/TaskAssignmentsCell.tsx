@@ -25,24 +25,11 @@ export const TaskAssignmentsCell = ({ row }: TaskAssignmentsCellProps) => {
     setIsModalOpen(true);
   };
 
-  const handleConfirm = () => {
-    assignTaskMutation.mutate(
-      {
-        taskId: row.original.id,
-        userIds: selectedKids,
-      },
-      {
-        onSuccess: () => {
-          setIsModalOpen(false);
-          setSelectedKids([]);
-        },
-      },
-    );
-  };
-
-  const handleCancel = () => {
-    setIsModalOpen(false);
-  };
+  const handleConfirm = () =>
+    assignTaskMutation.mutateAsync({
+      taskId: row.original.id,
+      userIds: selectedKids,
+    });
 
   const handleSelectedKidsChange = (newSelectedKids: string[]) => {
     // Only update if the selection actually changed
@@ -97,11 +84,10 @@ export const TaskAssignmentsCell = ({ row }: TaskAssignmentsCellProps) => {
         title="Current Assignments"
         description={`Task: ${row.original.title}`}
         open={isModalOpen}
-        onOpenChange={() => {
-          setIsModalOpen(false);
-          setSelectedKids([]);
+        onOpenChange={(open) => {
+          setIsModalOpen(open);
+          if (!open) setSelectedKids([]);
         }}
-        onCancel={handleCancel}
         onConfirm={handleConfirm}
       >
         <AssignedUserSelection

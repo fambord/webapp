@@ -40,6 +40,7 @@ import {
 } from "@/common/ui/overlay/sheet";
 import { Tile } from "@/common/ui/surfaces/Tile";
 import { Code } from "@/common/ui/typography/code";
+import { sleep } from "@/common/utils/sleep";
 import { CodeBlockData } from "@/common/ui/typography/code-block";
 import { Sheet } from "lucide-react";
 
@@ -49,13 +50,22 @@ function ActionModalTile() {
       language: "tsx",
       filename: "actionmodal-usage",
       code: `<ActionModal
-  trigger="Open Confirm Action"
+  trigger={<Button variant="outline">Open Action Modal</Button>}
   title="Confirm Action"
   description="You should be sure about this action, because it is important."
   onCancel={() => console.log("Cancel")}
-  onConfirm={() => console.log("Confirm")}
+  onConfirm={() => mutation.mutateAsync(data)}
 >
   Content of modal here.
+</ActionModal>
+
+<ActionModal
+  open={open}
+  onOpenChange={setOpen}
+  title="Edit item"
+  onConfirm={() => submitForm(form, (values) => save(values))}
+>
+  <Form {...form}>...</Form>
 </ActionModal>`,
     },
   ];
@@ -90,11 +100,13 @@ function ActionModalTile() {
         </AlertDialogContent>
       </AlertDialog>
       <ActionModal
-        trigger="Open Alert Dialog"
+        trigger={<Button variant="outline">Open Action Modal</Button>}
         title="Confirm Action"
         description="You should be sure about this action, because it is important."
         onCancel={() => console.log("Cancel")}
-        onConfirm={() => console.log("Confirm")}
+        onConfirm={async () => {
+          await sleep(1500);
+        }}
       >
         Content of modal here.
       </ActionModal>

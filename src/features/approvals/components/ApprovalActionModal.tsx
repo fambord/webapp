@@ -27,7 +27,7 @@ export const ApprovalActionModal = ({
   defaultNote = "",
 }: ApprovalActionModalProps) => {
   const { user } = useAuth();
-  const { approveTaskMutation, rejectTaskMutation } = useApprovalMutations();
+  const { approveTaskAsync, rejectTaskAsync } = useApprovalMutations();
   const [note, setNote] = useState(defaultNote);
   const [bonusPoints, setBonusPoints] = useState<number | undefined>(undefined);
 
@@ -35,10 +35,10 @@ export const ApprovalActionModal = ({
   const approvalsCount = isBulkAction ? approvals.length : 1;
 
   const handleConfirmAction = async () => {
-    if (!user?.id) return;
+    if (!user?.id) return false;
 
-    const mutation =
-      actionType === "approve" ? approveTaskMutation : rejectTaskMutation;
+    const mutateAsync =
+      actionType === "approve" ? approveTaskAsync : rejectTaskAsync;
     const successMessage =
       actionType === "approve"
         ? isBulkAction
@@ -46,62 +46,36 @@ export const ApprovalActionModal = ({
           : "Task approved!"
         : "Task rejected!";
 
-    try {
-      if (isBulkAction) {
-        // Calculate bonus per task for bulk approvals
-        const bonusPerTask = bonusPoints
-          ? Math.round((bonusPoints / approvalsCount) * 100) / 100
-          : undefined;
-        const promises = approvals.map(
-          (approval) =>
-            new Promise<void>((resolve) => {
-              mutation(
-                {
-                  approvalId: approval.approvalId,
-                  parentId: user.id,
-                  bonusPoints: bonusPerTask,
-                  note,
-                },
-                {
-                  onSuccess: () => {
-                    resolve();
-                  },
-                  onError: (error) => {
-                    console.error(error);
-                    resolve();
-                  },
-                },
-              );
-            }),
-        );
+    if (isBulkAction) {
+      // Calculate bonus per task for bulk approvals
+      const bonusPerTask = bonusPoints
+        ? Math.round((bonusPoints / approvalsCount) * 100) / 100
+        : undefined;
+      const promises = approvals.map((approval) =>
+        mutateAsync({
+          approvalId: approval.approvalId,
+          parentId: user.id,
+          bonusPoints: bonusPerTask,
+          note,
+        }).catch((error) => console.error(error)),
+      );
 
-        // Wait for all mutations to complete
-        await Promise.all(promises);
-        toast.success(successMessage);
-      } else {
-        // Single approval
-        mutation(
-          {
-            approvalId: (approvals as BaseApprovalResponse).approvalId,
-            parentId: user.id,
-            bonusPoints,
-            note,
-          },
-          {
-            onSuccess: () => {
-              toast.success(successMessage);
-            },
-          },
-        );
-      }
-
-      onOpenChange(false);
-      setNote("");
-      setBonusPoints(undefined);
-      if (onComplete) onComplete();
-    } catch (error) {
-      console.error(error);
+      // Wait for all mutations to complete
+      await Promise.all(promises);
+    } else {
+      // Single approval
+      await mutateAsync({
+        approvalId: approvals.approvalId,
+        parentId: user.id,
+        bonusPoints,
+        note,
+      });
     }
+
+    toast.success(successMessage);
+    setNote("");
+    setBonusPoints(undefined);
+    if (onComplete) onComplete();
   };
 
   const handleCancelAction = () => {
