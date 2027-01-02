@@ -76,7 +76,7 @@ export const DataTableCore = <TData extends RowData>({
     <div className="space-y-2">
       <Header4 className="mb-0 text-center">{title}</Header4>
       <div className="flex items-center justify-between">
-        <div className="flex items-center">
+        <div className="flex items-center gap-2">
           {showColumnVisibility && <TableColumnVisibility table={table} />}
           {optionsToolbar}
         </div>
