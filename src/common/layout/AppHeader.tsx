@@ -1,5 +1,6 @@
 import { AppLogo } from "@/common/layout/AppLogo";
 import { HeaderContainer } from "@/common/layout/HeaderContainer";
+import { HeaderUserSheetTrigger } from "@/common/layout/HeaderUserSheetTrigger";
 import { MobileMenu } from "@/common/layout/MobileMenu";
 import {
   type NavItem,
@@ -9,12 +10,13 @@ import {
 } from "@/common/layout/headerNavigation";
 import { Coin } from "@/common/ui/display/coin";
 import { NavigationLink } from "@/common/ui/navigation/navigation-link";
+import { QuickLogoutButton } from "@/features/auth/components/QuickLogoutButton";
 import { useAuth } from "@/features/auth/hooks/useAuth";
-import { ManageUserSheet } from "@/features/user/components/ManageUserSheet";
+import { ParentActionsMenu } from "@/features/parents/components/ParentActionsMenu";
 import { useProfile } from "@/features/user/hooks/useProfile";
 import { UserGroup } from "@/features/user/types";
+import { UserSheetProvider } from "@/features/user/UserSheetProvider";
 import { useLocation } from "@tanstack/react-router";
-import { BellIcon, MailsIcon, PlusSquareIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
 function isActivePrefix(href: string, pathname: string) {
@@ -69,9 +71,8 @@ const ParentNavigation = () => {
 };
 const ParentActions = () => (
   <div className="flex items-center gap-2">
-    <MailsIcon />
-    <BellIcon />
-    <PlusSquareIcon />
+    <ParentActionsMenu />
+    <QuickLogoutButton />
   </div>
 );
 
@@ -113,16 +114,18 @@ export const AppHeader = () => {
   const actions = user?.group ? ACTIONS_BY_GROUP[user.group] : null;
 
   return (
-    <HeaderContainer
-      logo={<AppLogo />}
-      mobileMenu={<MobileMenu />}
-      navigation={navigation}
-      actions={
-        <div className="flex items-center gap-4">
-          {actions}
-          <ManageUserSheet />
-        </div>
-      }
-    />
+    <UserSheetProvider>
+      <HeaderContainer
+        logo={<AppLogo />}
+        mobileMenu={<MobileMenu />}
+        navigation={navigation}
+        actions={
+          <div className="flex items-center gap-4">
+            {actions}
+            <HeaderUserSheetTrigger />
+          </div>
+        }
+      />
+    </UserSheetProvider>
   );
 };

@@ -1,47 +1,34 @@
-import { ThemeSwitch } from "@/common/theme/ThemeSwitch";
-import { Button } from "@/common/ui/actions/button";
-import { Separator } from "@/common/ui/display/separator";
 import {
   Sheet,
-  SheetClose,
   SheetContent,
   SheetDescription,
   SheetHeader,
   SheetTitle,
-  SheetTrigger,
 } from "@/common/ui/overlay/sheet";
-import { LogoutButton } from "@/features/auth/components/LogoutButton";
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from "@/common/ui/surfaces/tabs";
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import { UserAvatar } from "@/features/user/components/UserAvatar";
-import { UserSheetStatus } from "@/features/user/components/UserSheetStatus";
 import { useProfile } from "@/features/user/hooks/useProfile";
-import { useNavigate } from "@tanstack/react-router";
-import { LayoutDashboardIcon, User2Icon, UserPenIcon } from "lucide-react";
-
-const navItems = [
-  {
-    label: "Dashboard",
-    href: "/dashboard",
-    icon: <LayoutDashboardIcon />,
-  },
-  {
-    label: "Profile",
-    href: "/profile",
-    icon: <UserPenIcon />,
-  },
-];
+import { useUserSheet } from "@/features/user/hooks/useUserSheet";
+import { SHEET_TABS_BY_GROUP } from "@/features/user/userSheetTabs";
+import { User2Icon } from "lucide-react";
 
 export const ManageUserSheet = () => {
-  const navigate = useNavigate();
   const { profile } = useProfile();
   const { user } = useAuth();
+  const { open, setOpen, tab, setTab } = useUserSheet();
+
+  const tabs = user?.group ? SHEET_TABS_BY_GROUP[user.group] : [];
+  const activeTab = tabs.some((t) => t.value === tab) ? tab : tabs[0]?.value;
 
   return (
-    <Sheet>
-      <SheetTrigger>
-        {profile ? <UserAvatar url={profile?.avatarUrl} /> : <User2Icon />}
-      </SheetTrigger>
-      <SheetContent>
+    <Sheet open={open} onOpenChange={setOpen}>
+      <SheetContent className="overflow-y-auto">
         <SheetHeader>
           <SheetTitle>
             <div className="flex justify-start items-center mr-6 gap-2">
@@ -58,34 +45,29 @@ export const ManageUserSheet = () => {
               </div>
             </div>
           </SheetTitle>
-          <UserSheetStatus />
-          <ThemeSwitch />
           <SheetDescription className="sr-only">
             User Dropdown Menu
           </SheetDescription>
         </SheetHeader>
-        <Separator />
-
-        {navItems.map((item) => (
-          <Button
-            key={item.href}
-            size="lg"
-            className="px-6 w-full flex items-center justify-start text-xl text-muted-foreground rounded-none"
-            variant={"ghost"}
-            onClick={() => {
-              const [path, hash] = item.href.split("#");
-              navigate({ to: path, hash: hash || undefined });
-            }}
-          >
-            {item.icon}
-            <span>{item.label}</span>
-          </Button>
-        ))}
-        <Separator className="my-2" />
-        <div className="px-6">
-          <LogoutButton />
-        </div>
-        <SheetClose />
+        {tabs.length > 1 ? (
+          <Tabs value={activeTab} onValueChange={setTab}>
+            <TabsList className="mx-4 w-auto">
+              {tabs.map(({ value, label, icon: Icon }) => (
+                <TabsTrigger key={value} value={value}>
+                  <Icon />
+                  {label}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+            {tabs.map(({ value, content }) => (
+              <TabsContent key={value} value={value} className="pt-2">
+                {content}
+              </TabsContent>
+            ))}
+          </Tabs>
+        ) : (
+          tabs[0]?.content
+        )}
       </SheetContent>
     </Sheet>
   );

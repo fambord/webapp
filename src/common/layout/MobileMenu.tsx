@@ -1,3 +1,4 @@
+import { HeaderUserSheetTrigger } from "@/common/layout/HeaderUserSheetTrigger";
 import { NAV_ITEMS_BY_GROUP } from "@/common/layout/headerNavigation";
 import { Button } from "@/common/ui/actions/button";
 import {
@@ -8,8 +9,10 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/common/ui/overlay/sheet";
+import { QuickLogoutButton } from "@/features/auth/components/QuickLogoutButton";
 import { useAuth } from "@/features/auth/hooks/useAuth";
-import { ManageUserSheet } from "@/features/user/components/ManageUserSheet";
+import { ParentActionsMenu } from "@/features/parents/components/ParentActionsMenu";
+import { UserGroup } from "@/features/user/types";
 import { Link } from "@tanstack/react-router";
 import { MenuIcon } from "lucide-react";
 
@@ -51,7 +54,13 @@ export const MobileMenu = () => {
           </div>
         </SheetContent>
       </Sheet>
-      <ManageUserSheet />
+      {user?.group === UserGroup.PARENT && (
+        <>
+          <ParentActionsMenu />
+          <QuickLogoutButton />
+        </>
+      )}
+      <HeaderUserSheetTrigger />
     </div>
   );
 };
