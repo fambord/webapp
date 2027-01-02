@@ -1,32 +1,54 @@
 import { DataTableCore } from "@/common/datatable/DataTableCore";
+import { AppTableFeatures } from "@/common/datatable/tableFeatures";
 import { Button } from "@/common/ui/actions/button";
 import { Card } from "@/common/ui/surfaces/card";
+import { ApprovalActionModal } from "@/features/approvals/components/ApprovalActionModal";
 import { approvalListColumns } from "@/features/approvals/datatable/ApprovalListColumns";
-import { useApprovalsQuery } from "@/features/approvals/hooks/useApprovalsQuery";
-import { useUserProfile } from "@/features/user/hooks/useUserProfile";
-import { Link } from "@tanstack/react-router";
-import { XIcon } from "lucide-react";
+import { BaseApprovalResponse } from "@/features/approvals/types";
+import { Table } from "@tanstack/react-table";
+import { CheckCheckIcon } from "lucide-react";
+import { useState } from "react";
 
-const KidHistoryFilter = ({ userId }: { userId: string }) => {
-  const { userProfile } = useUserProfile(userId);
+const BulkApproveAction = ({
+  table,
+}: {
+  table: Table<AppTableFeatures, BaseApprovalResponse>;
+}) => {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const selected = table
+    .getFilteredSelectedRowModel()
+    .rows.filter((row) => row.getCanSelect())
+    .map((row) => row.original);
+
   return (
-    <div className="flex items-center gap-2 text-sm">
-      <span>
-        {userProfile ? `${userProfile.firstName}'s history` : "History"}
-      </span>
-      <Button variant="ghost" size="sm" asChild>
-        <Link to="/parents/approvals">
-          <XIcon className="h-4 w-4" />
-          Show all
-        </Link>
+    <>
+      <Button
+        variant="primary"
+        size="sm"
+        disabled={selected.length === 0}
+        onClick={() => setIsModalOpen(true)}
+      >
+        <CheckCheckIcon />
+        Approve selected ({selected.length})
       </Button>
-    </div>
+      {selected.length > 0 && (
+        <ApprovalActionModal
+          isOpen={isModalOpen}
+          onOpenChange={setIsModalOpen}
+          actionType="approve"
+          approvals={selected}
+          onComplete={() => table.resetRowSelection()}
+        />
+      )}
+    </>
   );
 };
 
-export const ApprovalListDatatable = ({ userId }: { userId?: string }) => {
-  const { approvals } = useApprovalsQuery();
-
+export const ApprovalListDatatable = ({
+  approvals,
+}: {
+  approvals: BaseApprovalResponse[];
+}) => {
   const initialState = {
     pagination: {
       pageIndex: 0,
@@ -38,19 +60,22 @@ export const ApprovalListDatatable = ({ userId }: { userId?: string }) => {
         desc: true,
       },
     ],
-    columnFilters: userId
-      ? [{ id: "userId", value: userId }]
-      : [{ id: "approvalStatus", value: "PENDING_APPROVAL" }],
+    columnFilters: [{ id: "approvalStatus", value: "PENDING_APPROVAL" }],
   };
 
   return (
     <Card className="p-2">
       <DataTableCore
-        key={userId ?? "all"}
+        title="Approvals"
         columns={approvalListColumns}
-        data={approvals?.data || []}
+        data={approvals}
         initialState={initialState}
-        options={userId && <KidHistoryFilter userId={userId} />}
+        scrollClassName="max-h-[32rem]"
+        getRowId={(approval) => approval.approvalId}
+        enableRowSelection={(row) =>
+          row.original.approvalStatus === "PENDING_APPROVAL"
+        }
+        actions={(table) => <BulkApproveAction table={table} />}
       />
     </Card>
   );

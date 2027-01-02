@@ -73,7 +73,7 @@ export const AlertsList = () => {
           </Item>
         ))}
       </ItemGroup>
-      <Button variant="link" onClick={() => goTo("/parents/approvals")}>
+      <Button variant="link" onClick={() => goTo("/parents/ledger")}>
         View all approvals
       </Button>
     </div>

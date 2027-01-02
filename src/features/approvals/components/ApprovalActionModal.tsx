@@ -39,29 +39,37 @@ export const ApprovalActionModal = ({
 
     const mutateAsync =
       actionType === "approve" ? approveTaskAsync : rejectTaskAsync;
-    const successMessage =
-      actionType === "approve"
-        ? isBulkAction
-          ? `Approved all ${approvalsCount} tasks!`
-          : "Task approved!"
-        : "Task rejected!";
+    const verb = actionType === "approve" ? "approved" : "rejected";
 
     if (isBulkAction) {
       // Calculate bonus per task for bulk approvals
       const bonusPerTask = bonusPoints
         ? Math.round((bonusPoints / approvalsCount) * 100) / 100
         : undefined;
-      const promises = approvals.map((approval) =>
-        mutateAsync({
-          approvalId: approval.approvalId,
-          parentId: user.id,
-          bonusPoints: bonusPerTask,
-          note,
-        }).catch((error) => console.error(error)),
+      const results = await Promise.allSettled(
+        approvals.map((approval) =>
+          mutateAsync({
+            approvalId: approval.approvalId,
+            parentId: user.id,
+            bonusPoints: bonusPerTask,
+            note,
+          }),
+        ),
       );
 
-      // Wait for all mutations to complete
-      await Promise.all(promises);
+      const failed = results.filter((r) => r.status === "rejected").length;
+      const succeeded = approvalsCount - failed;
+      if (failed > 0) {
+        toast.error(
+          `${failed} of ${approvalsCount} tasks could not be ${verb}.`,
+        );
+      }
+      if (succeeded === 0) {
+        throw new Error(`No tasks were ${verb}`);
+      }
+      toast.success(
+        `${verb[0].toUpperCase()}${verb.slice(1)} ${succeeded} of ${approvalsCount} tasks!`,
+      );
     } else {
       // Single approval
       await mutateAsync({
@@ -70,9 +78,11 @@ export const ApprovalActionModal = ({
         bonusPoints,
         note,
       });
+      toast.success(
+        actionType === "approve" ? "Task approved!" : "Task rejected!",
+      );
     }
 
-    toast.success(successMessage);
     setNote("");
     setBonusPoints(undefined);
     if (onComplete) onComplete();

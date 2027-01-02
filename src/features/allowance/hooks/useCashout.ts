@@ -12,6 +12,8 @@ export const useCashout = () => {
     mutationFn: allowanceApi.cashoutKid,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["user-profile"] });
+      queryClient.invalidateQueries({ queryKey: ["allowance-ledger"] });
+      queryClient.invalidateQueries({ queryKey: ["kidIds"] });
     },
   });
 

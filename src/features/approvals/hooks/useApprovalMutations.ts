@@ -26,6 +26,7 @@ export const useApprovalMutations = () => {
       queryClient.invalidateQueries({ queryKey: ["approvals"] });
       queryClient.invalidateQueries({ queryKey: ["approvals-by-user"] });
       queryClient.invalidateQueries({ queryKey: ["user-profile"] });
+      queryClient.invalidateQueries({ queryKey: ["kidIds"] });
     },
   });
 

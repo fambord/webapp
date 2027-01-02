@@ -1,5 +1,6 @@
 import { UserGroup } from "@/features/user/types";
 import {
+  BookOpenIcon,
   ChartLineIcon,
   CogIcon,
   Gamepad2Icon,
@@ -8,7 +9,6 @@ import {
   ListTodoIcon,
   LucideIcon,
   PersonStandingIcon,
-  ShieldCheckIcon,
   TrophyIcon,
   Users2Icon,
 } from "lucide-react";
@@ -30,7 +30,7 @@ export const adminNavItems: NavItem[] = [
 export const parentNavItems: NavItem[] = [
   { href: "/parents", label: "Dashboard", icon: HomeIcon },
   { href: "/parents/tasks", label: "Tasks", icon: ListTodoIcon },
-  { href: "/parents/approvals", label: "Approvals", icon: ShieldCheckIcon },
+  { href: "/parents/ledger", label: "Ledger", icon: BookOpenIcon },
   { href: "/parents/achievements", label: "Achievements", icon: TrophyIcon },
   { href: "/parents/rewards", label: "Rewards", icon: HandCoinsIcon },
   { href: "/parents/settings", label: "Settings", icon: CogIcon },

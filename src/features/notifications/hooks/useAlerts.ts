@@ -13,7 +13,7 @@ export const useAlerts = () => {
         description: "Waiting for approval",
         avatarUrl: approval.userAvatarUrl,
         createdAt: approval.completedAt,
-        href: "/parents/approvals",
+        href: "/parents/ledger",
       })),
     [pendingApprovals],
   );
