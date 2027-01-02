@@ -7,6 +7,9 @@ const GuestNavigation = () => (
     <li>
       <ButtonLink href="/features">Features</ButtonLink>
     </li>
+    <li>
+      <ButtonLink href="/testimonials">Testimonials</ButtonLink>
+    </li>
   </ul>
 );
 

@@ -1,3 +1,4 @@
+import { Button } from "@/common/ui/actions/button";
 import { Card, CardContent, CardHeader } from "@/common/ui/surfaces/card";
 import {
   Header1,
@@ -12,6 +13,7 @@ import {
   taskFrequencyIcons,
 } from "@/features/tasks/components/task-icons";
 import { TaskCategory, TaskFrequency } from "@/features/tasks/types";
+import { Link } from "@tanstack/react-router";
 import {
   BadgeCheckIcon,
   CircleCheckBigIcon,
@@ -240,6 +242,11 @@ export const FeaturesPage = () => {
       <LandingCallToAction
         title="Ready to put your family on the board?"
         description="Log in to set up your kids, build your first task list, and see how quickly a routine takes hold."
+        actions={
+          <Button asChild variant="outline" size="lg">
+            <Link to="/testimonials">Hear from other parents</Link>
+          </Button>
+        }
       />
     </>
   );
