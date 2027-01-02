@@ -3,7 +3,7 @@ import { z } from "zod";
 
 export const taskListSchema = z.object({
   title: z.string().min(1, "Title is required"),
-  description: z.string().min(1, "Description is required"),
+  description: z.string().optional(),
   pointValue: z.coerce
     .number<number>()
     .min(0, "Point Value must be a positive number")
@@ -11,4 +11,5 @@ export const taskListSchema = z.object({
   category: z.enum(TaskCategory),
   frequency: z.enum(TaskFrequency),
   note: z.string().optional(),
+  assignedUserIds: z.array(z.string()),
 });

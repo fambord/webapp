@@ -35,7 +35,12 @@ export const useTaskMutations = () => {
   const assignTaskMutation = useMutation({
     mutationFn: ({ taskId, userIds }: { taskId: string; userIds: string[] }) =>
       taskApi.assignUsersToTask(taskId, userIds),
-    onSuccess: refreshTasks,
+    onSuccess: () => {
+      refreshTasks();
+      queryClient.invalidateQueries({ queryKey: ["task-assignments"] });
+      queryClient.invalidateQueries({ queryKey: ["assigned-tasks-by-user"] });
+      queryClient.invalidateQueries({ queryKey: ["approvals-by-user"] });
+    },
   });
 
   const assignTasksToUserMutation = useMutation({

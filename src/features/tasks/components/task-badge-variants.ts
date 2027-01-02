@@ -17,6 +17,9 @@ export const badgeShellVariants = cva(
   },
 );
 
+export const optionTileClassName =
+  "group h-auto flex-none flex-col gap-1.5 rounded-lg border-2 border-transparent px-1 py-2 first:rounded-lg last:rounded-lg hover:bg-muted data-[state=on]:border-highlight data-[state=on]:bg-highlight/10 data-[state=on]:text-foreground [&_svg]:size-5";
+
 export const badgeIconVariants = cva("text-highlight-foreground", {
   variants: {
     size: {

@@ -1,8 +1,8 @@
+import { Button } from "@/common/ui/actions/button";
 import { ValueSlider } from "@/common/ui/fields/ValueSlider";
 import { Input } from "@/common/ui/fields/input";
 import { Textarea } from "@/common/ui/fields/textarea";
 import { ActionModal } from "@/common/ui/overlay/ActionModal";
-import { EnhancedSelector } from "@/common/ui/overlay/EnhancedSelector";
 import {
   Form,
   FormControl,
@@ -11,13 +11,25 @@ import {
   FormLabel,
   FormMessage,
 } from "@/common/ui/surfaces/form";
+import { KidAssignmentPicker } from "@/features/tasks/components/KidAssignmentPicker";
+import { TaskOptionPicker } from "@/features/tasks/components/TaskOptionPicker";
+import {
+  taskCategoryIcons,
+  taskFrequencyIcons,
+} from "@/features/tasks/components/task-icons";
 import { taskListSchema } from "@/features/tasks/datatable/TaskListSchema";
+import { useTaskAssignments } from "@/features/tasks/hooks/useTaskAssignments";
 import { useTaskMutations } from "@/features/tasks/hooks/useTaskMutations";
 import { Task, TaskCategory, TaskFrequency } from "@/features/tasks/types";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect, useMemo } from "react";
 import { useForm } from "react-hook-form";
+import { toast } from "sonner";
 import { z } from "zod";
+
+type TaskFormValues = z.infer<typeof taskListSchema>;
+
+const pointPresets = [10, 25, 50, 75, 100];
 
 interface TaskModalProps {
   modalOpen: boolean;
@@ -31,7 +43,9 @@ export const TaskModal = ({
   existingTask,
   onTaskUpdated,
 }: TaskModalProps) => {
-  const { addTaskMutation, updateTaskMutation } = useTaskMutations();
+  const { addTaskMutation, updateTaskMutation, assignTaskMutation } =
+    useTaskMutations();
+  const { taskAssignments } = useTaskAssignments(existingTask?.id ?? "");
 
   const isEditing = !!existingTask;
 
@@ -43,40 +57,63 @@ export const TaskModal = ({
       category: existingTask?.category || TaskCategory.Household,
       frequency: existingTask?.frequency || TaskFrequency.Daily,
       note: existingTask?.note || "",
+      assignedUserIds: taskAssignments.map((user) => user.id),
     }),
-    [existingTask],
+    [existingTask, taskAssignments],
   );
 
-  const handleSubmit = (data: z.infer<typeof taskListSchema>) => {
-    if (isEditing) {
-      updateTaskMutation.mutate(
-        { taskId: existingTask.id, task: data },
-        {
-          onSuccess: () => {
-            onModalOpenChange(false);
-            onTaskUpdated?.();
-          },
-          onError: (error) => {
-            console.error(`Error updating task:`, error);
-          },
-        },
+  const handleSubmit = async (
+    { assignedUserIds, ...task }: TaskFormValues,
+    addAnother = false,
+  ) => {
+    const initialUserIds = defaultValues.assignedUserIds;
+    const assignmentsChanged =
+      assignedUserIds.length !== initialUserIds.length ||
+      assignedUserIds.some((id) => !initialUserIds.includes(id));
+
+    try {
+      const savedTask = isEditing
+        ? await updateTaskMutation.mutateAsync({
+            taskId: existingTask.id,
+            task,
+          })
+        : await addTaskMutation.mutateAsync(task);
+
+      if (assignmentsChanged) {
+        await assignTaskMutation.mutateAsync({
+          taskId: savedTask.id,
+          userIds: assignedUserIds,
+        });
+      }
+
+      toast.success(
+        isEditing
+          ? `Updated "${savedTask.title}"`
+          : `Created "${savedTask.title}"`,
       );
-    } else {
-      addTaskMutation.mutate(data, {
-        onSuccess: () => {
-          onModalOpenChange(false);
-        },
-        onError: (error) => {
-          console.error(`Error adding task:`, error);
-        },
-      });
+      onTaskUpdated?.();
+
+      if (addAnother) {
+        form.reset({
+          ...defaultValues,
+          category: task.category,
+          frequency: task.frequency,
+          pointValue: task.pointValue,
+          assignedUserIds,
+        });
+        form.setFocus("title");
+      } else {
+        onModalOpenChange(false);
+      }
+    } catch (error) {
+      console.error(`Error saving task:`, error);
     }
   };
   const handleCancel = () => {
     onModalOpenChange(false);
   };
 
-  const form = useForm<z.infer<typeof taskListSchema>>({
+  const form = useForm<TaskFormValues>({
     resolver: zodResolver(taskListSchema),
     defaultValues,
   });
@@ -84,9 +121,13 @@ export const TaskModal = ({
   useEffect(() => {
     if (modalOpen) {
       form.reset(defaultValues);
-      form.setValue("pointValue", defaultValues.pointValue);
     }
   }, [modalOpen, form, defaultValues]);
+
+  const isSaving =
+    addTaskMutation.isPending ||
+    updateTaskMutation.isPending ||
+    assignTaskMutation.isPending;
 
   const modalTitle = isEditing ? "Edit task" : "Add task";
   const modalDescription = isEditing
@@ -99,9 +140,22 @@ export const TaskModal = ({
         open={modalOpen}
         onOpenChange={onModalOpenChange}
         onCancel={handleCancel}
-        onConfirm={form.handleSubmit(handleSubmit)}
+        onConfirm={form.handleSubmit((data) => handleSubmit(data))}
         title={modalTitle}
         description={modalDescription}
+        className="sm:max-w-2xl"
+        secondaryAction={
+          !isEditing && (
+            <Button
+              type="button"
+              variant="outline"
+              disabled={isSaving}
+              onClick={form.handleSubmit((data) => handleSubmit(data, true))}
+            >
+              Save & add another
+            </Button>
+          )
+        }
       >
         <Form {...form}>
           <form
@@ -130,7 +184,48 @@ export const TaskModal = ({
                 <FormItem>
                   <FormLabel>Description</FormLabel>
                   <FormControl>
-                    <Textarea placeholder="Enter task description" {...field} />
+                    <Textarea
+                      placeholder="Enter task description (optional)"
+                      {...field}
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="category"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Category</FormLabel>
+                  <FormControl>
+                    <TaskOptionPicker
+                      value={field.value}
+                      onChange={field.onChange}
+                      enumType={TaskCategory}
+                      icons={taskCategoryIcons}
+                      className="grid-cols-4 sm:grid-cols-8"
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="frequency"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Frequency</FormLabel>
+                  <FormControl>
+                    <TaskOptionPicker
+                      value={field.value}
+                      onChange={field.onChange}
+                      enumType={TaskFrequency}
+                      icons={taskFrequencyIcons}
+                      className="grid-cols-5"
+                    />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -143,55 +238,48 @@ export const TaskModal = ({
                 <FormItem>
                   <FormLabel>Point Value</FormLabel>
                   <FormControl>
-                    <div className="flex flex-col pt-4">
+                    <div className="flex flex-col gap-4 pt-4">
                       <ValueSlider
-                        defaultValue={[field.value || 50]}
+                        value={[field.value]}
                         onValueChange={(value) => field.onChange(value[0])}
                       />
+                      <div className="flex flex-wrap gap-2">
+                        {pointPresets.map((preset) => (
+                          <Button
+                            key={preset}
+                            type="button"
+                            size="sm"
+                            variant={
+                              field.value === preset ? "primary" : "outline"
+                            }
+                            onClick={() => field.onChange(preset)}
+                          >
+                            {preset}
+                          </Button>
+                        ))}
+                      </div>
                     </div>
                   </FormControl>
                   <FormMessage />
                 </FormItem>
               )}
             />
-            <div className="w-full grid grid-cols-2 gap-2">
-              <FormField
-                control={form.control}
-                name="category"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Category</FormLabel>
-                    <FormControl>
-                      <EnhancedSelector
-                        value={field.value}
-                        onChange={field.onChange}
-                        enumType={TaskCategory}
-                        triggerText="Category"
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="frequency"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Frequency</FormLabel>
-                    <FormControl>
-                      <EnhancedSelector
-                        value={field.value}
-                        onChange={field.onChange}
-                        enumType={TaskFrequency}
-                        triggerText="Frequency"
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            </div>
+            <FormField
+              control={form.control}
+              name="assignedUserIds"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Assign To</FormLabel>
+                  <FormControl>
+                    <KidAssignmentPicker
+                      value={field.value}
+                      onChange={field.onChange}
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
             <FormField
               control={form.control}
               name="note"
