@@ -5,7 +5,7 @@ import { LoginButton } from "@/features/auth/components/LoginButton";
 const GuestNavigation = () => (
   <ul className="flex gap-1">
     <li>
-      <ButtonLink href="/about">About</ButtonLink>
+      <ButtonLink href="/features">Features</ButtonLink>
     </li>
   </ul>
 );
