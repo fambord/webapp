@@ -43,6 +43,8 @@ import { Route as appParentsParentsTasksSequenceNumberRouteImport } from './rout
 import { Route as appParentsParentsTasksNewRouteImport } from './routes/(app)/_parents/parents.tasks.new'
 import { Route as testTestABCRouteImport } from './routes/(test)/test.a.b.c'
 
+const FeaturesLazyRouteImport = createFileRoute('/features')()
+const TestimonialsLazyRouteImport = createFileRoute('/testimonials')()
 const appPrivacyLazyRouteImport = createFileRoute('/(app)/privacy')()
 const appStatusLazyRouteImport = createFileRoute('/(app)/status')()
 const appTermsLazyRouteImport = createFileRoute('/(app)/terms')()
@@ -65,6 +67,16 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FeaturesLazyRoute = FeaturesLazyRouteImport.update({
+  id: '/features',
+  path: '/features',
+  getParentRoute: () => rootRouteImport,
+} as any).lazy(() => import('./routes/features.lazy').then((d) => d.Route))
+const TestimonialsLazyRoute = TestimonialsLazyRouteImport.update({
+  id: '/testimonials',
+  path: '/testimonials',
+  getParentRoute: () => rootRouteImport,
+} as any).lazy(() => import('./routes/testimonials.lazy').then((d) => d.Route))
 const appAdminRoute = appAdminRouteImport.update({
   id: '/(app)/_admin',
   getParentRoute: () => rootRouteImport,
@@ -281,6 +293,8 @@ const testTestABCRoute = testTestABCRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/features': typeof FeaturesLazyRoute
+  '/testimonials': typeof TestimonialsLazyRoute
   '/login': typeof authLoginRoute
   '/test': typeof testTestRoute
   '/privacy': typeof appPrivacyLazyRoute
@@ -317,6 +331,8 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/features': typeof FeaturesLazyRoute
+  '/testimonials': typeof TestimonialsLazyRoute
   '/login': typeof authLoginRoute
   '/test': typeof testTestRoute
   '/privacy': typeof appPrivacyLazyRoute
@@ -354,6 +370,8 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/features': typeof FeaturesLazyRoute
+  '/testimonials': typeof TestimonialsLazyRoute
   '/(app)/_admin': typeof appAdminRouteWithChildren
   '/(app)/_examples': typeof appExamplesRouteWithChildren
   '/(app)/_kids': typeof appKidsRouteWithChildren
@@ -397,6 +415,8 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/features'
+    | '/testimonials'
     | '/login'
     | '/test'
     | '/privacy'
@@ -433,6 +453,8 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/features'
+    | '/testimonials'
     | '/login'
     | '/test'
     | '/privacy'
@@ -469,6 +491,8 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/features'
+    | '/testimonials'
     | '/(app)/_admin'
     | '/(app)/_examples'
     | '/(app)/_kids'
@@ -511,6 +535,8 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  FeaturesLazyRoute: typeof FeaturesLazyRoute
+  TestimonialsLazyRoute: typeof TestimonialsLazyRoute
   appAdminRoute: typeof appAdminRouteWithChildren
   appExamplesRoute: typeof appExamplesRouteWithChildren
   appKidsRoute: typeof appKidsRouteWithChildren
@@ -535,6 +561,20 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/features': {
+      id: '/features'
+      path: '/features'
+      fullPath: '/features'
+      preLoaderRoute: typeof FeaturesLazyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/testimonials': {
+      id: '/testimonials'
+      path: '/testimonials'
+      fullPath: '/testimonials'
+      preLoaderRoute: typeof TestimonialsLazyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/(app)/_admin': {
@@ -904,6 +944,8 @@ const authAuthRouteWithChildren = authAuthRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  FeaturesLazyRoute: FeaturesLazyRoute,
+  TestimonialsLazyRoute: TestimonialsLazyRoute,
   appAdminRoute: appAdminRouteWithChildren,
   appExamplesRoute: appExamplesRouteWithChildren,
   appKidsRoute: appKidsRouteWithChildren,
