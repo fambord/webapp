@@ -7,7 +7,7 @@ export const taskListSchema = z.object({
   pointValue: z.coerce
     .number<number>()
     .min(0, "Point Value must be a positive number")
-    .max(100, "Point Value must be less than 100"),
+    .max(500, "Point Value must be 500 or less"),
   category: z.enum(TaskCategory),
   frequency: z.enum(TaskFrequency),
   note: z.string().optional(),

@@ -11,6 +11,7 @@ import {
   FormLabel,
   FormMessage,
 } from "@/common/ui/surfaces/form";
+import { useAppSettings } from "@/features/settings/hooks/useAppSettings";
 import { KidAssignmentPicker } from "@/features/tasks/components/KidAssignmentPicker";
 import { TaskOptionPicker } from "@/features/tasks/components/TaskOptionPicker";
 import {
@@ -29,7 +30,7 @@ import { z } from "zod";
 
 type TaskFormValues = z.infer<typeof taskListSchema>;
 
-const pointPresets = [10, 25, 50, 75, 100];
+const pointPresets = [10, 25, 50, 100, 250, 500];
 
 interface TaskModalProps {
   modalOpen: boolean;
@@ -46,6 +47,8 @@ export const TaskModal = ({
   const { addTaskMutation, updateTaskMutation, assignTaskMutation } =
     useTaskMutations();
   const { taskAssignments } = useTaskAssignments(existingTask?.id ?? "");
+  const { settings } = useAppSettings();
+  const pointsPerDollar = settings?.pointsPerDollar;
 
   const isEditing = !!existingTask;
 
@@ -236,14 +239,23 @@ export const TaskModal = ({
               name="pointValue"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Point Value</FormLabel>
+                  <div className="flex items-baseline gap-2">
+                    <FormLabel>Point Value</FormLabel>
+                    {pointsPerDollar && (
+                      <span className="text-sm text-muted-foreground">
+                        ≈ ${(field.value / pointsPerDollar).toFixed(2)}
+                      </span>
+                    )}
+                  </div>
                   <FormControl>
                     <div className="flex flex-col gap-4 pt-4">
                       <ValueSlider
                         value={[field.value]}
                         onValueChange={(value) => field.onChange(value[0])}
+                        max={500}
+                        step={5}
                       />
-                      <div className="flex flex-wrap gap-2">
+                      <div className="flex flex-wrap gap-2 pt-2 justify-center">
                         {pointPresets.map((preset) => (
                           <Button
                             key={preset}
