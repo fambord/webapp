@@ -1,8 +1,5 @@
-import { AppHeader } from "@/common/layout/AppHeader";
-import { PageContainer } from "@/common/layout/PageContainer";
-import { useAuth } from "@/features/auth/hooks/useAuth";
-import { LandingHeader } from "@/features/landing/components/LandingHeader";
 import { LandingHero } from "@/features/landing/components/LandingHero";
+import { LandingLayout } from "@/features/landing/components/LandingLayout";
 import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/")({
@@ -10,17 +7,13 @@ export const Route = createFileRoute("/")({
 });
 
 function App() {
-  const { isAuthenticated } = useAuth();
   return (
-    <>
-      {isAuthenticated ? <AppHeader /> : <LandingHeader />}
-      <PageContainer
-        title="Fambord"
-        description="A board to track the happenings in the family!"
-        keywords="app, landing, page, family, board, Fambord"
-      >
-        <LandingHero />
-      </PageContainer>
-    </>
+    <LandingLayout
+      title="Fambord"
+      description="A family chore board that turns tasks into points, allowance, and rewards."
+      keywords="app, landing, page, family, board, Fambord, chores, allowance"
+    >
+      <LandingHero />
+    </LandingLayout>
   );
 }
