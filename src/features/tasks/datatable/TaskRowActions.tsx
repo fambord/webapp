@@ -59,12 +59,8 @@ export const TaskRowActions = ({ row }: TaskRowActionProps) => {
     setDeleteModalOpen(true);
   };
 
-  const handleConfirmDelete = (confirmed: boolean) => {
-    if (confirmed) {
-      deleteTaskMutation.mutate(row.original.id);
-    }
-    setDeleteModalOpen(false);
-  };
+  const handleConfirmDelete = () =>
+    deleteTaskMutation.mutateAsync(row.original.id);
 
   return (
     <div className="flex items-center">
@@ -105,8 +101,8 @@ export const TaskRowActions = ({ row }: TaskRowActionProps) => {
         onOpenChange={setDeleteModalOpen}
         title={`Delete ${row.original.title} ?`}
         description={`This will also delete any assignments and approvals for this task.`}
-        onConfirm={() => handleConfirmDelete(true)}
-        onCancel={() => setDeleteModalOpen(false)}
+        onConfirm={handleConfirmDelete}
+        confirmVariant="destructive"
       />
     </div>
   );

@@ -33,6 +33,12 @@ src/
 ## State
 - Server state: TanStack Query. Auth and theme: React Context. No Redux/Zustand.
 
+## Modals
+- Confirm and form modals use `ActionModal` (`@/common/ui/overlay/ActionModal`)
+- Return the save promise from `onConfirm` (e.g. `mutation.mutateAsync(...)`); don't call `mutate()` and close the modal yourself. The modal shows the saving state, closes on success, and stays open if `onConfirm` throws or returns `false`
+- Form modals: `onConfirm={() => submitForm(form, onValid)}` (`@/common/utils/submitForm`), and the `<form>` `onSubmit` only calls `preventDefault()`
+- Deletes use `confirmVariant="destructive"`
+
 ## Local Development
 - `npm run dev` starts Vite; it needs the backend running at `VITE_API_URL` (default `http://localhost:3000/v1`, see `.env.example` and `../backend`)
 - Client env vars need the `VITE_` prefix and are read via `import.meta.env.VITE_*`

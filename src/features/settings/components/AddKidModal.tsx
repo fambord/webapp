@@ -9,9 +9,10 @@ import {
   FormMessage,
 } from "@/common/ui/surfaces/form";
 import { cn } from "@/common/utils/classNames";
+import { submitForm } from "@/common/utils/submitForm";
 import { useAddKid } from "@/features/parents/hooks/useAddKid";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
@@ -44,7 +45,6 @@ export const AddKidModal = ({
   onModalOpenChange,
 }: AddKidModalProps) => {
   const addKidMutation = useAddKid();
-  const confirmClicked = useRef(false);
 
   const form = useForm<AddKidFormValues>({
     resolver: zodResolver(addKidSchema),
@@ -53,42 +53,23 @@ export const AddKidModal = ({
 
   useEffect(() => {
     if (modalOpen) {
-      confirmClicked.current = false;
       form.reset(defaultValues);
     }
   }, [modalOpen, form]);
 
-  const handleSubmit = ({ birthDate, ...data }: AddKidFormValues) => {
-    addKidMutation.mutate(
-      { ...data, birthDate: birthDate || undefined },
-      {
-        onSuccess: () => {
-          toast.success(`${data.firstName} has been added`);
-          onModalOpenChange(false);
-        },
-      },
-    );
-  };
-
-  const handleConfirm = () => {
-    confirmClicked.current = true;
-    form.handleSubmit(handleSubmit)();
-  };
-
-  const handleOpenChange = (open: boolean) => {
-    if (!open && confirmClicked.current) {
-      confirmClicked.current = false;
-      return;
-    }
-    onModalOpenChange(open);
+  const handleSubmit = async ({ birthDate, ...data }: AddKidFormValues) => {
+    await addKidMutation.mutateAsync({
+      ...data,
+      birthDate: birthDate || undefined,
+    });
+    toast.success(`${data.firstName} has been added`);
   };
 
   return (
     <ActionModal
       open={modalOpen}
-      onOpenChange={handleOpenChange}
-      onCancel={() => onModalOpenChange(false)}
-      onConfirm={handleConfirm}
+      onOpenChange={onModalOpenChange}
+      onConfirm={() => submitForm(form, handleSubmit)}
       title="Add kid"
       description="Create a new kid account"
     >

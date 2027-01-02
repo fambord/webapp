@@ -46,23 +46,9 @@ export const EditableTextAreaCell = <T extends { id: string | number }>({
     }
   };
 
-  const handleConfirmSave = (confirmed: boolean) => {
-    if (confirmed) {
-      handleSave();
-    } else {
-      handleCancel();
-    }
-    setShowConfirmation(false);
-  };
-
-  const handleSave = () => {
-    onUpdate(row.original.id, accessor, value)
-      .then(() => {
-        setIsEditing(false);
-      })
-      .catch((error) => {
-        console.error(`Error updating ${String(accessor)}:`, error);
-      });
+  const handleSave = async () => {
+    await onUpdate(row.original.id, accessor, value);
+    setIsEditing(false);
   };
 
   const handleCancel = () => {
@@ -99,8 +85,9 @@ export const EditableTextAreaCell = <T extends { id: string | number }>({
         title="Confirm Save!"
         description={`Changed ${String(accessor).charAt(0).toUpperCase() + String(accessor).slice(1)} from "${row.original[accessor]}" to "${value}"`}
         open={showConfirmation}
-        onConfirm={() => handleConfirmSave(true)}
-        onCancel={() => handleConfirmSave(false)}
+        onOpenChange={setShowConfirmation}
+        onConfirm={handleSave}
+        onCancel={handleCancel}
       />
     </>
   );

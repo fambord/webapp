@@ -98,6 +98,7 @@ export const useFeatureMutations = () => {
 - `cn()` from `@/common/utils/classNames`
 - Lucide icons from `lucide-react`; Sonner toasts (`toast.success()`, `toast.error()`)
 - Forms: React Hook Form + Zod resolver, schema next to the form
+- Modals: `ActionModal` with `onConfirm` returning the mutation promise (`mutateAsync`); for form modals use `onConfirm={() => submitForm(form, onValid)}`. See the Modals section of `AGENTS.md`
 - Handle loading and error states
 
 ## 8. Route (if needed)

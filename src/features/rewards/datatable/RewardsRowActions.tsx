@@ -33,12 +33,8 @@ export const RewardsRowActions = ({ row }: RewardsRowActionProps) => {
     setDeleteModalOpen(true);
   };
 
-  const handleConfirmDelete = (confirmed: boolean) => {
-    if (confirmed) {
-      deleteRewardMutation.mutate(row.original.id);
-    }
-    setDeleteModalOpen(false);
-  };
+  const handleConfirmDelete = () =>
+    deleteRewardMutation.mutateAsync(row.original.id);
 
   return (
     <div className="flex items-center">
@@ -74,8 +70,8 @@ export const RewardsRowActions = ({ row }: RewardsRowActionProps) => {
         open={isDeleteModalOpen}
         onOpenChange={setDeleteModalOpen}
         title={`Delete ${row.original.title} ?`}
-        onConfirm={() => handleConfirmDelete(true)}
-        onCancel={() => setDeleteModalOpen(false)}
+        onConfirm={handleConfirmDelete}
+        confirmVariant="destructive"
       />
     </div>
   );

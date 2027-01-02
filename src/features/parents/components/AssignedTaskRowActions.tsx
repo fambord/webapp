@@ -26,16 +26,14 @@ export const AssignedTaskRowActions = ({
   const [isUnassignModalOpen, setUnassignModalOpen] = useState(false);
   const { unassignUserFromTaskMutation } = useTaskMutations();
 
-  const handleConfirmUnassign = () => {
-    setUnassignModalOpen(false);
-    unassignUserFromTaskMutation.mutate(
+  const handleConfirmUnassign = () =>
+    unassignUserFromTaskMutation.mutateAsync(
       { taskId: task.taskId, userId },
       {
         onSuccess: () => toast.success(`Unassigned "${task.title}"`),
         onError: () => toast.error(`Could not unassign "${task.title}"`),
       },
     );
-  };
 
   return (
     <div className="flex items-center">
@@ -66,7 +64,6 @@ export const AssignedTaskRowActions = ({
         title={`Unassign ${task.title}?`}
         description="Any pending approval for this task will be rejected."
         onConfirm={handleConfirmUnassign}
-        onCancel={() => setUnassignModalOpen(false)}
       />
     </div>
   );

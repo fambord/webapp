@@ -10,7 +10,11 @@ export interface TaskActionRequest {
 export const useApprovalMutations = () => {
   const queryClient = useQueryClient();
 
-  const { mutate: approveTaskMutation, isPending: isApproving } = useMutation({
+  const {
+    mutate: approveTaskMutation,
+    mutateAsync: approveTaskAsync,
+    isPending: isApproving,
+  } = useMutation({
     mutationFn: ({
       approvalId,
       parentId,
@@ -25,7 +29,11 @@ export const useApprovalMutations = () => {
     },
   });
 
-  const { mutate: rejectTaskMutation, isPending: isRejecting } = useMutation({
+  const {
+    mutate: rejectTaskMutation,
+    mutateAsync: rejectTaskAsync,
+    isPending: isRejecting,
+  } = useMutation({
     mutationFn: ({ approvalId, parentId, note }: TaskActionRequest) =>
       approvalsApi.rejectTask(approvalId, parentId, note),
     onSuccess: () => {
@@ -36,8 +44,10 @@ export const useApprovalMutations = () => {
 
   return {
     approveTaskMutation,
+    approveTaskAsync,
     isApproving,
     rejectTaskMutation,
+    rejectTaskAsync,
     isRejecting,
   };
 };

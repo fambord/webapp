@@ -21,7 +21,7 @@ A client-side React application for Fambord, backed by the [Fambord API](../back
 
 ## Prerequisites
 
-- Node.js 20
+- Node.js 24 (see `.nvmrc`)
 - The backend running locally (see the [backend README](../backend/README.md))
 
 ## Installation
@@ -59,8 +59,9 @@ The TanStack Router plugin regenerates `src/routeTree.gen.ts` automatically. Don
 There are no unit tests yet. Run these before opening a PR (CI runs the same checks):
 
 ```bash
-npm run lint    # ESLint, zero warnings allowed
-npm run build   # type-checks with tsc, then builds with Vite
+npm run lint           # ESLint, zero warnings allowed
+npm run format:check   # Prettier; fix with npm run format
+npm run build          # type-checks with tsc, then builds with Vite
 ```
 
 ## Project Structure
@@ -83,7 +84,7 @@ src/
 ## Branching & CI
 
 - Feature branches → `development` → `r2d2`
-- CI (`.github/workflows/ci.yml`) runs on PRs to `development` and `r2d2`. It runs lint, `tsc --noEmit` and a production build.
+- CI (`.github/workflows/ci.yml`) runs on PRs to `development` and `r2d2`. It runs lint, a Prettier format check, `tsc --noEmit` and a production build.
 
 ## Deploy (r2d2)
 
@@ -105,7 +106,7 @@ Only one deploy runs at a time, and the job times out after 15 minutes.
 > Starting point based on the deploy workflow. Verify it against the actual r2d2 configuration.
 
 1. Register a [self-hosted GitHub Actions runner](https://docs.github.com/en/actions/hosting-your-own-runners) for this repo on r2d2, and install it as a service.
-2. Install Node.js 20 and `rsync`.
+2. Install Node.js 24 and `rsync`.
 3. Create the web root and give the runner user write access:
 
    ```bash

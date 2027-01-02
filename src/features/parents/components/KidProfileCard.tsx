@@ -32,7 +32,7 @@ export const KidProfileCard = ({
 }) => {
   const { daily, weekly, monthly } = useApprovalCounts(userProfile.userId);
   const { settings } = useAppSettings();
-  const { cashoutMutation, isCashingOut } = useCashout();
+  const { cashoutAsync, isCashingOut } = useCashout();
   const pointsPerDollar = settings?.pointsPerDollar;
   const estimatedDollars = pointsPerDollar
     ? Math.floor(userProfile.pointTotal / pointsPerDollar)
@@ -73,20 +73,17 @@ export const KidProfileCard = ({
     },
   ];
 
-  const handleConvert = () => {
-    cashoutMutation(userProfile.userId, {
-      onSuccess: ({ data }) => {
-        if (!data) {
-          toast.info("Not enough points to convert to a whole dollar");
-          return;
-        }
-        toast.success(
-          `Converted ${data.pointsConverted} points to $${(
-            data.amountCents / 100
-          ).toFixed(2)}`,
-        );
-      },
-    });
+  const handleConvert = async () => {
+    const { data } = await cashoutAsync(userProfile.userId);
+    if (!data) {
+      toast.info("Not enough points to convert to a whole dollar");
+      return;
+    }
+    toast.success(
+      `Converted ${data.pointsConverted} points to $${(
+        data.amountCents / 100
+      ).toFixed(2)}`,
+    );
   };
 
   return (
@@ -132,7 +129,6 @@ export const KidProfileCard = ({
                     ? `Convert ${userProfile.pointTotal} points to about $${estimatedDollars} for ${userProfile.firstName}? (${pointsPerDollar} points = $1)`
                     : `Convert ${userProfile.firstName}'s points to dollars?`
                 }
-                onCancel={() => {}}
                 onConfirm={handleConvert}
               />
             </span>
