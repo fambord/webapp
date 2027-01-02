@@ -153,7 +153,7 @@ function ExamplesSidebar() {
 }
 function ExamplesLayout() {
   return (
-    <SidebarProvider>
+    <SidebarProvider className="min-h-0 flex-1">
       <ExamplesSidebar />
       <SidebarLayout
         logo={

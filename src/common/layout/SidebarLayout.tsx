@@ -1,4 +1,3 @@
-import { AppFooter } from "@/common/layout/AppFooter";
 import {
   HeaderContainer,
   HeaderContainerProps,
@@ -13,7 +12,6 @@ export const SidebarLayout = ({ children, ...props }: SidebarLayoutProps) => {
     <div id="content-layout" className="w-full flex flex-col">
       <HeaderContainer {...props} />
       {children}
-      <AppFooter />
     </div>
   );
 };

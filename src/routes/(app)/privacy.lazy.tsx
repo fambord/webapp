@@ -1,3 +1,9 @@
+import { AppLogo } from "@/common/layout/AppLogo";
+import {
+  HashNav,
+  HashSection,
+  type HashNavItem,
+} from "@/common/layout/HashNavigation";
 import { HeaderContainer } from "@/common/layout/HeaderContainer";
 import { PageContainer } from "@/common/layout/PageContainer";
 import { createLazyFileRoute } from "@tanstack/react-router";
@@ -6,40 +12,27 @@ export const Route = createLazyFileRoute("/(app)/privacy")({
   component: PrivacyPage,
 });
 
+const NAV_ITEMS: HashNavItem[] = [
+  { id: "overview", label: "Overview" },
+  { id: "personal-information", label: "Personal Information" },
+  { id: "protections", label: "Protections" },
+  { id: "your-rights", label: "Your Rights" },
+  { id: "changes", label: "Changes" },
+];
+
 function PrivacyPage() {
   return (
     <>
       <HeaderContainer
-        logo={<div>Logo</div>}
-        mobileMenu={<div>Shortcuts</div>}
-        navigation={
-          <ul className="flex flex-row space-x-4">
-            <li>
-              <a href="#overview">Overview</a>
-            </li>
-            <li>
-              <a href="#personal-information">Personal Information</a>
-            </li>
-            <li>
-              <a href="#protections">Protections</a>
-            </li>
-            <li>
-              <a href="#your-rights">Your Rights</a>
-            </li>
-            <li>
-              <a href="#changes">Changes</a>
-            </li>
-          </ul>
-        }
-        actions={<div>Search</div>}
+        logo={<AppLogo />}
+        navigation={<HashNav items={NAV_ITEMS} />}
       />
       <PageContainer
         title="Privacy Page"
         description="Privacy Page"
         className="flex flex-col gap-4"
       >
-        <section id="overview">
-          <h1>Overview</h1>
+        <HashSection id="overview" title="Overview">
           <p>
             This Privacy Policy explains how we collect, use, and protect the
             personal information of our website visitors.
@@ -58,9 +51,8 @@ function PrivacyPage() {
             procedures regarding the collection, use, and disclosure of your
             personal information.
           </p>
-        </section>
-        <section id="personal-information">
-          <h1>Personal Information</h1>
+        </HashSection>
+        <HashSection id="personal-information" title="Personal Information">
           <p>
             We collect two types of information from our website visitors:
             personal information and non-personal information. Personal
@@ -90,9 +82,8 @@ function PrivacyPage() {
             usage patterns, identify trends, and improve our website and
             services.
           </p>
-        </section>
-        <section id="protections">
-          <h1>Security and Protection</h1>
+        </HashSection>
+        <HashSection id="protections" title="Security and Protection">
           <p>
             We take reasonable measures to protect your personal information
             from unauthorized access, use, and disclosure. We use
@@ -106,9 +97,8 @@ function PrivacyPage() {
             responsible for any unauthorized access, use, or disclosure of your
             information.
           </p>
-        </section>
-        <section id="your-rights">
-          <h1>Your rights</h1>
+        </HashSection>
+        <HashSection id="your-rights" title="Your rights">
           <p>
             You have the right to access and correct your personal information,
             and you can do so by contacting us using the contact information
@@ -120,9 +110,8 @@ function PrivacyPage() {
             our website. We will delete your personal information within a
             reasonable time after receiving your request.
           </p>
-        </section>
-        <section id="changes">
-          <h1>Changes to this policy</h1>
+        </HashSection>
+        <HashSection id="changes" title="Changes to this policy">
           <p>
             We reserve the right to modify this privacy policy at any time, and
             we will notify you of any changes by posting the new privacy policy
@@ -130,16 +119,15 @@ function PrivacyPage() {
             privacy policy, please contact us using the contact information
             provided on our website.
           </p>
-        </section>
-        <section id="contact">
-          <h1>Contact Information</h1>
+        </HashSection>
+        <HashSection id="contact" title="Contact Information">
           <ul>
             <li>[Company Name]</li>
             <li>[Address]</li>
             <li>[Phone Number]</li>
             <li>[Email Address]</li>
           </ul>
-        </section>
+        </HashSection>
       </PageContainer>
     </>
   );
