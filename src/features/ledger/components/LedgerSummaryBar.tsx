@@ -23,11 +23,7 @@ const KidBalanceCard = ({ kid }: { kid: string }) => {
       label={userProfile ? `${userProfile.firstName}'s balance` : "Balance"}
       data={userProfile?.piggyBankDisplay}
       message={userProfile && `${userProfile.pointTotal} points available`}
-      badge={
-        userProfile && (
-          <CashoutButton userProfile={userProfile} label="Cash out" />
-        )
-      }
+      badge={userProfile && <CashoutButton userProfile={userProfile} />}
       loading={isLoading}
     />
   );

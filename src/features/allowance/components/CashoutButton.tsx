@@ -12,10 +12,8 @@ import { toast } from "sonner";
 
 export const CashoutButton = ({
   userProfile,
-  label = "Convert",
 }: {
   userProfile: UserProfile;
-  label?: string;
 }) => {
   const { settings } = useAppSettings();
   const { cashoutAsync, isCashingOut } = useCashout();
@@ -59,7 +57,7 @@ export const CashoutButton = ({
           <ActionModal
             trigger={
               <Button variant="primary" disabled={!canConvert}>
-                {label}
+                Convert
               </Button>
             }
             title="Convert points?"
