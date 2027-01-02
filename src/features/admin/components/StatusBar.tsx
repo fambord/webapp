@@ -4,6 +4,7 @@ import { Spinner } from "@/common/ui/feedback/spinner";
 import { DisplayModal } from "@/common/ui/overlay/DisplayModal";
 import { ScrollArea } from "@/common/ui/surfaces/scroll-area";
 import { Header4 } from "@/common/ui/typography/typography";
+import { UI_VERSION } from "@/common/utils/uiVersion";
 import {
   AlertCircleIcon,
   DatabaseIcon,
@@ -98,7 +99,7 @@ const AppVersion = () => {
   return (
     <div className="grid grid-rows-2 gap-2 px-2 font-mono font-bold text-xs leading-tight">
       <div>API: {apiVersion.data?.version}</div>
-      <div>UI: {import.meta.env.VITE_UI_VERSION || "0.d.e.v"}</div>
+      <div>UI: {UI_VERSION}</div>
     </div>
   );
 };

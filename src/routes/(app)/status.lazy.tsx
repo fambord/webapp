@@ -161,7 +161,7 @@ function StatusPage() {
 
   if (isPending || isFetching) {
     return (
-      <div className="flex h-screen items-center justify-center">
+      <div className="flex flex-1 items-center justify-center">
         <Spinner size="xl" />
       </div>
     );
@@ -169,7 +169,7 @@ function StatusPage() {
 
   if (error) {
     return (
-      <div className="flex h-screen items-center justify-center">
+      <div className="flex flex-1 items-center justify-center">
         <Card className="border-l-4 border-l-destructive p-6">
           <div className="flex items-center gap-3">
             <XCircle className="h-8 w-8 text-destructive" />

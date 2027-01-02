@@ -1,4 +1,5 @@
 import { NotFoundPage } from "@/common/error/NotFoundPage";
+import { AppFooter } from "@/common/layout/AppFooter";
 import { useTheme } from "@/common/theme/useTheme";
 import { Toaster } from "@/common/ui/feedback/sonner";
 import { AuthContext } from "@/features/auth/AuthContext";
@@ -26,7 +27,12 @@ function RootLayout() {
   const { theme } = useTheme();
   return (
     <>
-      <Outlet />
+      <div className="flex min-h-svh flex-col">
+        <div className="flex flex-1 flex-col">
+          <Outlet />
+        </div>
+        <AppFooter />
+      </div>
       <TanStackRouterDevtools position="bottom-right" />
       <Toaster
         closeButton
