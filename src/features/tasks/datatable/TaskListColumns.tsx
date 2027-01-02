@@ -47,7 +47,7 @@ export const taskListColumns: ColumnDef<AppTableFeatures, Task>[] = [
   {
     accessorKey: "pointValue",
     header: ({ column }) => (
-      <SupremeColumnHeader column={column} title="Coins" />
+      <SupremeColumnHeader column={column} title="Points" />
     ),
     cell: ({ row }) => (
       <div className="flex justify-center items-center text-center">

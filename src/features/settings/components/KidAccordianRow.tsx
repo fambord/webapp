@@ -51,7 +51,7 @@ export const KidAccordionRow = ({
           <div className="flex flex-wrap gap-3">
             <Badge variant="default" className="gap-1.5">
               <CoinsIcon className="h-3 w-3" />
-              {profile.pointTotal} pts
+              {profile.pointTotal} points
             </Badge>
             <Badge variant="default" className="gap-1.5">
               <PiggyBankIcon className="h-3 w-3" />
