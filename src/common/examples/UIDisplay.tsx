@@ -2,6 +2,7 @@ import { PageSections } from "@/common/layout/PageSections";
 import { Avatar } from "@/common/ui/display/avatar";
 import { Badge } from "@/common/ui/display/badge";
 import { Coin } from "@/common/ui/display/coin";
+import { CountBubble } from "@/common/ui/display/count-bubble";
 import { Progress } from "@/common/ui/display/progress";
 import { ProgressStep } from "@/common/ui/display/progress-step";
 import { Separator } from "@/common/ui/display/separator";
@@ -211,10 +212,54 @@ function SeparatorTile() {
   );
 }
 
+function CountBubbleTile() {
+  const code: CodeBlockData[] = [
+    {
+      language: "tsx",
+      filename: "count-bubble-usage",
+      code: `<div className="relative">
+  <Avatar className="size-10">...</Avatar>
+  <CountBubble count={3} variant="alert" position="top-left" />
+  <CountBubble count={1} variant="message" position="top-right" />
+</div>`,
+    },
+  ];
+  return (
+    <Tile
+      title="Count Bubble"
+      description="A small count shown on the corner of a relative parent. Hidden when the count is 0."
+    >
+      <div className="flex flex-row gap-6 p-2">
+        {[
+          [3, 1],
+          [0, 12],
+          [120, 0],
+        ].map(([alerts, messages]) => (
+          <div key={`${alerts}-${messages}`} className="relative">
+            <Avatar className="size-10">
+              <AvatarImage src="/avatars/avatar-2.jpg" alt="Avatar" />
+              <AvatarFallback>AZ</AvatarFallback>
+            </Avatar>
+            <CountBubble count={alerts} variant="alert" position="top-left" />
+            <CountBubble
+              count={messages}
+              variant="message"
+              position="top-right"
+            />
+          </div>
+        ))}
+      </div>
+      <Separator className="my-4" />
+      <Code codeData={code} />
+    </Tile>
+  );
+}
+
 const sections = [
   { id: "avatar", title: "Avatar", children: <AvatarTile /> },
   { id: "badge", title: "Badge", children: <BadgeTile /> },
   { id: "coin", title: "Coin", children: <CoinTile /> },
+  { id: "count-bubble", title: "Count Bubble", children: <CountBubbleTile /> },
   {
     id: "progress-step",
     title: "Progress Step",

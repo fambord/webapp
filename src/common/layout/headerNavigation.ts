@@ -44,6 +44,13 @@ export const kidNavItems: NavItem[] = [
   { href: "/kids/earn", label: "Earn Rewards", icon: HandCoinsIcon },
 ];
 
+export const DASHBOARD_BY_GROUP: Record<UserGroup, string> = {
+  [UserGroup.ADMIN]: "/admin",
+  [UserGroup.PARENT]: "/parents",
+  [UserGroup.KID]: "/kids",
+  [UserGroup.GUEST]: "/",
+};
+
 export const NAV_ITEMS_BY_GROUP: Record<UserGroup, NavItem[]> = {
   [UserGroup.ADMIN]: adminNavItems,
   [UserGroup.PARENT]: parentNavItems,
