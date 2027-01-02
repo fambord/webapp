@@ -205,7 +205,7 @@ export const TaskModal = ({
                       onChange={field.onChange}
                       enumType={TaskCategory}
                       icons={taskCategoryIcons}
-                      className="grid-cols-4 sm:grid-cols-8"
+                      className="grid-cols-3 sm:grid-cols-6"
                     />
                   </FormControl>
                   <FormMessage />

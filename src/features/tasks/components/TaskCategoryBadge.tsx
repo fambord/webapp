@@ -24,13 +24,14 @@ export function TaskCategoryBadge({
   className,
   size,
 }: TaskCategoryBadgeProps) {
-  const Icon = taskCategoryIcons[category];
+  const Icon =
+    taskCategoryIcons[category] ?? taskCategoryIcons[TaskCategory.Other];
 
   return (
     <Tooltip>
       <TooltipTrigger>
         <div className={cn(badgeShellVariants({ size }), className)}>
-          {Icon && <Icon className={badgeIconVariants({ size })} />}
+          <Icon className={badgeIconVariants({ size })} />
         </div>
       </TooltipTrigger>
       <TooltipContent>{category}</TooltipContent>
