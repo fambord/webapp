@@ -74,3 +74,4 @@ For a faster type-only check: `npm run typecheck`
 - Install new UI libraries without discussing first
 - Use inline styles; use Tailwind classes
 - Build a new table from scratch; reuse `src/common/datatable/`
+- Add inline width styles to table columns; set widths with `meta: { className: "w-20" }` on column defs (see `AppColumnMeta` in `src/common/datatable/tableFeatures.ts`)

@@ -49,7 +49,7 @@ export const TaskFrequencyCell = ({ row }: TaskFrequencyCellProps) => {
   };
 
   return (
-    <div className="flex items-end justify-end">
+    <div className="flex items-center justify-center">
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
           <div className="cursor-pointer flex items-center">

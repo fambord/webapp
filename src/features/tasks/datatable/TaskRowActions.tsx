@@ -63,7 +63,7 @@ export const TaskRowActions = ({ row }: TaskRowActionProps) => {
     deleteTaskMutation.mutateAsync(row.original.id);
 
   return (
-    <div className="flex items-center">
+    <div className="flex items-center justify-center">
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button variant="ghost" className="h-8 w-8 p-0">
